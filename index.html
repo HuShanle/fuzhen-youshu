@@ -730,7 +730,7 @@ const brain=(()=>{
  }
  async function classify(q,focus){
  if(!active)return null;
- const question=q.normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\ufeff]/g,'').replace(/\d+(?:\.\d+)?/g,'某');
+ const question=q.normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\ufeff]/g,'').replace(/[\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+(?:[.点．][\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+)?/gu,'某');
  if(!question||question.length>128||/[@<>]|https?:|姓名|电话|微信|身份证|住址|地址|病历|我叫|我姓|号码|邮箱|手机号|本人|真实|密码|密钥|联系人|医院名|患者|诊断|用药|症状/.test(question))return null;
  const c=controller=new AbortController(),tid=setTimeout(()=>c.abort(),16000);
  try{
@@ -744,7 +744,7 @@ const brain=(()=>{
  return null
  }
  function details(){
- pop('对话与数据说明','<p><strong>'+(!active?'当前使用本地核对':names[active]+' · 云端理解')+'</strong></p><p>'+(active?'提问时自动识别口语和追问。请点击记录依据复核结果。':'云端服务暂未连接。可以直接查数、补录和生成清单，部分口语问法可能无法识别。')+'</p><p>只使用合成数据。为识别意图，当前问题可能经服务端发给智谱或 DeepSeek。会遮蔽阿拉伯数字，并附上上轮指标类型。不要填写姓名、联系方式或真实健康信息。</p><p>记录表、历史对话和清单留在本页，读数由本页计算。关闭或刷新本页会丢失修改。</p><div class="row">'+btn('example','试问一句','primary')+(!active?btn('reconnect','重新连接','line'):'')+btn('close','返回对话','line')+'</div>')
+ pop('对话与数据说明','<p><strong>'+(!active?'当前使用本地核对':names[active]+' · 云端理解')+'</strong></p><p>'+(active?'提问时自动识别口语和追问。请点击记录依据复核结果。':'云端服务暂未连接。可以直接查数、补录和生成清单，部分口语问法可能无法识别。')+'</p><p>只使用合成数据。为识别意图，当前问题可能经服务端发给智谱或 DeepSeek。会遮蔽阿拉伯数字和常用中文数字，并附上上轮指标类型。不要填写姓名、联系方式或真实健康信息。</p><p>记录表、历史对话和清单留在本页，读数由本页计算。关闭或刷新本页会丢失修改。</p><div class="row">'+btn('example','试问一句','primary')+(!active?btn('reconnect','重新连接','line'):'')+btn('close','返回对话','line')+'</div>')
  }
  check();
  return {check,details,classify,get ready(){if(!active&&Date.now()>retryAt)check();return !!active},stop(){controller?.abort();controller=null}}
@@ -903,7 +903,7 @@ function click(b){
  case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 识别意图，发送前会遮蔽阿拉伯数字，并只附带上轮指标类型。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.3 · 9a0c52620</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 识别意图，发送前会遮蔽阿拉伯数字和常用中文数字，并只附带上轮指标类型。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.3 · 1eec18879</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
