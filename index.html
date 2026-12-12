@@ -1043,7 +1043,7 @@ function click(b){
  case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.5 · 4bc5d7a52</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.5 · f499f46f1</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
@@ -1125,6 +1125,7 @@ document.addEventListener('click',ev=>{
  click(b)
 });
 document.addEventListener('change',ev=>{if(ev.target.id==='trip'){s.trip=ev.target.checked;s.rev++;draw();sheet()}});
+dialog.addEventListener('cancel',ev=>{ev.preventDefault();close()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.body.classList.remove('open')});
 input.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();if(!busy||boundary(input.value)==='emergency')send.click()}});
 input.addEventListener('input',()=>{if(!input.value.trim())delete s.editFrom;resize()});
