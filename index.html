@@ -471,7 +471,17 @@ function dates(){return uniq(s.rows.map(r=>r.date)).sort()}
 function span(){let d=dates();return d.length?d[0]+' 至 '+d.at(-1):'暂无记录'}
 function home(){return '<div class="intro"><h1>这次复诊，想先弄清什么？</h1><p>我能帮你核对记录、解释数字，也能陪你练习怎么跟医生开口。</p><div class="bar"><span class="tag">'+(s.rows.length?'S01 · '+span().replace(/ 至 (\d{4})-(\d\d)-(\d\d)/,(_,y,m,d)=>dates()[0].startsWith(y+'-'+m)?' 至 '+d+' 日':' 至 '+y+'-'+m+'-'+d).replace(/^(\d{4})-(\d\d)-(\d\d) 至 (\d\d) 日$/, '$1 年 $2 月 $3–$4 日'):'记录为空')+'</span>'+btn('rotate',icon('refresh',16)+'换一组')+'</div>'+(s.rows.length?prompts[group].map((q,i)=>btn('fill',icon(['trend','clock','sheet'][i],21)+e(q)+'<span>＋</span>','question',q)).join(''):'<div class="extra">本页没有监测记录。请仅使用模拟数据。<div class="row">'+btn('add','记一笔','primary')+btn('reset','恢复合成示例','line')+'</div></div>')+'</div>'}
 function draw(){
+ const expanded=[...stream.querySelectorAll('details.refs[open]')].map(d=>d.closest('article').dataset.turn);
+ const refReturn=dialog.open?resumeFocus:document.activeElement;
+ const refTurn=refReturn?.dataset?.a==='ref'?refReturn.closest('article')?.dataset.turn:null;
  $('#model').disabled=s.locked||!!busy;document.body.classList.toggle('empty',!s.log.length);stream.innerHTML=s.log.map(renderTurn).join('')||home();
+ if(busy||s.log.length){
+  for(const turn of expanded)stream.querySelector('[data-turn="'+turn+'"] details.refs')?.setAttribute('open','');
+  if(refTurn!=null){
+   const match=[...stream.querySelectorAll('[data-turn="'+refTurn+'"] [data-a=ref]')].find(el=>el.dataset.v===refReturn.dataset.v&&el.className===refReturn.className);
+   if(match){if(dialog.open)resumeFocus=match;else match.focus({preventScroll:true})}
+  }
+ }
  $('#quote').innerHTML=quote?e(quote)+btn('unquote','×'):'';
  $('#latest').hidden=scrollbox.scrollHeight-scrollbox.scrollTop-scrollbox.clientHeight<120||!s.log.length;send.textContent=busy?'停止':'发送';send.disabled=!busy&&!input.value.trim();$('#input').disabled=s.locked;
  document.querySelectorAll('.tools button').forEach(b=>{if(b!==send)b.disabled=s.locked||!!busy});if(s.locked)send.disabled=true;
@@ -479,7 +489,7 @@ function draw(){
 }
 const labels={add:'补充读数',skip:'暂时跳过',visit:'核对预约',sheet:'预览清单',trend:'查看折线图',wait:'查看候诊表',undo:'撤销本次',retry:'重试',edit:'修改问题'};
 function response(m,allow){
- const safe=t=>e(t).replace(/(\d+(?:\.\d+)?)( (?:mmol\/L|mmHg|分钟))/g,'<b class="measure">$1$2</b>').replace(/\[(\d+)\]/g,(txt,n)=>{let ref=m.refs?.[n-1];return ref&&allow&&m.rev===s.rev?btn('ref',txt,'idx',ref.date+'|'+ref.key):txt});
+ const safe=t=>e(t).replace(/(\d+(?:\.\d+)?)( (?:mmol\/L|mmHg|分钟))/g,'<b class="measure">$1$2</b>').replace(/\[(\d+)\]/g,(txt,n)=>{let ref=m.refs?.[n-1];return ref&&!s.locked&&m.rev===s.rev?btn('ref',txt,'idx',ref.date+'|'+ref.key):txt});
  const lines=m.body.split('\n'),summary=lines[0].includes('当前会话合成记录');
  if(!summary)return '<div class="body">'+safe(m.body)+'</div>';
  const keyLines=lines.filter(t=>/日期为 |缺测 \d+ 天|等于教学线| 0 个有效日|^日均 /.test(t));
@@ -502,7 +512,7 @@ function renderTurn(m,i){
  }else html+=response(m,allow);
  if(m.via)html+='<small class="via">'+e(m.via)+'</small>';
  const refs=m.refs||[];
- if(refs.length&&!old&&allow)html+=(refs.length>4?'<details class="refs"><summary>查看 '+refs.length+' 条记录依据</summary>':'')+'<div class="row responses">'+refs.map((r,j)=>btn('ref','['+(j+1)+'] '+e(short(r.date))+' · '+e(fields[r.key]||'记录'),'ref',r.date+'|'+r.key,i)).join('')+'</div>'+(refs.length>4?'</details>':'');
+ if(refs.length&&!old&&!s.locked)html+=(refs.length>4?'<details class="refs"><summary>查看 '+refs.length+' 条记录依据</summary>':'')+'<div class="row responses">'+refs.map((r,j)=>btn('ref','['+(j+1)+'] '+e(short(r.date))+' · '+e(fields[r.key]||'记录'),'ref',r.date+'|'+r.key,i)).join('')+'</div>'+(refs.length>4?'</details>':'');
  if(m.draft&&!old&&last&&allow){let d=m.draft;html+='<div class="extra"><strong>'+e(d.date)+' · '+e(fields[d.key])+'</strong><p>'+e(val(d.key,d.old))+' → '+e(val(d.key,d.value))+'</p><small>来源为本次合成补录，确认后更新图表和清单。</small><div class="row">'+btn('saveDraft','确认保存','primary','',i)+btn('changeDraft','改一下','line','',i)+btn('cancelDraft','取消','','',i)+'</div></div>'}
  if(!old&&allow&&!m.draft){
  let act=uniq([...(m.actions||[]),...(m.cards||[])]).filter(a=>labels[a]&&(!['add','skip','undo','visit'].includes(a)||last));
@@ -556,7 +566,7 @@ function ask(q,prior){
     if(!p){area.innerHTML='<div class="body generated partial"></div><small class="via">正在生成 · 可停止</small>';p=area.querySelector('.partial')}
     p.textContent=part
    }else draw();
-   if(stick)bottom()
+   if(stick&&!dialog.open)bottom()
   },current);
  if(!current())return;
  follow=scrollbox.scrollTop+scrollbox.clientHeight>=scrollbox.scrollHeight-72;
@@ -575,7 +585,7 @@ function ask(q,prior){
  if(prior)ans.versions=[...(prior.versions||[]),prior.body];
  delete req.partial;Object.assign(req,ans,{rev:s.rev,waiting:false})
  }catch(err){if(s!==x||!req.waiting||x.log.at(-1)!==req)return;busy=null;console.error(err.name);Object.assign(req,{body:'这次查询没有完成，请修改问题或重试。',waiting:false,status:'error',actions:['retry']})}
- draw();if(follow){let el=stream.lastElementChild;if(el.offsetHeight>scrollbox.clientHeight-35)el.scrollIntoView({block:'start'});else bottom()}$('#announce').textContent=req.body
+ draw();if(follow&&!dialog.open){let el=stream.lastElementChild;if(el.offsetHeight>scrollbox.clientHeight-35)el.scrollIntoView({block:'start'});else bottom()}$('#announce').textContent=req.body
  },30);draw();bottom()
 }
 
@@ -1008,7 +1018,7 @@ async function respond(q,state,thinking,current){
 function click(b){
  const {a,v='',i=''}=b.dataset,m=s.log[+i],x=list.find(y=>y.id===+v),[d,k]=v.split('|');
  if(!a)return;
- if(busy&&!['send','urgent','menu','new','switch','latest','close'].includes(a))return;
+ if(busy&&!['send','urgent','menu','new','switch','latest','close','ref'].includes(a))return;
  if(s.locked&&!['menu','switch','new','help','clear','clearAll','urgent','close','more','delete','deleteYes','search','pin','rename','renameYes','latest'].includes(a))return;
  if(i!==''&&(!m||m.rev!==s.rev&&!['copy','again','edit','feedback','rate','history'].includes(a)))return toast('记录已更新，请重新查询。');
  switch(a){
@@ -1033,7 +1043,7 @@ function click(b){
  case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.5 · fd5e5f147</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.5 · 4bc5d7a52</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
@@ -1054,7 +1064,14 @@ function click(b){
  case 'rate':m.feedback=v==='撤销反馈'?'':v;close();return draw();
  case 'charts':return pop('查看图表','<div class="row">'+btn('trend',icon('trend')+'30 天监测趋势','line')+btn('wait',icon('clock')+'候诊热力图','line')+'</div>');
  case 'trend':return trends(v||'post');
- case 'ref':return detail(d,k);
+ case 'ref':{
+  detail(d,k);
+  if(busy){
+   dialog.querySelectorAll('button:not([data-a=close])').forEach(x=>x.remove());
+   $('#dialog .msg').textContent='生成期间只读。完成后可重新打开并修改。'
+  }
+  return
+ }
  case 'cite':quote=short(d)+fields[k];close();draw();input.focus();return;
  case 'unquote':quote='';return draw();
  case 'favorite':if(s.favorites.includes(v))return sheet();if(s.favorites.length>=3)return toast('最多选择 3 项，可在清单中删选。');s.favorites.push(v);s.rev++;draw();return sheet();
