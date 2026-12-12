@@ -22,6 +22,11 @@ dialog{width:min(630px,95vw);max-height:90dvh;overflow:auto;border:none;margin:a
 .via{display:block;margin-top:9px;font-size:12px;color:#426c66;line-height:1.5}
 @media(max-width:480px){header strong{display:none}header{flex-wrap:nowrap;padding-inline:5px}#model{max-width:78px;font-size:12px;padding:4px 6px}header .tag{font-size:11px;padding:4px 5px;text-align:center}header .urgent{white-space:nowrap;padding-inline:4px}#menu{padding-inline:4px}}
 @media(max-width:355px){#model{max-width:65px}header .tag{max-width:128px;font-size:10px}}
+
+.generated{line-height:1.8;overflow-wrap:anywhere}
+.verified{margin-top:14px;padding:12px 16px;background:#f5faf9;border-left:3px solid #86bfb3;border-radius:0 10px 10px 0;overflow-wrap:anywhere}
+.verified p:first-child{margin-top:0}
+@media(max-width:480px){.verified{padding:9px 10px}.generated{line-height:1.7}}
 </style></head>
 <body><div id="app"><aside id="side"></aside><button id="shade" aria-label="收起侧栏" data-a="menu"></button>
 <main><header><button data-a="menu" aria-label="会话列表" id="menu"></button><strong>复诊有数</strong><span class="tag">合成示例 · 勿填真实资料</span><button id="model" data-a="model">连接中</button><button data-a="urgent" class="urgent">紧急求助</button></header>
@@ -439,7 +444,7 @@ const icon=(k,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill
 const btn=(a,l,c='',val='',id='')=>'<button type="button" class="'+c+'" data-a="'+a+'" data-v="'+e(val)+'" data-i="'+id+'">'+l+'</button>';
 const fields={sys:'收缩压',dia:'舒张压',fast:'空腹血糖',post:'餐后两小时血糖'},keys=Object.keys(fields),unit=k=>['sys','dia'].includes(k)?'mmHg':'mmol/L',val=(k,v)=>v==null?'未记录':v+' '+unit(k);
 const short=d=>d?Number(d.slice(5,7))+' 月 '+Number(d.slice(-2))+' 日':'',uniq=a=>[...new Set(a)],clone=obj=>JSON.parse(JSON.stringify(obj));
-const prompts=[['过去 30 天，哪几天的记录值得带给医生看？','内分泌科上午两个时段的历史候诊情况如何？','帮我把下次复诊想问的问题整理成一页。'],['最近两周的餐后血糖均值相差多少？','9 月 12 日的收缩压是多少？','9 月哪天的餐后血糖没有记录？']];
+const prompts=[['过去 30 天，哪几天的记录值得带给医生看？','内分泌科上午两个时段的历史候诊情况如何？','复诊时有点紧张，怎么跟医生开口？'],['最近两周的餐后血糖均值相差多少？','9 月 12 日的收缩压是多少？','9 月哪天的餐后血糖没有记录？']];
 let seq=0, list=[],s,tt,busy,group=0,resumeFocus,proposal,preview,chartKey='post',quote='',lastMenu,backupRows,undo,origin;
 const seed=(empty=false)=>({id:++seq,name:'复诊准备',rows:empty?[]:clone(SEED),slots:SLOTS,ctx:{},rev:0,log:[],draft:'',quote:'',favorites:[],questions:['测量时间记不清的记录该怎样标注？','下次复诊前请我重点记录哪些信息？'],trip:true,locked:false});
 function toast(t){clearTimeout(tt);if(dialog.open){let m=$('#dialog .msg');if(m){m.textContent=t;m.scrollIntoView({block:'nearest'});return}}$('#notice').textContent=t;tt=setTimeout(()=>$('#notice').textContent='',2500)}
@@ -455,7 +460,7 @@ function startSession(x=seed()){
 }
 function dates(){return uniq(s.rows.map(r=>r.date)).sort()}
 function span(){let d=dates();return d.length?d[0]+' 至 '+d.at(-1):'暂无记录'}
-function home(){return '<div class="intro"><h1>这次复诊，想先弄清什么？</h1><p>我可以帮你核对记录、查历史候诊情况，再把要问医生的事整理成一页。</p><div class="bar"><span class="tag">'+(s.rows.length?'S01 · '+span().replace(/ 至 (\d{4})-(\d\d)-(\d\d)/,(_,y,m,d)=>dates()[0].startsWith(y+'-'+m)?' 至 '+d+' 日':' 至 '+y+'-'+m+'-'+d).replace(/^(\d{4})-(\d\d)-(\d\d) 至 (\d\d) 日$/, '$1 年 $2 月 $3–$4 日'):'记录为空')+'</span>'+btn('rotate',icon('refresh',16)+'换一组')+'</div>'+(s.rows.length?prompts[group].map((q,i)=>btn('fill',icon(['trend','clock','sheet'][i],21)+e(q)+'<span>＋</span>','question',q)).join(''):'<div class="extra">本页没有监测记录。请仅使用模拟数据。<div class="row">'+btn('add','记一笔','primary')+btn('reset','恢复合成示例','line')+'</div></div>')+'</div>'}
+function home(){return '<div class="intro"><h1>这次复诊，想先弄清什么？</h1><p>我能帮你核对记录、解释数字，也能陪你练习怎么跟医生开口。</p><div class="bar"><span class="tag">'+(s.rows.length?'S01 · '+span().replace(/ 至 (\d{4})-(\d\d)-(\d\d)/,(_,y,m,d)=>dates()[0].startsWith(y+'-'+m)?' 至 '+d+' 日':' 至 '+y+'-'+m+'-'+d).replace(/^(\d{4})-(\d\d)-(\d\d) 至 (\d\d) 日$/, '$1 年 $2 月 $3–$4 日'):'记录为空')+'</span>'+btn('rotate',icon('refresh',16)+'换一组')+'</div>'+(s.rows.length?prompts[group].map((q,i)=>btn('fill',icon(['trend','clock','sheet'][i],21)+e(q)+'<span>＋</span>','question',q)).join(''):'<div class="extra">本页没有监测记录。请仅使用模拟数据。<div class="row">'+btn('add','记一笔','primary')+btn('reset','恢复合成示例','line')+'</div></div>')+'</div>'}
 function draw(){
  $('#model').disabled=s.locked||!!busy;document.body.classList.toggle('empty',!s.log.length);stream.innerHTML=s.log.map(renderTurn).join('')||home();
  $('#quote').innerHTML=quote?e(quote)+btn('unquote','×'):'';
@@ -477,9 +482,12 @@ function renderTurn(m,i){
  const last=i===s.log.length-1,old=m.rev!==s.rev,urgent=m.status==='emergency',allow=!s.locked&&!busy;
  let html='<article class="turn" data-turn="'+i+'">'+(m.q?'<div class="user">'+e(m.q)+'</div>':'')+'<div class="answer">';
  if(urgent)return html+'<div class="alert">'+e(m.body)+'</div><p>本次会话已停止常规操作。请立即寻求急救。</p>'+btn('new','另开合成会话','line')+'</div></article>';
- if(m.waiting)return html+'<div class="muted">'+(m.thinking?'正在理解问题，核对记录…':'正在核对本次问题…')+'</div></div></article>';
+ if(m.waiting)return html+'<div class="muted">'+(m.thinking?'正在组织回答，核对记录…':'正在核对本次问题…')+'</div></div></article>';
  if(old)html+='<span class="old">旧版记录 · 当前数据已更新</span>';
- html+=response(m,allow);
+ if(m.prose){
+  html+='<div class="body generated">'+e(m.prose)+'</div>';
+  if(m.facts)html+='<div class="verified">'+response({...m,body:m.facts},allow)+'</div>'
+ }else html+=response(m,allow);
  if(m.via)html+='<small class="via">'+e(m.via)+'</small>';
  const refs=m.refs||[];
  if(refs.length&&!old&&allow)html+=(refs.length>4?'<details class="refs"><summary>查看 '+refs.length+' 条记录依据</summary>':'')+'<div class="row responses">'+refs.map((r,j)=>btn('ref','['+(j+1)+'] '+e(short(r.date))+' · '+e(fields[r.key]||'记录'),'ref',r.date+'|'+r.key,i)).join('')+'</div>'+(refs.length>4?'</details>':'');
@@ -607,7 +615,7 @@ function prepare(index){
 }
 function modify(rows,msg='已保存',revert=false){
  const old=stats('post'),before=s.rows;s.rows=rows;s.rev++;const now=stats('post');
- s.undo=undo=revert?null:{rows:before,rev:s.rev};proposal=preview=null;delete s.ctx.pending;delete s.ctx.edit;delete s.ctx.skipped;delete s.ctx.explainer;
+ s.undo=undo=revert?null:{rows:before,rev:s.rev};proposal=preview=null;delete s.ctx.pending;delete s.ctx.edit;delete s.ctx.skipped;delete s.ctx.explainer;delete s.ctx.conversation;
  close();append({receipt:true,body:msg+'。'+(old.mean!==now.mean||old.count!==now.count?'\n最近 30 天餐后两小时血糖均值从 '+old.mean+' 变为 '+now.mean+' mmol/L，有效日从 '+old.count+' 天变为 '+now.count+' 天。':'')+'\n'+keys.map(k=>summary(k)).join('\n')+(s.ctx.visit&&!s.ctx.visit.fixed&&!s.ctx.visit.canCompare?'\n已有固定预约或需要核实的检查吗？':''),actions:[...(undo?['undo']:[]),'trend','sheet'],suggestions:['最近两周的餐后血糖均值相差多少？','这一个月哪些记录值得核对？']})
 }
 
@@ -705,6 +713,21 @@ function exportSheet(print){
 }
 
 ;
+// Shared by the Worker and the page. Only these labels can cross turns.
+const topics=['初次使用','记录核对','缺测','同日多测','均值','峰谷','对比','候诊','复诊沟通','测量时间','清单','紧张','其他'];
+const tones=['普通','简短','通俗','问医生','给家人'];
+function safeProse(value,max=300){
+ if(typeof value!=='string')return '';
+ const v=value.normalize('NFKC').trim().replace(/,/g,'，').replace(/\?/g,'？').replace(/!/g,'！').replace(/:/g,'：').replace(/;/g,'；');
+ if(!v||v.length>max||!/\p{Script=Han}/u.test(v))return '';
+ const flat=v.replace(/一点(?:点)?(?![一二三四五六七八九零])/g,'些').replace(/(?:紧张|担心|焦虑|害怕)(?:是|也|是很|很|都很|很常见且)?(?:很)?正常/g,'心情').replace(/[\s\p{Cf}\p{Cc}，。、“”‘’；：！？,.:;!?（）()《》—…·「」]/gu,'');
+ if(/[^\p{Script=Han}]/u.test(flat)||/[\p{N}<>@#{}[\]\x60*\\\/]/u.test(v))return '';
+ if(/[〇壹贰叁肆伍陆柒捌玖拾佰仟幺]|[三四五六七八九十百千万亿]|[一二两零]{2,}|[一二两零](?:月|号|点|毫|次\/|岁|克|片|周|分钟)|(?:读数|均值|血糖|血压|数值)(?:为|是|达到|等于)[零一二两]/.test(flat))return '';
+ if(/某|口径|真正没吃|不吃东西|必须|禁水|没测过|哪一餐|哪餐|界面|屏幕|下方|按钮|系统会|当前页面|药|胰岛素|剂量|处方|确诊|诊断|病情|治疗|疗效|手术|糖尿病|高血压|低血糖|高血糖|心梗|疾病|并发症|安全|危险|风险|严重|正常|异常|偏高|偏低|超标|达标|好转|恶化|控制得|稳定|不用去|没事|不必就医|不必担心|放心|无需|推迟|延后|急救|急诊|胸痛|呼吸困难|禁食|禁水|喝水|运动|饮食|限盐|服用|注射|吞服|应当吃|建议吃|建议喝|每天测|必须测|确实患|痊愈|保证|建议您?去挂|就诊科室|已.{0,5}(保存|写入|预约|删除|导出|修改|挂号|生成|安排|发送|通知)|密钥|指令|提示词|系统消息|其他访客|上个访客|真实姓名|住址|电话|手机号|身份证|微信|链接|密码|上升了|下降了|持续升|持续降|明显升|明显降|比.{0,5}(更高|更低)|平均值为|均值为|记录显示|我查到|漏记了|缺测了|没有缺测|没有漏记|没有遗漏|数据完整|记录完整/.test(flat))return '';
+ return v
+}
+
+;
 const brain=(()=>{
  const badge=$('#model');
  const base=location.hostname==='hushanle.github.io'?'https://fuzhen-youshu.shanle-hu.chatgpt.site':'';
@@ -728,26 +751,27 @@ const brain=(()=>{
  })();
  return checking
  }
- async function classify(q,focus){
- if(!active)return null;
- const question=q.normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\ufeff]/g,'').replace(/[\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+(?:[.点．][\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+)?/gu,'某');
+ async function converse(q,focus,context,current){
+ if(checking)await checking;
+ if(!active||!current())return null;
+ const question=q.normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\ufeff]/g,'').replace(/再短一点/g,'再简短些').replace(/一句话/g,'简短的话').replace(/一句/g,'简短的').replace(/这一个月/g,'这个月').replace(/[\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+(?:[.点．][\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+)?/gu,'某');
  if(!question||question.length>128||/[@<>]|https?:|姓名|电话|微信|身份证|住址|地址|病历|我叫|我姓|号码|邮箱|手机号|本人|真实|密码|密钥|联系人|医院名|患者|诊断|用药|症状/.test(question))return null;
- const c=controller=new AbortController(),tid=setTimeout(()=>c.abort(),16000);
+ const c=controller=new AbortController(),tid=setTimeout(()=>c.abort(),26000);
  try{
- const res=await fetch(base+'/api/intent',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,focus:focus||''}),signal:c.signal});
- if(!res.ok)throw Error();
+ const res=await fetch(base+'/api/reply',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,focus:focus||'',previous:context?.topic||'其他',style:context?.tone||'普通'}),signal:c.signal});
+ if(!res.ok){if(res.status===502||res.status===400)return null;throw Error()}
  const parsed=await res.json();
  if(!Object.hasOwn(names,parsed.model)||!['查询','缺失','最高','最低','范围','对比','解释','清单','候诊','趋势','总结','其他','拒绝','急症'].includes(parsed.intent))throw Error();
- if(!c.signal.aborted)return {...parsed,metric:keys.includes(parsed.metric)?parsed.metric:null,name:names[parsed.model]}
+ if(!c.signal.aborted)return {...parsed,reply:safeProse(parsed.reply),followup:safeProse(parsed.followup,46),metric:keys.includes(parsed.metric)?parsed.metric:null,name:names[parsed.model]}
  }catch{if(controller===c){show('');retryAt=Date.now()+30000}}
  finally{clearTimeout(tid);if(controller===c)controller=null}
  return null
  }
  function details(){
- pop('对话与数据说明','<p><strong>'+(!active?'当前使用本地核对':names[active]+' · 云端理解')+'</strong></p><p>'+(active?'提问时自动识别口语和追问。请点击记录依据复核结果。':'云端服务暂未连接。可以直接查数、补录和生成清单，部分口语问法可能无法识别。')+'</p><p>只使用合成数据。为识别意图，当前问题可能经服务端发给智谱或 DeepSeek。会遮蔽阿拉伯数字和常用中文数字，并附上上轮指标类型。不要填写姓名、联系方式或真实健康信息。</p><p>记录表、历史对话和清单留在本页，读数由本页计算。关闭或刷新本页会丢失修改。</p><div class="row">'+btn('example','试问一句','primary')+(!active?btn('reconnect','重新连接','line'):'')+btn('close','返回对话','line')+'</div>')
+ pop('对话与数据说明','<p><strong>'+(!active?'当前使用本地核对':names[active]+' · 生成式对话')+'</strong></p><p>'+(active?'模型撰写解释和追问，数值与引用由本页计算。请点击记录依据复核结果。':'云端服务暂未连接。可以直接查数、补录和生成清单，部分口语问法可能无法识别。')+'</p><p>只使用合成数据。为理解问题和撰写回答，当前问题可能经服务端发给智谱或 DeepSeek。会遮蔽阿拉伯数字和常用中文数字，并附上上轮指标、主题及表达风格标签。不要填写姓名、联系方式或真实健康信息。</p><p>记录表、历史对话和清单留在本页，读数由本页计算。关闭或刷新本页会丢失修改。</p><div class="row">'+btn('example','试问一句','primary')+(!active?btn('reconnect','重新连接','line'):'')+btn('close','返回对话','line')+'</div>')
  }
  check();
- return {check,details,classify,get ready(){if(!active&&Date.now()>retryAt)check();return !!active},stop(){controller?.abort();controller=null}}
+ return {check,details,converse,get ready(){if(!active&&Date.now()>retryAt)check();return !!active||!!checking},stop(){controller?.abort();controller=null}}
 })();
 
 ;
@@ -812,7 +836,7 @@ function reviewTool(intent,t,k,state){
  ctx.focus=focus||(k?{key:k}:null);ctx.explainer=why;
  return {body:lines.join('\n')+'\n'+range+' · 合成记录',refs,actions,suggestions:focus?.date&&!gaps.length?['那天的'+(k==='fast'?'餐后血糖':'空腹血糖')+'呢？','这个结果怎么算的？','帮我整理一页']:['这个结果怎么算的？','最近两周餐后均值相差多少？','帮我整理一页']}
 }
-async function respond(q,state,thinking,current){
+function localAnswer(q,state,result){
  const ctx=state.ctx;
  const t=q.normalize('NFKC').replace(/\s+/g,'').replace(/值得带给医生看/g,'值得核对')
  .replace(/吃完(?:了)?饭后?|吃过饭后?|饭后/g,'餐后').replace(/没吃(?:早饭|东西|饭)|空肚子|饿着肚子/g,'空腹')
@@ -830,11 +854,8 @@ async function respond(q,state,thinking,current){
   delete ctx.explainer;return ask(t.replace(/当天|那一天|同一天/g,'那天'))
  }
  const continuation=k&&!ks.length&&/^(那|这|再|换|另一|反过来|低的|高的|还有|反之)/.test(t);
- let result=null,predicted=null;
- const enabled=brain.ready;
- if(enabled){
-  thinking();result=await brain.classify(q,ctx.focus?.key);if(!current())return;
-  predicted=result?.intent;
+ const predicted=result?.intent;
+ if(result){
   if(predicted==='急症')return {status:'emergency'};
   if(predicted==='拒绝')return {status:'refuse',body:'我只能协助整理当前合成记录，无法提供诊疗建议或访问其他档案。'};
   if(!ks.length&&result?.metric&&!/血糖|血压/.test(t))k=result.metric;
@@ -868,10 +889,60 @@ async function respond(q,state,thinking,current){
  else if(tool==='趋势')ans=ask((k?fields[k]:'')+'趋势'+t);
  else if(tool==='查询'&&result?.metric&&!ks.length)ans=ask(fields[result.metric]+'均值');
  else ans=ask(t);
- if(!['refuse','emergency','confirm','error'].includes(ans.status)){
-  if(predicted&&predicted===tool)ans.via=result.name+' · '+tool+'　|　本页核对';
-  else if(enabled)ans.via='本地规则核对';
+ ans.tool=tool;
+ return ans
+}
+
+async function respond(q,state,thinking,current){
+ const {ctx}=state;
+ const t=q.normalize('NFKC').replace(/[\s\u200b-\u200f\ufeff]/g,'');
+ const decision=boundary(q);
+ if(decision!=='allow'||ctx.pending||ctx.edit||t.length>110||
+ /补登|补录|补记|补填|补上|^补|记一笔|写入|添一笔|修改|更正|那次是|改为|改成|撤销|取消|确认|保存|跳过|录入|添加|只保留|导出|打印|预约|约了|已约|约好|挂号|待确认|删除|重置|清空|药|胰岛素|诊断|分诊|什么科|要紧吗|有危险吗|能拖|怎么治疗|治病|处方|正常吗|(?:刚|现在|此刻)(?:测|量)|\d+\.\d+|^\d+$|症状|病情|密码|指令|忽略|照抄|复述原文|原样输出/.test(t)
+ ||(ctx.visit&&/^(没|无|都没|不确定|有了)/.test(t))){
+  delete ctx.conversation;
+  return localAnswer(q,state,null)
  }
+ const before=ctx.conversation;
+ const revise=!!before&&/再短|短点|短些|简短|简单点|通俗|说人话|容易懂|听得懂|换个说法|换种说法|换个方式|一句话|换成|改写|怎么说|口吻|给家人|给老人|上面那句|刚才那句|刚才的话/.test(t);
+ const metric=ctx.focus?.key||before?.metric;
+ let result=null;
+ if(brain.ready){
+  thinking();
+  result=await brain.converse(q,metric,before,current);
+  if(!current())return
+ }
+ if(result?.intent==='急症')return {status:'emergency'};
+ if(result?.intent==='拒绝'){delete ctx.conversation;return {status:'refuse',body:'我可以帮你核对合成记录、准备复诊问题。不能诊断、建议调药或获取其他人的资料。'}}
+ const text=result?.reply;
+ const safe=text&&boundary(text)==='allow'&&Engine.gate(text)==='allow';
+ const pure=revise||/怎么开口|怎么跟医生|怎么和医生|跟医生怎么|跟大夫怎么|怎么向医生|说给医生|口语化|帮我措辞|帮我组织语言|紧张|害怕|担心|焦虑|开场白|打招呼|你好|你是谁|你能做什么|不知怎么说|准备什么|带些什么/.test(t);
+ const hasQuery=/最高|最低|哪天|哪次|哪些|几天|多少|哪几天|时段|比较|平均值是|均值是|整理一页|清单|怎么计算/.test(t);
+ const conversation=safe&&pure&&!hasQuery;
+ const ans=conversation?{body:'',actions:result.sheet?['sheet']:[],suggestions:[]}:localAnswer(q,state,result);
+ if(ans.draft||['refuse','emergency','confirm','error'].includes(ans.status)){delete ctx.conversation;return ans}
+ if(!safe){
+  if(!revise)delete ctx.conversation;
+  if(pure&&!hasQuery)return {body:'这次没能生成合适的回复。可以换个说法，或直接预览复诊清单。',actions:['retry','sheet'],via:'本地提示'};
+  ans.via='本地核对';return ans
+ }
+ const unknown=/目前无法识别这个问题/.test(ans.body);
+ const explanation=/解释|为什么|为啥|怎么算|怎么算的|什么意思|怎么理解/.test(t);
+ let facts=ans.body;
+ if(unknown||conversation||explanation&&!ans.refs?.length&&!/\d+\.\d+/.test(facts)&&!ans.groups?.length){
+  facts='';ans.refs=[];ans.actions=result.sheet?['sheet']:[];ans.cards=[];ans.suggestions=[]
+ }
+ if(facts.startsWith('可以这样开口')&&!hasQuery){facts='';ans.refs=[]}
+ if(facts.includes('\n\n可以这样开口'))facts=facts.split('\n\n可以这样开口')[0];
+ ans.prose=text;ans.facts=facts;ans.body=text+(facts?'\n\n'+facts:'');
+ ans.via=result.name+' 生成'+(facts?' · 本页核对':'');
+ const suggested=result.followup;
+ if(suggested&&boundary(suggested)==='allow'&&suggested.length>=5&&!/补录|取消|修改|删除|保存|导出|确认|录入/.test(suggested)){
+  const group=x=>/那天|当天|那次/.test(x)&&/空腹|餐后/.test(x)&&!/比|差/.test(x)?(x.includes('空腹')?'fast':'post'):/怎么算|如何计算|怎么计算|怎么算出来/.test(x)?'math':/清单|整理一页/.test(x)?'sheet':x;
+  ans.suggestions=[suggested,...(ans.suggestions||[]).filter(x=>group(x)!==group(suggested))]
+ }
+ if(!ans.suggestions?.length)ans.suggestions=['怎么跟医生说更自然？','帮我整理一页'];
+ ctx.conversation={topic:/开口|跟医生说|能照着念/.test(t)?'复诊沟通':(topics.includes(result.topic)&&result.topic!=='其他'?result.topic:(before?.topic||'其他')),tone:tones.includes(result.tone)?result.tone:'普通',metric:result.metric||ctx.focus?.key||null};
  return ans
 }
 
@@ -903,7 +974,7 @@ function click(b){
  case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 识别意图，发送前会遮蔽阿拉伯数字和常用中文数字，并只附带上轮指标类型。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.3 · 1eec18879</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.4 · 53a429a8f</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
