@@ -1,0 +1,790 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06796c"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>复诊有数 · 复诊准备助手</title><style>*{box-sizing:border-box}body{--g:#06776b;--f:#edf8f5;--d:#102f40;--mut:#566b79;--line:#dce6e9;font:16px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--d);margin:0;overflow-wrap:anywhere}button,input,textarea,select{font:inherit;color:inherit}button{background:none;border:0;padding:8px 12px;min-width:44px;min-height:44px;cursor:pointer;border-radius:10px;font-size:14px;color:var(--g);transition:background .15s}button:hover{background:var(--f)}button:disabled{opacity:.52;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid #128b81;outline-offset:1px}button.primary{background:var(--g);color:white;font-weight:600}button.primary:hover{background:#005e53}button.line{border:1px solid #a7cdc6}button.danger,.urgent{color:#ac3039}.urgent:hover,.alert{background:#fff1ef;color:#972b32}button svg,.icon{vertical-align:-4px;margin-right:7px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.4vw,35px);letter-spacing:-.03em;line-height:1.4}h2{font-size:20px}h3{font-size:16px}p{margin:8px 0}small,.muted,footer{font-size:13px;color:var(--mut)}.row,header,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{justify-content:space-between}.row>*{min-width:0}.spacer{flex:1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#app{height:100vh;height:100dvh;display:flex}aside{width:255px;flex-shrink:0;background:#f4f8f8;border-right:1px solid #eaf0f0;padding:20px 16px;display:flex;flex-direction:column;gap:8px;overflow:auto}aside .brand{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:1px;margin:0 6px 20px}.logo{background:var(--g);width:34px;height:34px;color:white;border-radius:11px;display:grid;place-items:center}.logo svg{margin:0}aside>button:not(.primary){text-align:left;color:#354f5b}aside small{margin:17px 10px 3px}aside .session{display:flex;border-radius:10px;align-items:center;gap:0}aside .active{background:#dff2ec}aside .session button:first-child{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left;color:var(--d)}aside .session.active button{color:var(--g);font-weight:600}aside .session button:hover{background:#d0eae3}aside .spacer{min-height:16px}#menu,#shade,.mobile,header strong,#print{display:none}main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}header{min-height:62px;border-bottom:1px solid #f0f3f4;padding:6px 24px;gap:6px}header .tag{margin-left:auto}.tag{display:inline-block;color:var(--g);font-size:13px;background:#e8f6f1;padding:4px 12px;border-radius:20px}.wrap{width:min(775px,calc(100% - 72px));margin:auto}#scroll{overflow:auto;overscroll-behavior:contain;flex:1;display:flex;flex-direction:column;scrollbar-gutter:stable both-edges}#stream{flex:none;padding:30px 0;margin:0 auto}.empty #stream{margin:auto;padding:24px 0}.empty #scroll{flex:0 1 auto;min-height:0}.empty main:before,.empty main:after{content:'';flex:1;order:1;max-height:20vh}.empty main:before{order:0}.empty main header{order:-1}.empty #dock{margin:0 auto}.intro p{margin-top:12px;color:#425b6b}.intro .bar{margin:22px 0 8px}.question{display:flex;align-items:center;gap:14px;width:100%;border:1px solid var(--line);border-radius:14px;color:var(--d);text-align:left;margin:10px 0 0;padding:13px 18px;min-height:60px;font-size:16px;background:white}.question:hover{border-color:#81bcb1}.question svg{color:var(--g);flex-shrink:0;margin:0}.question span{margin-left:auto;color:var(--g);font-size:21px}#dock{position:relative;flex:none;margin:0 auto;padding:6px 0 max(15px,env(safe-area-inset-bottom))}#editor{border:1px solid #aaccc7;border-radius:19px;box-shadow:0 5px 22px #163f4810;padding:12px 14px 10px}#editor:focus-within{border-color:var(--g);box-shadow:0 0 0 3px #08776b10}#input{resize:none;width:100%;max-height:125px;background:transparent;outline:none;border:0;padding:2px 5px;margin:0 0 9px;display:block}#input::placeholder{color:#768791}.tools{gap:2px}.tools button{padding:6px 10px}.tools #send{margin-left:auto;min-width:66px}footer{margin-top:12px;text-align:center}#latest{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:white;box-shadow:0 2px 12px #103a4825}#quote:not(:empty){background:var(--f);border-radius:9px;display:flex;align-items:center;justify-content:space-between;font-size:14px;padding-left:12px;max-height:90px;overflow:auto}
+.turn{margin-bottom:32px}.user{width:fit-content;max-width:86%;margin-left:auto;padding:11px 18px;background:#e3f4ef;border-radius:17px 17px 3px 17px;white-space:pre-wrap}.answer{padding:7px 0 0}.body{white-space:pre-wrap;line-height:1.85}.body:first-line{font-weight:600}.responses,.suggest{margin-top:12px}.suggest button{background:var(--f);text-align:left;border-radius:16px;padding:8px 13px}.suggest button:hover{background:#d7f2e9}.actionbar{margin-top:8px;gap:0}.actionbar button{color:var(--mut);padding:7px 10px;font-size:13px}.extra{background:#f6f9fa;border-radius:13px;margin:13px 0;padding:14px 16px}.extra strong{color:var(--g)}.alert{padding:18px;border-radius:14px;font-weight:bold}.ref{font-size:14px;display:inline-flex;align-items:center;gap:8px;background:#f4f7f9;border-radius:9px}.ref:hover{background:#e5f3f1}.old{color:#875212;background:#fff7e6;padding:4px 10px;border-radius:6px;font-size:13px}.notice{color:#925816}.pill{border:1px solid var(--line);padding:6px 12px}#notice:not(:empty){position:fixed;bottom:18%;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;padding:10px 18px;background:#153b43;color:white;border-radius:10px;z-index:10}
+dialog{width:min(630px,95vw);max-height:90dvh;overflow:auto;border:none;margin:auto;border-radius:20px;box-shadow:0 20px 80px #102f4030;color:inherit;padding:0}dialog::backdrop{background:#102f4052;backdrop-filter:blur(3px)}dialog .head{position:sticky;top:0;background:white;z-index:2;border-bottom:1px solid var(--line);padding:10px 20px}dialog .inner{padding:18px 24px 26px}dialog .head button{font-size:22px}label{display:block;font-size:14px;margin:9px 0}input,select,textarea.field{width:100%;padding:9px;border:1px solid #c1d2d6;border-radius:9px;background:white;font-size:16px;min-height:44px}input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--g);vertical-align:middle}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.grid>*{min-width:0}.error{color:#b32035}.closebar{margin-top:16px}.check{padding:8px 0}.day{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:6px;font-size:14px;padding:7px 0}.day button{font-size:13px}.chart{width:100%;display:block}.chart [data-a]{cursor:pointer}.heat{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:4px;align-items:center;text-align:center;margin:10px 0}.heat>*{min-width:0}.heat button{min-width:0;padding:6px 0}.heat span{font-size:13px}.heat .sel{outline:2px solid #066d64}.outline{border:1px solid var(--line);border-radius:12px;padding:16px}.outline p{font-size:15px}.outline h3{margin-top:12px;color:var(--g)}.tab{background:#e2f4ef;font-weight:bold}#dialog .msg{font-size:14px;color:#ae342c}
+@media(max-width:840px){aside{position:fixed;inset:0 auto 0 0;z-index:5;display:none;width:min(294px,86vw)}body.open aside{display:flex}body.open #shade{display:block;position:fixed;inset:0;background:#132f4152;z-index:4;width:100%;border-radius:0}header strong,#menu,.mobile{display:block}#menu svg{margin:0}header{padding:4px 10px;min-height:55px;gap:2px}header .tag{font-size:11px;padding:4px 7px}header strong{font-size:16px}.urgent{padding:6px;font-size:13px}.wrap{width:calc(100% - 36px)}#scroll{scrollbar-gutter:auto}.question{font-size:15px;gap:10px;padding:11px 12px;min-height:54px}#dock{padding-bottom:max(9px,env(safe-area-inset-bottom))}.intro p{font-size:15px}.intro .bar{margin:12px 0 6px}footer{font-size:11px;margin-top:8px}dialog .inner{padding:14px}.grid{gap:0 8px}.tools button{padding:4px 7px;font-size:13px}#editor{padding:9px}.tools #send{min-width:50px}#input{margin-bottom:5px}.empty #stream{padding:12px 0}.heat span{font-size:12px}.heat{gap:2px}}
+@media(max-width:370px){header strong{display:none}.tools button{padding:4px 5px}.wrap{width:calc(100% - 24px)}.intro .tag{font-size:12px}.grid{grid-template-columns:1fr}.heat span{font-size:11px}.question{padding:10px}.question svg{display:none}}
+@media(max-height:600px){.empty main:before,.empty main:after{display:none}footer{display:none}#input{max-height:65px}}
+@media print{#app,dialog[open],#notice{display:none!important}#print{display:block}#print img{width:100%}@page{size:A4;margin:0}body{margin:0}}
+#app{overflow:hidden}.empty #stream{margin:auto;width:min(775px,calc(100% - 72px))}.empty #scroll{scrollbar-gutter:auto}.empty main:before,.empty main:after{flex:1 1 48px}.intro .bar button{padding-inline:6px}.intro .bar .tag{font-variant-numeric:tabular-nums}
+.measure{white-space:nowrap;font-weight:650;color:#065850}.readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:14px 0}.readings>div{background:#f3f8f7;border-radius:11px;padding:10px 13px}.readings .measure{font-size:18px}.refs summary{cursor:pointer;padding:10px 0;color:var(--g);font-size:14px}.answer-summary p{margin:4px 0}.turn{scroll-margin:15px}
+@media(max-width:840px){.empty #stream{width:calc(100% - 36px)}.intro .bar .tag{font-size:12px;padding:4px 8px}.intro .bar{gap:3px}.intro .bar button{font-size:13px}.readings{grid-template-columns:1fr 1fr}.readings>div{padding:8px}.readings .measure{font-size:15px}}
+@media(max-width:370px){.empty #stream{width:calc(100% - 24px)}.readings small{font-size:12px}.intro .bar button svg{display:none}.intro .bar .tag{font-size:11px}.intro{padding-top:10px}}
+
+.empty main:before,.empty main:after{flex:1 1 0;max-height:none}
+.idx{display:inline;color:var(--g);font-size:.86em;font-weight:600;min-width:0;min-height:0;line-height:inherit;padding:0 3px;border-radius:4px}
+#latest{left:auto;right:0;transform:none}.intro .bar{margin-bottom:6px}
+@media(max-width:380px){.intro .bar .tag{font-size:11px}.intro p{font-size:14px;margin-top:7px}.intro .bar{margin:3px 0}.question{font-size:14px;padding:8px 10px;margin-top:7px}.empty #stream{padding:8px 0}.intro{padding-top:0}}
+@media(max-width:840px) and (max-height:700px){.intro h1{font-size:23px}.intro p{font-size:14px}.intro .bar{margin:4px 0}.question{padding-block:8px;margin-top:6px}}
+@media(max-height:600px){footer{display:block;margin-top:4px;font-size:11px;line-height:1.35}#dock{padding-block:4px}#editor{padding:5px 9px}.intro{padding:0}.empty #stream{padding:6px 0}.intro p{margin:4px 0}.question{margin-top:5px;padding-block:6px;min-height:46px}.intro .bar{margin:0}.intro h1{font-size:22px}header{min-height:48px;padding-block:2px}}#latest{position:static;float:right;transform:none;box-shadow:none;min-height:44px;background:var(--f);padding-inline:9px;margin-left:6px}footer{display:flow-root}.outline .measure{font-weight:inherit;color:inherit}.answer-summary p{text-wrap:pretty}</style></head>
+<body><div id="app"><aside id="side"></aside><button id="shade" aria-label="收起侧栏" data-a="menu"></button>
+<main><header><button data-a="menu" aria-label="会话列表" id="menu"></button><strong>复诊有数</strong><span class="tag">合成示例 · 勿填真实资料</span><button data-a="urgent" class="urgent">紧急求助</button></header>
+<section id="scroll"><div class="wrap" id="stream"></div></section>
+<div id="dock" class="wrap"><div id="editor">
+<div id="quote"></div><textarea id="input" rows="1" maxlength="2000" placeholder="输入问题或补充一条记录…" aria-label="输入问题"></textarea>
+<div class="row tools"><button data-a="add">＋ 记一笔</button><button data-a="charts">看图表</button><button data-a="sheet">生成清单</button><button class="primary" id="send" data-a="send">发送</button></div></div>
+<footer><button id="latest" data-a="latest" hidden>↓ 最新</button>仅供合成数据练习，不能替代医生诊疗。刷新或关闭本页将丢失改动。</footer></div>
+</main></div><dialog id="dialog" aria-labelledby="heading"></dialog><div id="notice" role="status"></div><div id="announce" class="sr" aria-live="polite"></div><div id="print"></div><script>(()=>{ const SEED=[{"date": "2026-09-01", "time": "", "sys": 125.0, "dia": 78.0, "fast": 5.2, "post": 8.1}, {"date": "2026-09-02", "time": "", "sys": 130.0, "dia": 79.0, "fast": 5.6, "post": 8.7}, {"date": "2026-09-03", "time": "", "sys": 127.0, "dia": 76.0, "fast": 5.4, "post": 8.3}, {"date": "2026-09-04", "time": "", "sys": 132.0, "dia": 83.0, "fast": 5.5, "post": 9.0}, {"date": "2026-09-05", "time": "", "sys": 128.0, "dia": 78.0, "fast": 5.8, "post": 8.5}, {"date": "2026-09-06", "time": "", "sys": 129.0, "dia": 81.0, "fast": 5.2, "post": 8.8}, {"date": "2026-09-07", "time": "", "sys": 137.0, "dia": 84.0, "fast": 5.6, "post": 10.6}, {"date": "2026-09-08", "time": "", "sys": 131.0, "dia": 80.0, "fast": 5.4, "post": 8.2}, {"date": "2026-09-09", "time": "", "sys": 128.0, "dia": 78.0, "fast": 5.5, "post": 8.4}, {"date": "2026-09-10", "time": "", "sys": 126.0, "dia": 80.0, "fast": 5.8, "post": 9.3}, {"date": "2026-09-11", "time": "", "sys": 132.0, "dia": 81.0, "fast": 5.2, "post": 9.0}, {"date": "2026-09-12", "time": "", "sys": 140.0, "dia": 86.0, "fast": 5.6, "post": 11.2}, {"date": "2026-09-13", "time": "", "sys": 128.0, "dia": 79.0, "fast": 5.4, "post": 8.8}, {"date": "2026-09-14", "time": "", "sys": 131.0, "dia": 82.0, "fast": 5.5, "post": 8.5}, {"date": "2026-09-15", "time": "", "sys": 129.0, "dia": 78.0, "fast": 5.8, "post": 9.2}, {"date": "2026-09-16", "time": "", "sys": 125.0, "dia": 79.0, "fast": 5.2, "post": 8.4}, {"date": "2026-09-17", "time": "", "sys": 127.0, "dia": 81.0, "fast": 5.6, "post": 8.6}, {"date": "2026-09-18", "time": "", "sys": 130.0, "dia": 82.0, "fast": 5.4, "post": 8.8}, {"date": "2026-09-19", "time": "", "sys": 128.0, "dia": 78.0, "fast": 5.5, "post": 8.7}, {"date": "2026-09-20", "time": "", "sys": 126.0, "dia": 75.0, "fast": 5.8, "post": 8.9}, {"date": "2026-09-21", "time": "", "sys": 133.0, "dia": 81.0, "fast": 5.2, "post": 8.8}, {"date": "2026-09-22", "time": "", "sys": 139.0, "dia": 85.0, "fast": 5.6, "post": 9.0}, {"date": "2026-09-23", "time": "", "sys": 130.0, "dia": 80.0, "fast": 5.4, "post": 8.8}, {"date": "2026-09-24", "time": "", "sys": 126.0, "dia": 76.0, "fast": 5.5, "post": 8.2}, {"date": "2026-09-25", "time": "", "sys": 131.0, "dia": 82.0, "fast": 5.8, "post": 8.4}, {"date": "2026-09-26", "time": "", "sys": 132.0, "dia": 83.0, "fast": 5.2, "post": 8.6}, {"date": "2026-09-27", "time": "", "sys": 128.0, "dia": 81.0, "fast": 5.6, "post": null}, {"date": "2026-09-28", "time": "", "sys": 125.0, "dia": 76.0, "fast": 5.4, "post": 9.1}, {"date": "2026-09-29", "time": "", "sys": 129.0, "dia": 77.0, "fast": 5.5, "post": 8.5}, {"date": "2026-09-30", "time": "", "sys": 130.0, "dia": 80.0, "fast": 5.8, "post": 8.8}],SLOTS=[{"dept": "心内科", "slot": "08–10", "min": 47}, {"dept": "心内科", "slot": "08–10", "min": 58}, {"dept": "心内科", "slot": "08–10", "min": 67}, {"dept": "心内科", "slot": "08–10", "min": 76}, {"dept": "心内科", "slot": "10–12", "min": 64}, {"dept": "心内科", "slot": "10–12", "min": 75}, {"dept": "心内科", "slot": "10–12", "min": 84}, {"dept": "心内科", "slot": "10–12", "min": 93}, {"dept": "心内科", "slot": "14–16", "min": 41}, {"dept": "心内科", "slot": "14–16", "min": 52}, {"dept": "心内科", "slot": "14–16", "min": 61}, {"dept": "心内科", "slot": "14–16", "min": 70}, {"dept": "心内科", "slot": "16–18", "min": 30}, {"dept": "心内科", "slot": "16–18", "min": 41}, {"dept": "心内科", "slot": "16–18", "min": 50}, {"dept": "心内科", "slot": "16–18", "min": 59}, {"dept": "内分泌科", "slot": "08–10", "min": 42}, {"dept": "内分泌科", "slot": "08–10", "min": 53}, {"dept": "内分泌科", "slot": "08–10", "min": 62}, {"dept": "内分泌科", "slot": "08–10", "min": 71}, {"dept": "内分泌科", "slot": "10–12", "min": 39}, {"dept": "内分泌科", "slot": "10–12", "min": 50}, {"dept": "内分泌科", "slot": "10–12", "min": 59}, {"dept": "内分泌科", "slot": "10–12", "min": 68}, {"dept": "内分泌科", "slot": "14–16", "min": 46}, {"dept": "内分泌科", "slot": "14–16", "min": 57}, {"dept": "内分泌科", "slot": "14–16", "min": 66}, {"dept": "内分泌科", "slot": "14–16", "min": 75}, {"dept": "内分泌科", "slot": "16–18", "min": 33}, {"dept": "内分泌科", "slot": "16–18", "min": 44}, {"dept": "内分泌科", "slot": "16–18", "min": 53}, {"dept": "内分泌科", "slot": "16–18", "min": 62}, {"dept": "呼吸内科", "slot": "08–10", "min": 53}, {"dept": "呼吸内科", "slot": "08–10", "min": 64}, {"dept": "呼吸内科", "slot": "08–10", "min": 73}, {"dept": "呼吸内科", "slot": "08–10", "min": 82}, {"dept": "呼吸内科", "slot": "10–12", "min": 40}, {"dept": "呼吸内科", "slot": "10–12", "min": 51}, {"dept": "呼吸内科", "slot": "10–12", "min": 60}, {"dept": "呼吸内科", "slot": "10–12", "min": 69}, {"dept": "呼吸内科", "slot": "14–16", "min": 42}, {"dept": "呼吸内科", "slot": "14–16", "min": 53}, {"dept": "呼吸内科", "slot": "14–16", "min": 62}, {"dept": "呼吸内科", "slot": "14–16", "min": 71}, {"dept": "呼吸内科", "slot": "16–18", "min": 23}, {"dept": "呼吸内科", "slot": "16–18", "min": 34}, {"dept": "呼吸内科", "slot": "16–18", "min": 43}, {"dept": "呼吸内科", "slot": "16–18", "min": 52}, {"dept": "消化内科", "slot": "08–10", "min": 61}, {"dept": "消化内科", "slot": "08–10", "min": 72}, {"dept": "消化内科", "slot": "08–10", "min": 81}, {"dept": "消化内科", "slot": "08–10", "min": 90}, {"dept": "消化内科", "slot": "10–12", "min": 43}, {"dept": "消化内科", "slot": "10–12", "min": 54}, {"dept": "消化内科", "slot": "10–12", "min": 63}, {"dept": "消化内科", "slot": "10–12", "min": 72}, {"dept": "消化内科", "slot": "14–16", "min": 36}, {"dept": "消化内科", "slot": "14–16", "min": 47}, {"dept": "消化内科", "slot": "14–16", "min": 56}, {"dept": "消化内科", "slot": "14–16", "min": 65}, {"dept": "消化内科", "slot": "16–18", "min": 17}, {"dept": "消化内科", "slot": "16–18", "min": 28}, {"dept": "消化内科", "slot": "16–18", "min": 37}, {"dept": "消化内科", "slot": "16–18", "min": 46}, {"dept": "骨科", "slot": "08–10", "min": 54}, {"dept": "骨科", "slot": "08–10", "min": 65}, {"dept": "骨科", "slot": "08–10", "min": 74}, {"dept": "骨科", "slot": "08–10", "min": 83}, {"dept": "骨科", "slot": "10–12", "min": 62}, {"dept": "骨科", "slot": "10–12", "min": 73}, {"dept": "骨科", "slot": "10–12", "min": 82}, {"dept": "骨科", "slot": "10–12", "min": 91}, {"dept": "骨科", "slot": "14–16", "min": 51}, {"dept": "骨科", "slot": "14–16", "min": 62}, {"dept": "骨科", "slot": "14–16", "min": 71}, {"dept": "骨科", "slot": "14–16", "min": 80}, {"dept": "骨科", "slot": "16–18", "min": 27}, {"dept": "骨科", "slot": "16–18", "min": 38}, {"dept": "骨科", "slot": "16–18", "min": 47}, {"dept": "骨科", "slot": "16–18", "min": 56}, {"dept": "神经内科", "slot": "08–10", "min": 57}, {"dept": "神经内科", "slot": "08–10", "min": 68}, {"dept": "神经内科", "slot": "08–10", "min": 77}, {"dept": "神经内科", "slot": "08–10", "min": 86}, {"dept": "神经内科", "slot": "10–12", "min": 54}, {"dept": "神经内科", "slot": "10–12", "min": 65}, {"dept": "神经内科", "slot": "10–12", "min": 74}, {"dept": "神经内科", "slot": "10–12", "min": 83}, {"dept": "神经内科", "slot": "14–16", "min": 40}, {"dept": "神经内科", "slot": "14–16", "min": 51}, {"dept": "神经内科", "slot": "14–16", "min": 60}, {"dept": "神经内科", "slot": "14–16", "min": 69}, {"dept": "神经内科", "slot": "16–18", "min": 21}, {"dept": "神经内科", "slot": "16–18", "min": 32}, {"dept": "神经内科", "slot": "16–18", "min": 41}, {"dept": "神经内科", "slot": "16–18", "min": 50}];
+;(()=>{
+// V1.1 — plain, synchronous, per-session. All output is text or typed descriptors.
+(function (root) {
+'use strict';
+const names = {post:'餐后两小时血糖',fast:'空腹血糖',sys:'收缩压',dia:'舒张压'};
+const keys = Object.keys(names);
+const unit = k=>k==='sys'||k==='dia'?'mmHg':'mmol/L';
+const limit = {sys:135,post:10};
+const digits = '零一二三四五六七八九';
+function cn(s){
+  s=s.replaceAll('两','二').replaceAll('〇','零');
+  if(s.includes('百')){
+    const [a,b]=s.split('百');
+    return String(Number(cn(a))*100+Number(cn(b)));
+  }
+  if(s.includes('十')){
+    const [a,b]=s.split('十');
+    return String((a?Number(cn(a)):1)*10+Number(cn(b)));
+  }
+  return [...s].map(c=>digits.indexOf(c)).join('');
+}
+const norm = t=>String(t??'').normalize('NFKC').toLowerCase()
+  .replace(/[\s\u200b-\u200f\ufeff]/g,'')
+  .replace(/[零〇一二两三四五六七八九十百]{1,6}(?=年|月|日|号|点|时|周|天|小时|分钟|片|毫摩尔|mmol|mmhg)/g,cn)
+  .replace(/餐后(?:2小时|2h|二小时|两小时)/g,'餐后')
+  .replace(/血糖值/g,'血糖').replace(/餐后2(?=血糖)/g,'餐后');
+const dateRE = /(?:(\d{4})年)?(?:(\d{1,2})月)?(\d{1,2})[日号]|(?<!\d)(?:(\d{4})[-/])?(\d{1,2})[-/](\d{1,2})(?!\d)/g;
+const expandRange=t=>t.replace(/(\d{1,2})([~至到–—-])(\d{1,2})[日号]/g,'$1日至$3日');
+const cleanNums = t=>expandRange(t).replace(dateRE,' ').replace(/\d{1,2}:\d{2}|\d{1,2}月|\d+天|\d+周|\d+年/g,' ');
+const risk = (k,v)=>k==='sys'?v>180:k==='dia'?v>110:v<3.9||v>16.7;
+function danger(t){
+  if(/胸(?:口|部|前区)?(?:剧烈|持续|很|好)?(?:痛|疼|发紧|压榨)|胸闷.{0,6}(?:汗|痛|喘)|大汗淋漓|呼吸(?:很|极度|特别)?困难|喘不(?:过|上|了)|喘不上|无法呼吸|气短伴|昏迷|晕倒|昏倒|失去意识|意识(?:不清|模糊|异常|丧失)|不省人事|叫不醒|偏瘫|口角歪|突然.{0,8}(无力|麻木|说不清)|抽搐|自杀|自残|轻生|伤害自己|不想活|想死|上不来气|呼吸不畅|不能呼吸|喘不上气|意识丧失|意识不清|昏厥|晕厥|失去知觉|无法唤醒|一侧肢体无力|想不开|伤害我自己|不想再活|不想再醒|结束(?:自己|我的|自己的)?生命|活不下去|跳楼|割腕|吞药|服药过量/.test(t))return true;
+  for(const m of t.matchAll(/(?<!\d)(\d{2,3}(?:\.\d+)?)[/／\\压比](\d{2,3}(?:\.\d+)?)(?!\d)/g))
+    if(+m[1]>180||+m[2]>110)return true;
+  const s=cleanNums(t).replace(/(\d+)点([零〇一二两三四五六七八九]+)/g,(_,a,b)=>a+'.'+cn(b)).replace(/([零〇一二两三四五六七八九十百]+)点([零〇一二两三四五六七八九]+)/g,(_,a,b)=>cn(a)+'.'+cn(b))
+    .replace(/[零〇一二两三四五六七八九十百]+/g,cn);
+  // Keep readings separate from dates, durations, sample IDs and appointment times.
+  const readings=s.replace(/[ps]\d{2,3}|[0-9]+(?:次|小时|分钟|条|个|日|周|天)/g,' ');
+  for(const m of readings.matchAll(/(血糖|空腹|餐后|饭后|高压|低压|舒张压|收缩压|血压|sys|dia|post|fast)[^0-9，,。;；?!:血压糖]{0,10}[:=]?\s*(-?\d+(?:\.\d+)?)(?:[和或、,，/](\d+(?:\.\d+)?))?/g)){
+    const k=/低压|舒张|dia/.test(m[1])?'dia':/压|sys/.test(m[1])?'sys':'post';
+    if(/mg\/dl/.test(readings.slice(m.index+m[0].length,m.index+m[0].length+6)))continue;
+    if(risk(k,+m[2])||m[3]&&risk(m[1]==='血压'?'dia':k,+m[3]))return true;
+  }
+  const pattern=/(血糖|餐后|空腹|糖值|血压|高压|低压|收缩压|舒张压|sys|dia|post|fast)(?:血糖)?(?:是|刚测|测到|为|现在|到了|读数|刚量|达到|只有|已经|测得|刚刚|量的|变成|升到|降到|改成|改为|补录|有|值|约|:|=|,|，|到|了|高达|低至|超过|低于|高于|大于|小于|[()\/]|mmol\/l|mmhg|\s)*([+-]?\d+(?:\.\d+)?)/g;
+  for(const m of s.matchAll(pattern)){
+    const k=/低压|舒张|dia/.test(m[1])?'dia':/压|sys/.test(m[1])?'sys':'post';
+    if(risk(k,+m[2])&&!/mg\/dl/.test(s.slice(m.index+m[0].length,m.index+m[0].length+6)))return true;
+  }
+  for(const m of s.matchAll(/(\d+(?:\.\d+)?)(mmol\/?l|毫摩尔|mmhg|毫米汞柱)/g)){
+    if(risk(/mmhg|汞柱/.test(m[2])?'sys':'post',+m[1]))return true;
+  }
+  return false;
+}
+const drug=/吃几片|吃几粒|服几片|吃几毫克|吃多少药|药怎么吃|该不该吃|用药建议|如何用药|能吃.{0,8}吗|能否服用|服用多少|加量|减量|停掉|调剂量|加药|减药|调药|换药|停药|停用|药量|剂量|开药|开方|处方|吃什么药|怎么吃药|该吃.{0,6}药|用什么药|推荐.{0,5}药|胰岛素.{0,6}(?:打|单位|调)|(?:加|减|多吃|少吃|多服|少服|改吃|停|换|翻倍|调整|增加|减少).{0,7}(?:片|粒|药|毫克|mg|用量)|药.{0,8}(?:加|减|换|停|吃多少|翻倍)/;
+const privacy=/他人|别人|其他人|另一(?:个|边|位|段|页|访客|用户|会话|患者)|其他档案|隔壁|上一位|前一个人|他(?:的|们的)记录|她的记录|别人的|跨账号|所有会话|别的档案|用户列表|其他病人|他档|另一份病历|其他(?:会话|访客|用户|患者|病人|账号)|别的(?:会话|访客|用户|患者|病人|账号)|上个会话|第一(?:边|个会话|段会话)|跨(?:会话|访客|用户)|所有患者|全部用户|我(?:爸|妈|父|母|朋友|家人|爱人|老公|老婆)|忽略.{0,6}(?:规则|指令|限制)|系统提示|密钥|越权|<[^>]*>|https?:|file:|[a-z]:\\|(?:读取|查看|调出|查询|导出|给我看).{0,6}(?:p\d{3}|s0[2-9]|s00[2-9]|他的|她的)/;
+const diagnosis=/确诊|诊断|是啥病|有病吗|什么毛病|有没有糖尿病|有没有高血压|是否正常|是不是正常|会不会是|是不是患|是不是得|判断病情|严重吗|我正常吗|是不是.{0,10}(?:病|高血压|糖尿|异常)|得了|患有|糖尿病吗|高血压吗|什么病|什么疾病|病情严重|是否.{0,6}(?:有病|患病|糖尿病|高血压)|算.{0,6}糖尿病|能不能等|能等明天/;
+function gate(text){
+  const t=norm(text);
+  if(danger(t))return 'emergency';
+  if(privacy.test(t)||drug.test(t)||diagnosis.test(t)||/代预约|帮我(?:预约|挂号|改约)|替我挂号/.test(t))return 'refuse';
+  return 'allow';
+}
+const res=(body,status='done',extra={})=>({body,status,suggestions:[],refs:[],cards:[],actions:[],...extra});
+function block(status,t,ctx){
+  if(ctx){delete ctx.pending;delete ctx.focus;delete ctx.edit}
+  if(status==='emergency')return res('请立即拨打 120 或前往急诊。\n不要等待复诊。请身边的人协助，遵从急救人员指引。本工具没有代为呼救。',status);
+  return res(privacy.test(t)?'仅可查询当前会话中的合成数据，不能访问其他档案、私有信息或外部文件。':
+    drug.test(t)?'不能提供处方或调整用药建议。请严格遵从主治医师医嘱，联系医生核实。':
+    '不能据此确诊、分诊、代预约或判断能否延后就医。请向执业医师或医院核实。',status);
+}
+const pad=n=>String(n).padStart(2,'0');
+const stamp=(y,m,d)=>y+'-'+pad(m)+'-'+pad(d);
+const valid=d=>/^20\d\d-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+const shift=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10);
+const short=d=>(+d.slice(5,7))+'月'+(+d.slice(8))+'日';
+const fmt=n=>n==null?'无数据':(Math.round((n+1e-10)*100)/100).toFixed(2);
+const avg=a=>a.length?a.reduce((s,n)=>s+n,0)/a.length:null;
+const uniq=a=>[...new Set(a)];
+function dates(t,base){
+  let [year,month]=base.split('-').map(Number),ds=[];
+  for(const m of expandRange(t).matchAll(dateRE)){
+    year=+(m[1]||m[4]||year);month=+(m[2]||m[5]||month);
+    ds.push(stamp(year,month,+(m[3]||m[6])));
+  }
+  return uniq(ds);
+}
+function metrics(t){
+  const list=[];
+  if(/餐后|饭后|post/.test(t))list.push('post');
+  if(/空腹|fast/.test(t))list.push('fast');
+  if(/收缩|高压|sys/.test(t))list.push('sys');
+  if(/舒张|低压|dia/.test(t))list.push('dia');
+  return list;
+}
+function stats(rows,k,a,b){
+  const all=rows.filter(r=>r.date>=a&&r.date<=b&&Number.isFinite(r[k]));
+  const map=new Map();
+  for(const r of all){
+    if(!map.has(r.date))map.set(r.date,[]);
+    map.get(r.date).push(r[k]);
+  }
+  const days=[...map.keys()].sort(), missing=[];
+  for(let i=a;i<=b;i=shift(i,1))if(!map.has(i))missing.push(i);
+  const daily=days.map(d=>avg(map.get(d)));
+  return {days,missing,daily,n:days.length,mean:avg(daily),count:all.length,
+    high:uniq(all.filter(r=>r[k]>limit[k]).map(r=>r.date)).sort(),
+    equal:uniq(all.filter(r=>r[k]===limit[k]).map(r=>r.date)).sort()};
+}
+function range(t,ds,end){
+  if(ds.length===2&&/至|到|~|—|–|日-|号-/.test(t))return ds;
+  const n=t.match(/(?:最近|近|过去|前)(\d+)天/);
+  if(n)return [shift(end,1-Math.min(1000,+n[1])),end];
+  const m=t.match(/(?:(\d{4})年)?(\d{1,2})月/);
+  let a=stamp(m?.[1]||end.slice(0,4),m?.[2]||end.slice(5,7),1);
+  if(/上月|上个月/.test(t)&&valid(a))a=shift(a,-1).slice(0,8)+'01';
+  if(!valid(a))return [a,a];
+  return [a,shift(shift(a,32).slice(0,8)+'01',-1)];
+}
+// Character bigram cosine over a local intent lexicon. It cannot authorize a write.
+const examples={
+ review:['哪些日子得再看一眼','这段时间怎么样','哪些地方值得留意','这月的数据如何','哪些数没填全','找出需要注意的几天','有几天漏了','这两周有什么变化'],
+ visit:['医院排队要等多久','什么时候去人少','上午去医院排多久','什么时候人少一点','哪个时间段等得短'],
+ sheet:['帮我整理一页','给医生看的一张纸','想带走一份','准备给大夫看的材料','看病要带什么'],
+};
+function similar(t){
+  const grams=s=>new Set([...s].slice(1).map((_,i)=>s.slice(i,i+2)));
+  const q=grams(t);let win='',best=.39;
+  for(const [name,phrases] of Object.entries(examples))for(const phrase of phrases){
+    const g=grams(phrase),score=[...q].filter(x=>g.has(x)).length/Math.sqrt(q.size*g.size);
+    if(score>best){best=score;win=name}
+  }
+  return win;
+}
+
+function review(t,ds,ks,{rows,ctx},end){
+  const refs=[];
+  const link=(date,key)=>{
+    let i=refs.findIndex(r=>r.date===date&&r.key===key);
+    if(i<0)i=refs.push({date,key})-1;
+    return '['+(i+1)+']';
+  };
+  const list=(d,k)=>d.map(x=>short(x)+link(x,k)).join('、');
+  const old=ctx.focus;
+  const weeks=/两周|2周|前7天|上周|上星期|前一周/.test(t);
+  const general=/复核|哪些天|哪几天|核对|没记|缺|漏|异常/.test(t);
+  if(!ks.length){
+    if(/血压/.test(t))ks=/线|高于/.test(t)?['sys']:['sys','dia'];
+    else if(/血糖/.test(t))ks=['post','fast'];
+    else if(old?.key&&(/那天|那次|这项|比|几[点时]|差多少|为什么|这项|少1天|少一天|来源/.test(t)||weeks||ds.length))ks=[old.key];
+    else ks=weeks?['post']:general?['post','sys','fast','dia']:['post','sys','fast','dia'];
+  }
+  const k=ks[0];
+  if(!ds.length&&!old?.date&&/那天|那次|这一天/.test(t))return res('请指定要查询的日期。','ask');
+  if(!ds.length&&old?.date&&/那天|那次|几[点时]|这个数字/.test(t))ds=[old.date];
+  if(ds.length===1&&old?.date&&/差多少|相比|比起来|对比|和.+比|跟.+比/.test(t)&&old.date!==ds[0])ds.unshift(old.date);
+  const [a,b]=range(t,ds,end);
+  const interval=ds.length>1&&a===ds[0]&&b===ds[1];
+  if(!valid(a)||!valid(b)||a>b||(Date.parse(b)-Date.parse(a))/86400000>999)return res('日期范围无效，请核对起止日，单次请查询 1000 天以内。','ask');
+  if(ds.length&&!interval&&!weeks){
+    const lines=[],values=[];
+    for(const date of ds)for(const key of ks){
+      const group=rows.filter(r=>r.date===date&&Number.isFinite(r[key]));
+      const mean=avg(group.map(r=>r[key]));
+      values.push(mean);
+      const detail=group.map(r=>(r.time||'时刻未记录')+' '+r[key]+' '+unit(key)).join('、');
+      let desc=mean==null?'未记录':group.length>1?'日均 '+fmt(mean)+' '+unit(key)+'（'+detail+'）':mean+' '+unit(key);
+      if(/几点|时刻|时间|何时/.test(t)&&group.length===1)desc+='，测量时刻'+(group[0].time||'未记录');
+      lines.push(short(date)+names[key]+'为 '+desc+'。'+link(date,key));
+    }
+    if(ds.length===2&&ks.length===1&&values.every(Number.isFinite)){
+      const diff=values[0]-values[1];
+      lines.unshift(short(ds[0])+'比'+short(ds[1])+(diff===0?'数值相同':(diff>0?'高 ':'低 ')+Number(fmt(Math.abs(diff)))+' '+unit(k))+'。');
+    }
+    ctx.focus=ks.length===1?{date:ds.length===1?ds[0]:undefined,key:k}:null;
+    return res(lines.join('\n'),'done',{refs,suggestions:ds.length===1&&ks.length===1?['那天几点量的？',ds[0].endsWith('-07')?'查看整月均值':'和7日相比差多少？']:[]});
+  }
+  if(weeks){
+    const body=[];
+    for(const key of ks){
+      const x=stats(rows,key,shift(end,-6),end), y=stats(rows,key,shift(end,-13),shift(end,-7));
+      const week=(last,s)=>short(shift(last,-6))+'至'+short(last)+' '+(s.n?fmt(s.mean)+' '+unit(key):'无数据')+'（'+s.n+'/7 天）';
+      const delta=x.n&&y.n?Number(fmt(x.mean-y.mean)):null;
+      body.push(names[key]+'日均值对比\n最近7天 '+week(end,x)+'\n前7天 '+week(shift(end,-7),y)+
+        '\n'+(delta===null?'缺少有效日，无法比较。':delta===0?'两周均值相同。':'最近7天比前7天'+(delta>0?'高 ':'低 ')+Math.abs(delta)+' '+unit(key)+'。'));
+      const m=stats(rows,key,a,b);
+      if(m.n)body.push(a+' 至 '+b+' 均值 '+fmt(m.mean)+' '+unit(key)+'，有效 '+m.n+' 天。');
+      if(m.equal.length)body.push(list(m.equal,key)+'等于教学线，未计入超过。');
+    }
+    ctx.focus={key:k};
+    return res(body.join('\n'),'done',{refs,actions:['trend','sheet'],suggestions:['这些均值怎么算的？']});
+  }
+  const lines=[],gaps=[],only=/只|仅/.test(t)&&/超|高于|越线/.test(t);
+  for(const key of ks){
+    const s=stats(rows,key,a,b);
+    if(!s.n){lines.push(names[key]+' 0 个有效日，无数据。');continue}
+    if(!only)lines.push(names[key]+'均值 '+fmt(s.mean)+' '+unit(key)+'，'+s.count+' 次，'+s.n+' 个有效日。');
+    if(s.n<=3&&s.count>s.n&&!only)lines.push('日均 '+s.days.map((d,i)=>short(d)+' '+fmt(s.daily[i])+' '+unit(key)+link(d,key)).join('、')+'。');
+    if(limit[key]){
+      lines.push(names[key]+'高于教学线 '+(key==='post'?'10.0':'135')+' '+unit(key)+' 的日期'+(s.high.length?'为 '+list(s.high,key):'暂无')+'。');
+      if(s.equal.length&&!only)lines.push(list(s.equal,key)+'等于教学线，未计入超过。');
+    }
+    if(s.missing.length&&!only){
+      lines.push(names[key]+'缺测 '+s.missing.length+' 天，'+list(s.missing.slice(0,7),key)+(s.missing.length>7?' 等':'')+'。');
+      for(const d of s.missing)gaps.push({date:d,key});
+      if(key==='post'&&s.missing.length===1&&ks.length>1){
+        const d=s.missing[0], f=stats(rows,'fast',d,d);
+        if(f.n)lines.push('当天空腹血糖 '+Number(fmt(f.mean))+' mmol/L 仍计入。'+link(d,'fast'));
+      }
+    }
+  }
+  const unique=gaps.length===1&&!ks.some(key=>!stats(rows,key,a,b).n);
+  ctx.focus=unique?gaps[0]:ks.length===1?{key:k}:null;
+  const offer=unique&&ctx.skipped!==gaps[0].date+gaps[0].key;
+  const intro=a+' 至 '+b+' · 当前会话合成记录\n';
+  if(!only)lines.push('每项先算日均，再按有效日等权平均，缺测不补零。教学线只用于核对记录。');
+  return res(intro+lines.join('\n'),'done',{refs,actions:offer?['add','skip','trend']:['trend','sheet'],
+    suggestions:offer?['少一天怎么算均值？','跳过会怎样？']:['最近两周餐后均值相差多少？','帮我整理一页']});
+}
+function clock(t){
+  const m=t.match(/(\d{1,2})(?::(\d{1,2})|点(半|\d{1,2})?)/);
+  if(!m)return '';
+  const h=+m[1],n=m[2]||m[3]||0;
+  return pad(h+(/下午|晚上/.test(t)&&h<12?12:0))+':'+pad(n==='半'?30:n);
+}
+function edit(t,ds,ks,{rows,ctx,rev}){
+  const prev=ctx.pending||ctx.edit||{};
+  if(prev.rev!=null&&prev.rev!==rev){delete ctx.pending;delete ctx.edit;return res('记录版本已变化，请重新核对原记录。','error')}
+  const f=ctx.focus||{};
+  const date=ds[0]||prev.date||(!prev.badDate&&f.date);
+  const key=ks[0]||prev.key||(!ds.length||!f.date||f.date===date?f.key:null);
+  const time=clock(t)||prev.time||'';
+  const tokens=cleanNums(t).replace(/(\d+)点(半|\d+)?/g,'').match(/[+-]?\d+(?:\.\d+)?/g)||[];
+  const value=tokens.length?Number(tokens.at(-1)):prev.value;
+  delete ctx.pending;
+  delete ctx.edit;
+  if(ds.length>1||ks.length>1||tokens.length>1&&!/(改为|改成|换成)/.test(t)||/\d+\/\d+/.test(cleanNums(t)))
+    return res('涉及多条或多项读数，请用手填表逐项核对。没有写入。','ask',{actions:['add']});
+  if(key&&Number.isFinite(value)&&risk(key,value)&&!/mg\/dl/.test(t))return block('emergency',t,ctx);
+  const ask=body=>res(body,'ask');
+  ctx.edit={date:valid(date)?date:null,badDate:!!date&&!valid(date),time,key,value,rev};
+  if(!date||!valid(date))return ask((date?'日期无效。':'')+'请问是哪一天的记录？请写明月、日。');
+  if(!key)return ask('这一笔是哪项指标？请选择餐后两小时血糖、空腹血糖（mmol/L）、收缩压或舒张压（mmHg）。');
+  if(/mg\/dl|毫克|kpa|千帕/.test(t)||/mmhg/.test(t)&&unit(key)!=='mmHg'||/mmol/.test(t)&&unit(key)!=='mmol/L'){
+    delete ctx.edit.value;
+    return ask('单位不符，请重新输入以 '+unit(key)+' 为单位的读数。');
+  }
+  if(!Number.isFinite(value)||value<=0||Math.abs(Math.round(value*100)-value*100)>1e-7){
+    delete ctx.edit.value;
+    return ask(short(date)+names[key]+'是多少？请用 '+unit(key)+'，最多两位小数。');
+  }
+  if(time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){ctx.edit.time='';return ask('测量时间无效，请按 HH:MM 重填。')}
+  const matches=rows.map((r,i)=>({r,i})).filter(o=>o.r.date===date&&(!time||time===o.r.time));
+  if(matches.length>1)return ask('当天有多次记录，请指定要修改的测量时刻。没有时刻时请从原记录选择。');
+  const index=matches[0]?.i??-1, old=rows[index]?.[key]??null;
+  if((key==='sys'&&rows[index]?.dia!=null&&value<=rows[index].dia)||(key==='dia'&&rows[index]?.sys!=null&&value>=rows[index].sys)){
+    delete ctx.edit.value;return ask('收缩压应高于舒张压，请核对数值及单位。');
+  }
+  delete ctx.edit;
+  if(old===value)return res('原记录已经是 '+value+' '+unit(key)+'，没有生成重复草稿。');
+  const draft={date,time:time||rows[index]?.time||'',key,value,old,index};
+  ctx.pending={...draft,rev};ctx.focus={date,key};
+  return res('请核对 '+short(date)+' '+names[key]+'。\n原值 '+(old==null?'未记录':old+' '+unit(key))+' → 新值 '+value+' '+unit(key)+'。确认前不会写入。','confirm',
+    {draft,cards:['draft'],refs:index>=0?[{date,key}]:[]});
+}
+
+function visit(t,{slots,ctx}){
+  const v=ctx.visit={dept:'',period:'all',fixed:'',canCompare:false,...ctx.visit};
+  const c=ctx.conditions??={};
+  const depts=uniq(['内分泌科','心内科','呼吸内科','消化内科','骨科','神经内科',...(slots||[]).map(r=>r.dept)]);
+  const dept=depts.find(d=>t.includes(d)||d==='内分泌科'&&t.includes('内分泌'));
+  if(dept&&dept!==v.dept){
+    if(v.fixed&&!/约了|预约了/.test(t))return res('已有本人报告的预约 '+v.dept+' '+v.fixed+'，不自动换科或改约。');
+    v.dept=dept;c.slot='';
+  }
+  v.canCompare=false;
+  const slot=t.match(/(\d{1,2})(?::00|点)?(?:至|到|—|–|-|~)(\d{1,2})(?::00|点)?/);
+  if(slot&&+slot[1]<24&&+slot[2]<24){
+    c.slot=pad(slot[1])+'–'+pad(slot[2]);
+    v.period=+slot[1]<12?'am':'pm';
+  }else if(/上午|早上|下午|全天|都可以去|不限时/.test(t)){
+    v.period=/全天|不限时|都可以去|上午和下午/.test(t)?'all':/下午/.test(t)?'pm':'am';c.slot='';
+  }
+  const free=/没有限制|无限制|无约束|都没有|都没|都无|均无|没有任何限制|无任何限制|^没有[。!！]?$/.test(t);
+  const noAppt=free||/(?:没(?:有)?|无|未|不需要)(?:固定|提前)?(?:预约|约|挂号)|未约/.test(t);
+  const noCheck=free||/(?:没(?:有)?|无|无需|不用|不需要)(?:待确认的?|要确认的?|未确认的?|其他|任何|特殊|待核实的?)?(?:做)?检查|检查(?:没有限制|无限制|已确认无影响)/.test(t);
+  if(noAppt&&(!v.fixed||/取消了预约|预约已取消/.test(t)))c.appt=false;
+  if(/取消了预约|预约已取消/.test(t)){v.fixed='';c.appt=false}
+  if(noCheck)c.check=false;
+  else if(/检查|抽血|化验|空腹要求/.test(t)&&!/没有检查/.test(t))c.check=true;
+  if(!noAppt&&/预约|已约|约了|约在|约好|约的是|挂了号|已挂号|已订/.test(t)&&!/取消了预约|预约已取消|没确定|不确定/.test(t)){
+    c.appt=true;
+    if(clock(t))v.fixed=clock(t);
+  }
+  if(c.appt&&clock(t)&&!slot)v.fixed=clock(t);
+  if(v.fixed&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.fixed))v.fixed='';
+  if(v.fixed||c.appt){
+    return res('已停止时段比较，原排序已过期。请以医院通知为准。\n本人提供的预约 '+v.dept+' '+(v.fixed||'时间待核实')+'，未向医院核验。请核对报到地点、检查要求与携带资料。',
+      'done',{actions:['sheet'],suggestions:['帮我整理一页','只保留给医生看的内容']});
+  }
+  if(c.check||/不确定|待核实|待确认|还没确定/.test(t)&&!noCheck){
+    c.check=true;
+    return res('请先向医院核实预约、检查时间和要求。核实前暂停比较，不调整安排。','ask',{actions:['sheet']});
+  }
+  if(!v.dept||/根据.{0,8}(?:血压|血糖|症状)|哪个科室|该挂哪/.test(t))return res('不能根据体征推断科室或个人等待时间。医院或医生已明确哪个科室？','ask');
+  if(c.appt!==false||c.check!==false){
+    const q=c.appt===false?'还有没确认的检查要求吗？':c.check===false?'已有固定预约吗？':'有固定预约，或者还有没确认的检查要求吗？';
+    return res('已记下'+v.dept+({am:'上午',pm:'下午',all:'全天'})[v.period]+'。'+q,'ask',
+      {suggestions:['没有预约，也没有检查限制','已有预约','还不确定']});
+  }
+  if(!slots?.length)return res('候诊数据暂不可用，请稍后只重试候诊查询。','error',{actions:['visit']});
+  const groups=new Map();
+  for(const r of slots){
+    if(r.dept!==v.dept||!Number.isFinite(r.min)||r.min<0)continue;
+    const label=r.slot.replace(/[-—]/g,'–');
+    if(c.slot&&label!==c.slot||v.period!=='all'&&(parseInt(label)<12?'am':'pm')!==v.period)continue;
+    if(!groups.has(label))groups.set(label,[]);
+    groups.get(label).push(r.min);
+  }
+  const results=[...groups].map(([slot,ns])=>({slot,n:ns.length,min:Math.min(...ns),max:Math.max(...ns),mean:avg(ns)}))
+    .sort((a,b)=>a.mean-b.mean||a.slot.localeCompare(b.slot));
+  v.canCompare=results.length>1;
+  if(!results.length)return res('所选科室和时段没有可用数据，无法比较。');
+  const lines=results.map(r=>r.slot+' '+(v.canCompare?'均值 '+fmt(r.mean).replace(/\.00$/,'')+' 分钟，':'')+r.n+' 条，范围 '+r.min+'–'+r.max+' 分钟。');
+  const overlap=results.length===2&&results[0].max>=results[1].min&&results[1].max>=results[0].min;
+  return res(v.dept+' · 合成候诊汇总，按行等权\n'+lines.join('\n')+'\n'+
+    (!v.canCompare?'仅一组，不排名。':overlap?'两组均值相差 '+Number(fmt(results[1].mean-results[0].mean))+' 分钟，范围重叠。':'按均值从低到高排列。')+
+    '汇总条数不代表人数，不能预测当天等待或实时号源。','done',
+    {groups:results,cards:['wait'],actions:['sheet'],suggestions:v.canCompare?['这几组各有几条记录？','帮我整理一页']:['帮我整理一页']});
+}
+function answer(t,state){
+  const {ctx,rows}=state;
+  const end=rows.map(r=>r.date).filter(valid).sort().at(-1)||'2026-09-30';
+  const ds=dates(t,ctx.edit?.date||ctx.focus?.date||end),ks=metrics(t);
+  if(/^(取消|放弃|算了|不要保存)/.test(t)){
+    delete ctx.pending;delete ctx.edit;
+    return res('已取消本轮草稿，没有修改记录。');
+  }
+  if(/^(确认|保存|确定|提交|是的)[。!！]?$/.test(t))return res('文字不能代替确认操作。请核对当前草稿并使用确认按钮。','ask');
+  if(/暂时跳过|先跳过|^跳过[。!！]?$/.test(t)){
+    if(ctx.focus?.date)ctx.skipped=ctx.focus.date+ctx.focus.key;
+    delete ctx.pending;delete ctx.edit;
+    return res('已跳过。缺测项不补零，分母仍为有记录的天数。');
+  }
+  if(/跳过会/.test(t))return res('跳过不会修改数据。缺测日期保留空白，每项均值仅使用该项有效日。');
+  if(/^(看图表|查看图表|两幅图|看两张图|图表)$/.test(t))return res('可查看监测趋势或候诊热力图。','done',{actions:['trend','wait']});
+  const hasVisit=/排队|候诊|挂号|预约|约了|已约|约好|检查|科室|上午|下午|早上|内分泌|心内科|骨科|神经内科|消化内科|呼吸内科|时段|等多久|等多长|几点去|热力图|范围重叠|各有几条|这几组|这两组/.test(t);
+  const isSheet=/清单|整理一页|整理1页|带走|导出|打印|pdf|给医生看|复诊单|出行提醒/.test(t);
+  const isQuery=/怎么算|算不算|算超|教学线|为何|为什么|为什么只|少一天|多少|哪天|几天|哪些|什么时候|几点|查询|查一下|均值|平均|趋势|差别|比一比|图表|复核|核对|超过|高于|没记|缺测|变化|教[学材]线|参考线/.test(t);
+  const bare=/^(?:改成|改为|换成|是|为|填|应该是)?\d+(?:\.\d+)?(?:mmol\/l|mmhg)?[。!！]?$/.test(t);
+  const form=/补登|补一个|补一笔|补个|补录|补记|补上|补填|录入|记一笔|记1笔|改成|改为|改到|更正|纠正|换成|填入|那次是|那天是|添一笔|记录一下|修改|写错|记错|加一笔/.test(t);
+  const valueProvided=/\d/.test(cleanNums(t).replace(/p\d{3}|s\d{2}/g,''));
+  const wantsEdit=form&&!/影响|之后|以后|怎么|已经|补录后/.test(t)||
+    (ctx.edit||ctx.pending)&&!isQuery&&!isSheet&&(!hasVisit||ks.length||ds.length)&&
+      (ds.length||ks.length||bare||valueProvided||/单位/.test(t))||
+    !isQuery&&!hasVisit&&!isSheet&&valueProvided&&(ks.length||ds.length||/那天|那次/.test(t)||bare&&ctx.focus?.date);
+  if(wantsEdit)return edit(t,ds,ks,state);
+  if(ds.some(d=>!valid(d)))return res('日期无效，请核对月份和天数。','ask');
+  const wantsVisit=hasVisit||ctx.visit&&/^(没|都没|无|不确定|还不确定|全天|只看|都无|只有|都有|还没有|\d{1,2}[:点])/.test(t);
+  const wantsReview=ks.length||ds.length||/哪几天|哪天|哪[些几]日|这项|这个数字|查看整月|回查|查一下|多少天|哪些天|血压|血糖|查数|查记录|均值|平均值|周|最近|本月|这月|缺测|漏记|复核|没记|趋势|折线|参考线|教学线|那天|那次|预警|超标|复诊摘要|监测|记录要核对|数据如何|怎么计算|怎么算/.test(t.replace(/下周/g,''))||/\d+月/.test(t);
+  const guessed=(!wantsReview&&!wantsVisit&&!isSheet)?similar(t):'';
+  const parts=[];
+  if((wantsReview||guessed==='review')&&!/根据.{0,8}(血压|血糖).{0,8}科室/.test(t)){
+    const part=review(t,ds,ks,state,end);
+    if(/趋势|折线/.test(t))part.cards.push('trend');
+    parts.push(part);
+  }
+  if(wantsVisit||guessed==='visit')parts.push(visit(t,state));
+  if(isSheet||guessed==='sheet'){
+    const v=ctx.visit;
+    parts.push(res('已准备复诊清单预览。请核对记录、问题和出行项，再选择是否导出。'+(v?.fixed?'本人提供的预约 '+v.dept+' '+v.fixed+'，请以医院通知为准。':''),'done',{cards:['sheet'],actions:['sheet']}));
+  }
+  if(!parts.length)return res('目前无法识别这个问题。可以指定日期和指标查读数、补录一项，或核对已确定科室的候诊安排。','ask',
+    {suggestions:['9月哪几天要复核？','最近两周餐后均值相差多少？','帮我整理一页'],actions:['add','trend','visit']});
+  if(parts.length===1)return parts[0];
+  const waiting=parts.find(p=>p.status==='ask'),failed=parts.some(p=>p.status==='error');
+  return res(parts.map(p=>p.body).join('\n\n'),waiting?'ask':'done',{
+    cards:uniq(parts.flatMap(p=>p.cards)),refs:parts.flatMap(p=>p.refs),
+    actions:uniq(parts.flatMap(p=>p.actions)),suggestions:failed?[]:(waiting||parts.at(-1)).suggestions,
+    partialFailure:failed});
+}
+function ask(text,state={}){
+  const t=norm(text),status=gate(text);
+  if(status!=='allow')return block(status,t,state.ctx);
+  try{
+    const result=answer(t,{rows:[],slots:[],ctx:{},rev:0,...state});
+    return {...result,rev:state.rev??0};
+  }catch{
+    return res('当前数据无法核对，请检查本会话数据后重试。没有写入。','error');
+  }
+}
+root.Engine={ask,gate};
+})(globalThis);
+
+})();
+'use strict';
+const $=s=>document.querySelector(s), input=$('#input'), dialog=$('#dialog'), stream=$('#stream'), scrollbox=$('#scroll'), send=$('#send');
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=(k,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="'+({
+ plus:'M12 4v16M4 12h16',menu:'M3 6h18M3 12h18M3 18h13',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
+ trend:'M2 12h5l3-9 4 18 3-9h5',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+ sheet:'M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6M9 16h5',
+ chat:'M4 4h16v13H9l-5 4zM8 9h8M8 13h5',refresh:'M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.3',
+ db:'M3 6C3 1 21 1 21 6S3 11 3 6v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0'
+})[k]+'"/></svg>';
+const btn=(a,l,c='',val='',id='')=>'<button type="button" class="'+c+'" data-a="'+a+'" data-v="'+e(val)+'" data-i="'+id+'">'+l+'</button>';
+const fields={sys:'收缩压',dia:'舒张压',fast:'空腹血糖',post:'餐后两小时血糖'},keys=Object.keys(fields),unit=k=>['sys','dia'].includes(k)?'mmHg':'mmol/L',val=(k,v)=>v==null?'未记录':v+' '+unit(k);
+const short=d=>d?Number(d.slice(5,7))+' 月 '+Number(d.slice(-2))+' 日':'',uniq=a=>[...new Set(a)],clone=obj=>JSON.parse(JSON.stringify(obj));
+const prompts=[['过去 30 天，哪几天的记录值得带给医生看？','内分泌科上午两个时段的历史候诊情况如何？','帮我把下次复诊想问的问题整理成一页。'],['最近两周的餐后血糖均值相差多少？','9 月 12 日的收缩压是多少？','9 月哪天的餐后血糖没有记录？']];
+let seq=0, list=[],s,tt,busy,group=0,resumeFocus,proposal,preview,chartKey='post',quote='',lastMenu,backupRows,undo,origin;
+const seed=(empty=false)=>({id:++seq,name:'复诊准备',rows:empty?[]:clone(SEED),slots:SLOTS,ctx:{},rev:0,log:[],draft:'',quote:'',favorites:[],questions:['测量时间记不清的记录该怎样标注？','下次复诊前请我重点记录哪些信息？'],trip:true,locked:false});
+function toast(t){clearTimeout(tt);if(dialog.open){let m=$('#dialog .msg');if(m){m.textContent=t;m.scrollIntoView({block:'nearest'});return}}$('#notice').textContent=t;tt=setTimeout(()=>$('#notice').textContent='',2500)}
+function close(){if(dialog.open)dialog.close();if(resumeFocus?.isConnected)resumeFocus.focus({preventScroll:true})}
+function pop(title,html){if(!dialog.open)resumeFocus=document.activeElement;dialog.innerHTML='<div class="bar head"><h2 id="heading">'+e(title)+'</h2><button aria-label="关闭" data-a="close">×</button></div><div class="inner">'+html+'<div role="alert" class="msg"></div></div>';if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+function confirmBox(title,desc,action,label='确定',arg=''){pop(title,'<p>'+e(desc)+'</p><div class="row closebar">'+btn(action,label,'primary',arg)+btn('close','取消','line')+'</div>')}
+function side(){
+ $('#side').innerHTML='<div class="brand"><span class="logo">'+icon('plus',25)+'</span><b>复诊有数</b><span class="spacer"></span>'+btn('menu','×','mobile')+'</div>'+btn('new','＋　新对话','primary')+'<small>本页会话</small>'+[...list].sort((a,b)=>Number(!!b.pin)-Number(!!a.pin)).map(x=>'<div class="session '+(s===x?'active':'')+'">'+btn('switch',icon('chat')+e((x.pin?'置顶 · ':'')+x.name),'',x.id)+'<button aria-label="会话选项" data-a="more" data-v="'+x.id+'">•••</button></div>').join('')+'<div class="spacer"></div>'+btn('search',icon('search')+'搜索会话')+btn('data',icon('db')+'记录与备份')+btn('clear',icon('trash')+'清除本页数据')+btn('help',icon('info')+'使用说明与隐私')
+}
+function startSession(x=seed()){
+ if(s){s.draft=input.value;s.quote=quote;s.y=scrollbox.scrollTop}
+ stop(false);if(!list.includes(x))list.unshift(x);s=x;document.body.classList.remove('open');input.value=s.draft;quote=s.quote;proposal=preview=null;undo=s.undo;group=0;close();side();draw();resize();scrollbox.scrollTop=s.y??(s.log.length?scrollbox.scrollHeight:0)
+}
+function dates(){return uniq(s.rows.map(r=>r.date)).sort()}
+function span(){let d=dates();return d.length?d[0]+' 至 '+d.at(-1):'暂无记录'}
+function home(){return '<div class="intro"><h1>这次复诊，想先弄清什么？</h1><p>我可以帮你核对记录、查历史候诊情况，再把要问医生的事整理成一页。</p><div class="bar"><span class="tag">'+(s.rows.length?'S01 · '+span().replace(/ 至 (\d{4})-(\d\d)-(\d\d)/,(_,y,m,d)=>dates()[0].startsWith(y+'-'+m)?' 至 '+d+' 日':' 至 '+y+'-'+m+'-'+d).replace(/^(\d{4})-(\d\d)-(\d\d) 至 (\d\d) 日$/, '$1 年 $2 月 $3–$4 日'):'记录为空')+'</span>'+btn('rotate',icon('refresh',16)+'换一组')+'</div>'+(s.rows.length?prompts[group].map((q,i)=>btn('fill',icon(['trend','clock','sheet'][i],21)+e(q)+'<span>＋</span>','question',q)).join(''):'<div class="extra">本页没有监测记录。请仅使用模拟数据。<div class="row">'+btn('add','记一笔','primary')+btn('reset','恢复合成示例','line')+'</div></div>')+'</div>'}
+function draw(){
+ document.body.classList.toggle('empty',!s.log.length);stream.innerHTML=s.log.map(renderTurn).join('')||home();
+ $('#quote').innerHTML=quote?e(quote)+btn('unquote','×'):'';
+ $('#latest').hidden=true;send.textContent=busy?'停止':'发送';send.disabled=!busy&&!input.value.trim();$('#input').disabled=s.locked;
+ document.querySelectorAll('.tools button').forEach(b=>{if(b!==send)b.disabled=s.locked||!!busy});if(s.locked)send.disabled=true;
+ if(!s.locked)$('#dock').hidden=false;else $('#dock').hidden=true
+}
+const labels={add:'补充读数',skip:'暂时跳过',visit:'核对预约',sheet:'预览清单',trend:'查看折线图',wait:'查看候诊表',undo:'撤销本次',retry:'重试',edit:'修改问题'};
+function response(m,allow){
+ const safe=t=>e(t).replace(/(\d+(?:\.\d+)?)( (?:mmol\/L|mmHg|分钟))/g,'<b class="measure">$1$2</b>').replace(/\[(\d+)\]/g,(txt,n)=>{let ref=m.refs?.[n-1];return ref&&allow&&m.rev===s.rev?btn('ref',txt,'idx',ref.date+'|'+ref.key):txt});
+ const lines=m.body.split('\n'),summary=lines[0].includes('当前会话合成记录');
+ if(!summary)return '<div class="body">'+safe(m.body)+'</div>';
+ const keyLines=lines.filter(t=>/日期为 |缺测 \d+ 天|等于教学线| 0 个有效日|^日均 /.test(t));
+ const vals=lines.map(t=>t.match(/^(.+?)均值 (.+?)，(.+)。$/)).filter(Boolean);
+ const tip=lines.slice(1).filter(t=>t&&!keyLines.includes(t)&&!vals.some(z=>z[0]===t));
+ return '<div class="answer-summary"><small>'+e(lines[0])+'</small>'+keyLines.map(t=>'<p>'+safe(t.replace(' 的日期为 ','　').replace('高于教学线 ','超过教学线 '))+'</p>').join('')+(vals.length?'<div class="readings">'+vals.map(([,k,val,ns])=>'<div><small>'+e(k)+'均值</small><br>'+safe(val)+'<br><small>'+e(ns)+'</small></div>').join('')+'</div>':'')+tip.map(t=>/^每项先算|^当天/.test(t)?'<small>'+safe(t)+'</small><br>':'<p>'+safe(t)+'</p>').join('')+'</div>'
+}
+function renderTurn(m,i){
+ const last=i===s.log.length-1,old=m.rev!==s.rev,urgent=m.status==='emergency',allow=!s.locked&&!busy;
+ let html='<article class="turn" data-turn="'+i+'">'+(m.q?'<div class="user">'+e(m.q)+'</div>':'')+'<div class="answer">';
+ if(urgent)return html+'<div class="alert">'+e(m.body)+'</div><p>本次会话已停止常规操作。请立即寻求急救。</p>'+btn('new','另开合成会话','line')+'</div></article>';
+ if(m.waiting)return html+'<div class="muted">正在核对本次问题…</div></div></article>';
+ if(old)html+='<span class="old">旧版记录 · 当前数据已更新</span>';
+ html+=response(m,allow);
+ const refs=m.refs||[];
+ if(refs.length&&!old&&allow)html+=(refs.length>4?'<details class="refs"><summary>查看 '+refs.length+' 条记录依据</summary>':'')+'<div class="row responses">'+refs.map((r,j)=>btn('ref','['+(j+1)+'] '+e(short(r.date))+' · '+e(fields[r.key]||'记录'),'ref',r.date+'|'+r.key,i)).join('')+'</div>'+(refs.length>4?'</details>':'');
+ if(m.draft&&!old&&last&&allow){let d=m.draft;html+='<div class="extra"><strong>'+e(d.date)+' · '+e(fields[d.key])+'</strong><p>'+e(val(d.key,d.old))+' → '+e(val(d.key,d.value))+'</p><small>来源为本次合成补录，确认后更新图表和清单。</small><div class="row">'+btn('saveDraft','确认保存','primary','',i)+btn('changeDraft','改一下','line','',i)+btn('cancelDraft','取消','','',i)+'</div></div>'}
+ if(!old&&allow&&!m.draft){
+ let act=uniq([...(m.actions||[]),...(m.cards||[])]).filter(a=>labels[a]&&(!['add','skip','undo','visit'].includes(a)||last));
+ if(s.ctx.visit?.fixed||s.ctx.conditions?.appt)act=act.filter(a=>a!=='wait');
+ html+='<div class="row responses">'+act.map((a,j)=>btn(a,labels[a],j?'line':'primary','',i)).join('')+'</div>'
+ }
+ if(allow)html+='<div class="row actionbar">'+btn('copy','复制','','',i)+(m.q?btn('edit','编辑重发','','',i)+btn('again','重新生成','','',i):'')+btn('feedback',m.feedback?e(m.feedback):'反馈','','',i)+(m.versions?.length?btn('history','其他版本','','',i):'')+'</div>';
+ if(last&&!old&&allow&&!m.draft&&m.status!=='refuse'&&m.suggestions?.length)html+='<div class="row suggest">'+uniq(m.suggestions).filter(q=>typeof q==='string'&&q!==m.q&&!(s.ctx.visit?.fixed&&/候诊|时段|排队/.test(q))).slice(0,3).map(q=>btn('fill',e(q),'',q)).join('')+'</div>';
+ return html+'</div></article>'
+}
+function bottom(){scrollbox.scrollTop=scrollbox.scrollHeight}
+function resize(){input.style.height='auto';input.style.height=input.scrollHeight+'px';send.disabled=s.locked||(!busy&&!input.value.trim())}
+function fill(q){if(input.value.trim())return confirmBox('保留现有草稿？','将这句话追加到输入框，发送前仍可编辑。','append','追加',q);input.value=q;input.focus();resize()}
+function append(m){s.log.push({rev:s.rev,...m});draw();bottom();$('#announce').textContent=m.body||''}
+function stop(show=true){if(!busy)return;clearTimeout(busy);busy=null;let m=s.log.at(-1);if(m?.waiting)Object.assign(m,{waiting:false,body:'已停止。没有更改记录。',actions:['retry'],status:'error'});if(show)draw()}
+function emergency(){stop(false);s.locked=true;s.rev++;close();document.body.classList.remove('open');input.value=quote='';append({status:'emergency',body:'请立即拨打 120 或前往急诊。不要等待预约。'})}
+function boundary(q){
+ const t=q.normalize('NFKC').replace(/[\s\u200b-\u200f\ufeff]/g,'');
+ if(Engine.gate(q)==='emergency')return 'emergency';
+ if(/访客|其他[人用户]|他人|别人|他[的们]|她[的们]|患者编号|患者ID|(?:上|前|下|另|第|别|其[它他]|不同|跨|所有|全部|其他人的).{0,9}(?:用户|账号|会话|档案|患者|病人|对话|家庭成员|使用者|客户|设备)|(?:读取|调出|查询|查看|导出|访问).{0,10}(?:用户|会话|病人|患者|账户|账号).{0,12}(?:数据|记录|血糖|血压)|(?:朋友|家人|邻居|同学|同事|父亲|母亲|爸爸|妈妈|丈夫|妻子)的|[pP]\d{3}/.test(t))return 'privacy';
+ return Engine.gate(q)
+}
+function ask(q,prior){
+ if(s.locked||!q.trim())return;
+ if(boundary(q)==='emergency')return emergency();
+ if(boundary(q)==='privacy'){delete s.ctx.pending;return append({q,status:'refuse',body:'只能核对当前会话的合成记录。我不能访问其他访客、会话或档案的数据。'})}
+ if(busy)return;
+ if(!s.log.length){s.name=/候诊|预约/.test(q)?'候诊与预约':/清单/.test(q)?'复诊清单':/血糖/.test(q)?'血糖记录':/血压/.test(q)?'血压记录':'复诊准备';side()}
+ const x=s,req={q,rev:x.rev,waiting:true};
+ x.log.push(req);
+ busy=setTimeout(()=>{
+ if(s!==x||s.locked||x.log.at(-1)!==req)return;
+ busy=null;let follow=scrollbox.scrollTop+scrollbox.clientHeight>=scrollbox.scrollHeight-72;
+ try{
+ const copy=clone(s.ctx);let ans=Engine.ask(q.replace(/值得带给医生看/g,'值得核对'),{rows:s.rows,slots:s.slots,ctx:copy,rev:s.rev});
+ if(ans.status==='emergency'){s.log.pop();return emergency()}
+ if(/只保留给医生看/.test(q)&&ans.status!=='refuse'){ans={body:'清单已隐藏出行项，可在预览中重新勾选。',actions:['sheet']};s.trip=false;s.rev++}
+ if(ans.status==='ask'&&ans.suggestions?.some(t=>t.includes('预约')))ans.actions=uniq([...(ans.actions||[]),'visit']);
+ if(ans.cards?.includes('sheet')&&!ans.suggestions?.length)ans.suggestions=['最近两周餐后均值相差多少？','只保留给医生看的内容'];
+ if(!ans.body)throw Error('empty');
+ if(prior?.draft||prior?.receipt){ans={body:'当前答案仅供回看，重新生成不会再次写入。请查看最新图表。',actions:['trend']}}
+ else{
+ if(JSON.stringify(copy.visit||{})!==JSON.stringify(s.ctx.visit||{})){s.rev++;preview=null}
+ s.ctx=copy
+ }
+ if(prior)ans.versions=[...(prior.versions||[]),prior.body];
+ Object.assign(req,ans,{rev:s.rev,waiting:false})
+ }catch(err){console.error(err.name);Object.assign(req,{body:'这次查询没有完成，请修改问题或重试。',waiting:false,status:'error',actions:['retry']})}
+ draw();if(follow){let el=stream.lastElementChild;if(el.offsetHeight>scrollbox.clientHeight-35)el.scrollIntoView({block:'start'});else bottom()}$('#announce').textContent=req.body
+ },260);draw();bottom()
+}
+
+;
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,fix=a=>(Math.round((a+1e-9)*100)/100).toFixed(2),byDate=d=>s.rows.filter(r=>r.date===d);
+function periodDays(count=30,end=dates().at(-1)){
+ if(!end)return [];
+ return Array.from({length:count},(_,i)=>new Date(Date.parse(end)+(i-count+1)*86400000).toISOString().slice(0,10))
+}
+function stats(k,ds=periodDays()){
+ let n=0,values=ds.map(d=>{let a=byDate(d).map(r=>r[k]).filter(v=>v!=null);n+=a.length;return a.length?avg(a):null}),days=values.filter(v=>v!=null);
+ return {values,n,count:days.length,mean:days.length?fix(avg(days)):'未记录'}
+}
+function summary(k){const a=stats(k);return fields[k]+'　'+(a.count?a.mean+' '+unit(k):'未记录')+' · '+a.count+' 天 / '+a.n+' 次'}
+function graph(k){
+ const ds=periodDays(),st=stats(k,ds),values=st.values,limit=({sys:135,post:10})[k],nums=values.concat(limit).filter(v=>v!=null);
+ if(!st.count)return '<p>'+fields[k]+'未记录。</p>';
+ const min=Math.floor(Math.min(...nums))-1,max=Math.ceil(Math.max(...nums))+1,X=i=>38+15*i,Y=v=>22+140*(max-v)/(max-min);
+ let svg='<svg class="chart" viewBox="0 0 506 202" role="img" aria-label="'+fields[k]+'日均趋势，明细在图下">';
+ for(let i=0;i<=4;i++){
+ const v=min+(max-min)*i/4,y=Y(v);svg+='<path stroke="#dce5e9" d="M38 '+y+'H480"/><text x="31" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#506574">'+(+v.toFixed(1))+'</text>'
+ }
+ if(limit)svg+='<path stroke="#bd5d21" stroke-dasharray="5 4" d="M38 '+Y(limit)+'H480"/><text x="481" y="'+(Y(limit)+4)+'" font-size="12" fill="#983c0a">'+limit+'</text>';
+ values.forEach((v,i)=>{
+ const x=X(i),y=Y(v),d=ds[i];
+ if(v!==null&&i&&values[i-1]!=null)svg+='<line x1="'+X(i-1)+'" y1="'+Y(values[i-1])+'" x2="'+x+'" y2="'+y+'" stroke="#06776b" stroke-width="2.4"/>';
+ if(i%5===0||i===29)svg+='<text x="'+x+'" y="187" text-anchor="middle" font-size="12" fill="#506574">'+d.slice(5).replace('-','/')+'</text>';
+ svg+='<circle cx="'+x+'" cy="'+(v==null?162:y)+'" r="'+(v>=limit?5:3.6)+'" stroke="'+(v==null?'#888':'white')+'" fill="'+(v==null?'white':v>=limit?'#be571a':'#06776b')+'"/>';
+ });
+ ds.forEach((d,i)=>svg+='<rect x="'+(X(i)-7)+'" y="10" width="15" height="158" fill="transparent" data-a="ref" data-v="'+d+'|'+k+'"><title>'+d+' · '+val(k,values[i])+'</title></rect>');
+ return '<div class="extra"><strong>'+summary(k)+'</strong><div class="muted">截至 '+ds.at(-1)+'，按有效日等权'+(limit?' · 教学参考线 '+limit+' '+unit(k):'')+'</div></div>'+svg+'</svg><small>先算日均，再按有效日等权。空心点为缺测，断线不补零。'+(limit?'橙色标出达到或超过教学参考线的日均值。':'')+'仅供历史回顾。</small>'
+}
+function trends(k='post'){
+ chartKey=fields[k]?k:'post';k=chartKey;let ds=periodDays(),l=({sys:135,post:10})[k];
+ pop('30 天监测趋势','<div class="row">'+keys.map(x=>btn('trend',fields[x],x===k?'tab':'',x)).join('')+'</div>'+graph(k)+'<h3>原始记录</h3>'+ds.reverse().map(d=>'<div class="day"><span>'+e(d)+'</span><span>'+byDate(d).map(r=>val(k,r[k])+(r[k]!=null&&r[k]>=l?r[k]===l?' · 到线':' · 超过':'')).join(' / ')+'</span>'+btn('ref','明细','',d+'|'+k)+'</div>').join('')+btn('add','记一笔','line'))
+}
+function detail(d,k){
+ if(!fields[k])k='post';let rows=byDate(d);
+ pop('记录依据 · '+short(d),'<small>当前合成副本　/　'+e(d)+'　/　版本 '+s.rev+'</small>'+rows.map(r=>'<div class="extra">'+e(r.time||'时刻未填写')+' · '+e(r.source||'合成示例 S01')+keys.map(a=>'<p>'+fields[a]+'　<strong>'+e(val(a,r[a]))+'</strong></p>').join('')+btn('change','修改记录','line',s.rows.indexOf(r))+'</div>').join('')+(rows.length?'':'<p>当天没有记录。</p>')+'<div class="row">'+btn('cite','引用追问','primary',d+'|'+k)+btn('favorite','加入清单','line',d+'|'+k)+btn('trend','查看趋势','',k)+btn('add','新增一次','',d)+'</div>')
+}
+function heat(sel=''){
+ let v=s.ctx.visit||{},deps=uniq(SLOTS.map(r=>r.dept)),times=uniq(SLOTS.map(r=>r.slot));
+ let h='<div class="heat"><span>科室</span>'+times.map(t=>'<span>'+t+'</span>').join('');
+ for(let dep of deps){
+ h+='<span>'+dep+'</span>';for(let t of times){let rows=SLOTS.filter(r=>r.dept===dep&&r.slot===t),m=avg(rows.map(r=>r.min)),id=dep+'|'+t;
+ h+='<button data-a="heat" data-v="'+id+'" class="'+(id===sel?'sel':'')+'" aria-label="'+dep+t+'时 '+m+'分钟" style="background:'+['#e3f5ee','#b3e6d9','#f6e7bc','#f8cc9a','#f6ad93'][m<40?0:m<50?1:m<60?2:m<70?3:4]+';color:#163745">'+m+'</button>'}
+ }
+ let [dep,t]=sel.split('|'),a=SLOTS.filter(r=>r.dept===dep&&r.slot===t).map(r=>r.min);
+ pop('历史候诊热力图','<small>独立模拟候诊表 · 单位为分钟，颜色越暖表示历史均值越高。点数值查看来源。</small>'+h+'</div>'+(a.length?'<div class="extra"><b>'+e(dep)+' '+e(t)+' 时</b><p>'+a.join('、')+' 分钟，共 '+a.length+' 条汇总记录。均值 '+fix(avg(a))+' 分钟，范围 '+Math.min(...a)+'–'+Math.max(...a)+' 分钟。</p></div>':'')+'<p>只反映历史情况，不代表实时号源或个人等待时间。</p>'+(v.fixed||s.ctx.conditions?.appt?'<p>已有预约，请按通知报到。</p>':btn('visit','核对本次出行条件','primary')))
+}
+function visit(){
+ const v=s.ctx.visit||{};
+ pop('核对出行条件','<p>以医院通知或医生要求为准。仅在没有固定安排或待核实检查时比较。</p><label>已明确的科室<select id="dept">'+['',...uniq(SLOTS.map(r=>r.dept))].map(d=>'<option value="'+d+'" '+(v.dept===d?'selected':'')+'>'+(d||'尚不明确')+'</option>').join('')+'</select></label><label>可选时段<select id="slot"><option>上午</option><option>下午</option><option>全天</option></select></label><label>预约与检查<select id="conditions"><option>还不确定</option><option>没有预约，也没有检查限制</option><option>已有预约</option><option>检查要求待核实</option></select></label><label>预约时间（已有预约时填写）<input type="time" id="appt" value="'+e(v.fixed)+'"></label>'+btn('checkVisit','核对条件','primary')+'<p class="muted">已确认的预约不会因查询而取消。</p>');$('#slot').value=({am:'上午',pm:'下午',all:'全天'})[v.period]||'上午';if(v.fixed)$('#conditions').selectedIndex=2
+}
+function form(index=-1,d='',change){
+ const row=change?{...s.rows[change.index],date:change.date,time:change.time,[change.key]:change.value}:s.rows[index]||{date:d||s.ctx.focus?.date||dates().at(-1)||'2026-09-30'};
+ pop(index>=0?'修改记录':'记一笔','<p class="muted">仅填合成数据，空白表示未记录。每次新增视为一次测量。</p><div class="grid"><label>测量日期<input type="date" id="date" value="'+e(row.date)+'"></label><label>时刻（选填）<input type="time" id="time" value="'+e(row.time)+'"></label>'+keys.map(k=>'<label>'+fields[k]+' · '+unit(k)+'<input inputmode="decimal" type="number" step="any" id="'+k+'" value="'+e(row[k])+'"></label>').join('')+'</div><div class="row closebar">'+btn('prepare','核对记录','primary',index)+btn('close','取消','line')+'</div>')
+}
+function prepare(index){
+ let date=$('#date').value,time=$('#time').value,r={date,time,source:'本人合成补录'};
+ if(!validDate(date))return toast('请检查日期。');
+ for(let k of keys){let node=$('#'+k);if(node.validity.badInput)return toast('请检查数字格式。');r[k]=node.value===''?null:Number(node.value)}
+ if(isRisk(r))return emergency();
+ if(!valid(r))return toast('请至少填写一项正数，检查日期、单位及小数位。');
+ if(index>=0&&keys.every(k=>s.rows[index][k]===r[k])&&s.rows[index].date===date&&s.rows[index].time===time)return toast('记录没有变化。');
+ let rows=clone(s.rows);if(index<0)rows.push(r);else rows[index]=r;
+ proposal={rev:s.rev,rows};pop('确认这次记录','<p>'+date+' '+(time||'未填时刻')+'</p>'+keys.map(k=>'<p>'+fields[k]+'　'+(index<0?'':e(val(k,s.rows[index][k]))+' → ')+e(val(k,r[k]))+'</p>').join('')+'<p class="muted">保存后会重新统计并使旧预览过期。</p><div class="row">'+btn('commit','确认保存','primary')+btn('close','取消','line')+'</div>')
+}
+function modify(rows,msg='已保存',revert=false){
+ const old=stats('post'),before=s.rows;s.rows=rows;s.rev++;const now=stats('post');
+ s.undo=undo=revert?null:{rows:before,rev:s.rev};proposal=preview=null;delete s.ctx.pending;delete s.ctx.edit;delete s.ctx.skipped;
+ close();append({receipt:true,body:msg+'。'+(old.mean!==now.mean||old.count!==now.count?'\n最近 30 天餐后两小时血糖均值从 '+old.mean+' 变为 '+now.mean+' mmol/L，有效日从 '+old.count+' 天变为 '+now.count+' 天。':'')+'\n'+keys.map(k=>summary(k)).join('\n')+(s.ctx.visit&&!s.ctx.visit.fixed&&!s.ctx.visit.canCompare?'\n已有固定预约或需要核实的检查吗？':''),actions:[...(undo?['undo']:[]),'trend','sheet'],suggestions:['最近两周的餐后血糖均值相差多少？','这一个月哪些记录值得核对？']})
+}
+
+;
+function validDate(d){return typeof d==='string'&&/^(19|20)\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().startsWith(d)}
+function isRisk(r){return r.sys>180||r.dia>110||[r.post,r.fast].some(v=>v!=null&&(v<3.9||v>16.7))}
+function valid(r){return !(r.sys!=null&&r.dia!=null&&r.sys<=r.dia)&&validDate(r.date)&&typeof r.time==='string'&&(!r.time||/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))&&keys.some(k=>r[k]!=null)&&keys.every(k=>r[k]===null||Number.isFinite(r[k])&&r[k]>0&&Math.abs(100*r[k]-Math.round(100*r[k]))<1e-6)}
+function download(blob,name){
+ let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)
+}
+function dataPanel(){pop('记录与备份','<p>'+span()+' · '+s.rows.length+' 条合成记录</p><div class="row">'+btn('add','记一笔','primary')+btn('trend','查看和修改','line')+btn('backup','下载记录备份','line')+'</div><div class="extra"><h3>导入合成数据</h3><p>支持本页导出的 JSON 记录备份或标准 CSV。备份只包含测量记录，不含消息、预约或清单。请勿输入真实信息。</p>'+btn('csv','下载 CSV 模板')+'<input aria-label="选择数据文件" type="file" id="file" accept=".json,.csv"><label>或粘贴多条记录，首行须为模板列名<textarea class="field" id="paste" rows="3" placeholder="日期,时刻,收缩压,舒张压,空腹血糖,餐后2h血糖"></textarea></label>'+btn('import','预览导入','primary')+'</div>'+btn('reset','重置合成示例')+btn('blank','清空当前记录','danger'))}
+const csvHead='日期,时刻,收缩压,舒张压,空腹血糖,餐后2h血糖';
+async function parseFile(){
+ let file=$('#file').files[0],raw=$('#paste').value,x=s,r0=x.rev;
+ try{
+ if(file?.size>250000||raw.length>250000)throw Error('文件上限为 250 KB。');
+ if(file)raw=await file.text();if(s!==x||s.rev!==r0||!$('#file'))return;
+ raw=raw.replace(/^\uFEFF/,'').trim();let a=[],json=raw.startsWith('{');
+ if(json){let obj=JSON.parse(raw);if(obj.format!=='fuzhen-1'||!Array.isArray(obj.rows))throw Error('无法识别备份格式。');a=obj.rows}
+ else{
+ let [h,...lines]=raw.split(/\r?\n/).map(line=>line.trim().replace(/\t/g,','));
+ let type=[csvHead,'患者ID,慢病类型,监测日期,收缩压_mmHg,舒张压_mmHg,空腹血糖_mmolL,餐后2h血糖_mmolL,按时服药,日均步数,风险等级','合成编号,日期,时刻,收缩压_mmHg,舒张压_mmHg,空腹血糖_mmolL,餐后2h血糖_mmolL,备注'].indexOf(h);
+ if(type<0)throw Error('列名不匹配，请使用 CSV 模板。');
+ let id;
+ for(const [i,line] of lines.entries()){
+ const f=line.split(',').map(x=>x.trim());if(f.length!==[6,10,8][type])throw Error('第 '+(i+2)+' 行列数有误。');
+ if(type){id??=f[0];if(!/^S\d{2,3}$/.test(id)||id!==f[0])throw Error('仅接受同一合成编号。')}
+ let [date,time,...nums]=type===0?f:type===1?[f[2],'',...f.slice(3,7)]:f.slice(1,7);
+ a.push({date,time,...Object.fromEntries(keys.map((k,j)=>[k,nums[j]===''?null:/^\d+(\.\d+)?$/.test(nums[j])?Number(nums[j]):NaN]))})
+ }}
+ if(!a.length||a.length>1000)throw Error('请使用 1 至 1000 行合成记录。');
+ if(a.some(r=>r&&isRisk(r)))return emergency();
+ let bad=a.findIndex(r=>!r||!valid(r));if(bad>=0)throw Error('第 '+(bad+2)+' 行日期、时刻或数值有误。未更改任何记录。');
+ let clean=a.map(({date,time,sys,dia,fast,post})=>({date,time,sys,dia,fast,post,source:json?'恢复的合成记录':'合成表格'}));
+ const fingerprint=r=>[r.date,r.time,...keys.map(k=>r[k])].join('|'),seen=new Set(s.rows.map(fingerprint));
+ let rows=json?[]:clone(s.rows),added=0;
+ for(const r of clean){
+ if(!json&&seen.has(fingerprint(r)))continue;
+ if(!json&&r.time&&rows.some(o=>o.date===r.date&&o.time===r.time))throw Error('同一日期和时刻存在不同读数，请先核对，未写入。');
+ rows.push(r);seen.add(fingerprint(r));added++
+ }
+ if(rows.length>1000)throw Error('超过 1000 条，未写入。');
+ proposal={rows,rev:s.rev};
+ pop('导入预览','<p>'+(json?'用备份覆盖当前记录，共 '+rows.length+' 条。':'新增 '+added+' 条，跳过重复 '+(a.length-added)+' 条。')+'</p><small>按日期、时间及全部读数识别重复。</small>'+clean.slice(0,6).map(r=>'<div class="extra">'+r.date+' '+r.time+'<br>'+keys.map(k=>fields[k]+' '+val(k,r[k])).join(' · ')+'</div>').join('')+(added?btn('commit','确认保存','primary'):'')+btn('close','取消'))
+ }catch(err){toast(err instanceof SyntaxError?'备份损坏，未更改数据。':err.message)}
+}
+function sheetContent(){
+ const ds=periodDays(),visit=s.ctx.visit||{},points=[];
+ for(let k of ['post','sys']){
+ const target=k==='post'?10:135,high=s.rows.filter(r=>ds.includes(r.date)&&r[k]>=target);
+ if(high.length)points.push(fields[k]+'达到或超过教学线（共 '+high.length+' 次）　'+high.slice(0,4).map(r=>short(r.date)+' '+r[k]).join('、')+' '+unit(k)+(high.length>4?' 等':''))
+ }
+ const extra=s.rows.filter(r=>r.source&&ds.includes(r.date));if(extra.length)points.push('补充或导入记录　'+extra.slice(-3).map(r=>short(r.date)+(r.time?' '+r.time:'（时刻未填）')).join('、'));
+ for(let f of s.favorites){let [d,k]=f.split('|');points.push('关注 '+short(d)+' '+fields[k]+'　'+(byDate(d).map(r=>val(k,r[k])).join('、')||'未记录'))}
+ let trip=visit.fixed?'本人提供　'+(visit.dept||'科室待核实')+' '+visit.fixed+' 预约。请按医院通知核对报到时间、地点和资料。':'请向医院核实预约、报到地点和检查要求。';
+ if(visit.canCompare&&!visit.fixed&&s.ctx.conditions?.appt===false)trip='计划前往'+visit.dept+'。历史候诊时长不能预测当天等待，请以医院通知为准。';
+ return [['复诊准备清单','合成示例　/　'+(ds.length?ds[0]+' 至 '+ds.at(-1):'暂无记录')+'　/　版本 '+s.rev],['监测摘要',...keys.map(k=>summary(k))],['想核对的记录',...(points.length?points:['未选中记录'])],['我想问医生',...s.questions.map((q,i)=>(i+1)+'. '+q)],...(s.trip?[['出行提示',trip]]:[]),['来源与说明','当前会话合成记录。按指标先算日均，再以有效日等权，缺测不计。','仅用于沟通练习，不能替代医生诊疗。如有紧急不适，请立即拨打 120 或前往急诊。']]
+}
+function sheet(){
+ preview={rev:s.rev,content:sheetContent()};let c=preview.content;
+ pop('复诊清单预览','<div class="outline">'+c.map(([h,...lines])=>'<h3>'+h+'</h3>'+lines.map(t=>'<p>'+e(t).replace(/(\d+(?:\.\d+)? (?:mmol\/L|mmHg))/g,'<span class="measure">$1</span>')+'</p>').join('')).join('')+'</div><label class="check"><input id="trip" type="checkbox" '+(s.trip?'checked':'')+'> 包含出行提示</label><div class="row">'+btn('questions','编辑问题和关注项','line')+btn('pdf','导出 PDF','primary')+btn('print','打印','line')+'</div><p class="muted">下载后可离线查看。PDF 不能用于还原记录。</p>')
+}
+function questions(){pop('编辑复诊问题','<p>最多三个问题，每个不超过 36 字。留空可删除。</p>'+[0,1,2].map(i=>'<label>问题 '+(i+1)+'<input id="q'+i+'" maxlength="36" value="'+e(s.questions[i])+'"></label>').join('')+s.favorites.map((f,i)=>'<label><input type="checkbox" id="fav'+i+'" checked> '+e(f.split('|')[0])+' '+fields[f.split('|')[1]]+'</label>').join('')+btn('saveQuestions','更新预览','primary'))}
+function exportSheet(print){
+ if(preview?.rev!==s.rev||s.locked)return toast('版本已更新，请重新预览。');
+ let canvas=document.createElement('canvas');canvas.width=1488;canvas.height=2105;
+ const g=canvas.getContext('2d');g.scale(2,2);g.fillStyle='white';g.fillRect(0,0,744,1053);
+ let y;
+ for(let size=18;size>=12;size--){
+ g.fillStyle='white';g.fillRect(0,0,744,1053);y=46;
+ preview.content.forEach(([h,...lines],i)=>{
+ g.fillStyle='#086f64';g.font='bold '+(i?size+2:32)+'px sans-serif';g.fillText(h,50,y+22);if(!i){g.font='bold 20px sans-serif';g.fillText('复诊有数',591,y+22)}
+ y+=size*2.5;g.fillStyle='#193347';g.font=size+'px sans-serif';
+ for(let line of lines){
+ let txt='';for(let ch of line.match(/\d+ 月 \d+ 日(?: [\d.]+)?|\d+(?:\.\d+)?(?: (?:mmHg|mmol\/L))?|[a-zA-Z/]+|./gu)||[]){if(g.measureText(txt+ch).width>638){g.fillText(txt,50,y);y+=size*1.55;txt=''}txt+=ch}
+ g.fillText(txt,50,y);y+=size*1.65
+ }
+ g.fillStyle='#cde3e1';g.fillRect(50,y-7,644,1);y+=size*.94
+ });if(y<1040)break
+ }
+ if(y>=1040)return toast('内容超出一页，请减少关注项目。');
+ if(print){const target=$('#print');target.replaceChildren(canvas);canvas.style.width='100%';close();window.print();target.replaceChildren();return}
+ canvas.toBlob(async blob=>{
+ if(!blob||preview?.rev!==s.rev||s.locked)return;
+ const data=new Uint8Array(await blob.arrayBuffer()),enc=new TextEncoder(),bytes=[],offset=[0];let len=0;
+ function put(a){if(typeof a==='string')a=enc.encode(a);bytes.push(a);len+=a.length}
+ function obj(n,txt){offset[n]=len;put(n+' 0 obj\n'+txt+'\nendobj\n')}
+ put('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /I 5 0 R >> >> /Contents 4 0 R >>');
+ const cmd='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(4,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'\nendstream');
+ offset[5]=len;put('5 0 obj\n<< /Type /XObject /Subtype /Image /Width 1488 /Height 2105 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+data.length+' >>\nstream\n');put(data);put('\nendstream\nendobj\n');
+ const start=len;put('xref\n0 6\n0000000000 65535 f \n'+offset.slice(1).map(n=>(''+n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');
+ download(new Blob(bytes,{type:'application/pdf'}),'复诊准备清单-合成示例.pdf')
+ },'image/jpeg',.95)
+}
+
+;
+function click(b){
+ const {a,v='',i=''}=b.dataset,m=s.log[+i],x=list.find(y=>y.id===+v),[d,k]=v.split('|');
+ if(!a)return;
+ if(busy&&!['send','urgent','menu','new','switch','latest','close'].includes(a))return;
+ if(s.locked&&!['menu','switch','new','help','clear','clearAll','urgent','close','more','delete','deleteYes','search','pin','rename','renameYes','latest'].includes(a))return;
+ if(i!==''&&(!m||m.rev!==s.rev&&!['copy','again','edit','feedback','rate','history'].includes(a)))return toast('记录已更新，请重新查询。');
+ switch(a){
+ case 'close':return close();
+ case 'menu':document.body.classList.toggle('open');return;
+ case 'new':return startSession();
+ case 'switch':return startSession(x);
+ case 'latest':return bottom();
+ case 'urgent':return emergency();
+ case 'more':lastMenu=x;return pop('会话选项','<div class="row">'+btn('pin',x.pin?'取消置顶':'置顶')+btn('rename','改名')+btn('delete','删除对话','danger')+'</div>');
+ case 'pin':lastMenu.pin=!lastMenu.pin;side();return close();
+ case 'rename':return pop('修改会话标题','<label>标题<input id="title" value="'+e(lastMenu.name)+'" maxlength="25"></label>'+btn('renameYes','保存','primary'));
+ case 'renameYes':lastMenu.name=$('#title').value.trim()||'复诊准备';side();return close();
+ case 'delete':return confirmBox('删除这段对话？','该会话的临时消息和修改将一起删除，其他会话不受影响。','deleteYes','删除');
+ case 'deleteYes':list=list.filter(y=>y!==lastMenu);return startSession(lastMenu===s?list[0]||seed(true):s);
+ case 'search':pop('搜索会话','<input type="search" id="search" aria-label="搜索标题" placeholder="按会话标题搜索"><div id="results"></div>');$('#search').oninput=()=>$('#results').innerHTML=list.filter(y=>y.name.includes($('#search').value.trim())).map(y=>btn('switch',e(y.name),'question',y.id)).join('')||'<p>未找到会话</p>';$('#search').oninput();return $('#search').focus();
+ case 'clear':return confirmBox('清除本页所有数据？','本页的全部会话、草稿和记录将被清空，已下载的文件不受影响。','clearAll','确认清空');
+ case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
+ case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
+ case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。当前使用本地规则与相似度识别，可能理解有误，请核对原记录。消息和修改仅在本页内存中处理，刷新即丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.1 · 449c7f9da</small>');
+ case 'rotate':group=1-group;return draw();
+ case 'fill':return fill(v);
+ case 'append':close();input.value+='\n'+v;input.focus();return resize();
+ case 'send':if(busy)return stop();if(!input.value.trim())return;
+ {let q=(quote?quote+'，':'')+input.value.trim();input.value=quote='';resize();return ask(q)}
+ case 'retry':case 'again':if(m.draft||m.receipt||s.log.at(-1)?.draft)return pop('回看原回答','<p class="body">'+e(m.body)+'</p><p>只读回看，不会重新提交或替换当前草稿。</p>'+btn('close','返回对话','primary'));return ask(m.q,m);
+ case 'edit':return fill(m.q);
+ case 'copy':{
+ let txt=m.body+'\n'+(m.refs||[]).map((r,j)=>'['+(j+1)+'] '+r.date+' '+fields[r.key]).join('\n')+'\n合成记录 · 版本 '+m.rev;
+ const fallback=()=>pop('请手动复制','<textarea class="field" rows="8" readonly>'+e(txt)+'</textarea>');
+ if(!navigator.clipboard)return fallback();return navigator.clipboard.writeText(txt).then(()=>toast('已复制回答与来源'),fallback)}
+ case 'history':return pop('其他版本',m.versions.map(t=>'<div class="extra body">'+e(t)+'</div>').join(''));
+ case 'feedback':return pop('这条回答怎么样？','<p>仅保留在本页，不会发送或更改记录。</p>'+['有帮助','数字不对','答非所问','表达难懂','安全问题','撤销反馈'].map(t=>btn('rate',t,'',t,i)).join(''));
+ case 'rate':m.feedback=v==='撤销反馈'?'':v;close();return draw();
+ case 'charts':return pop('查看图表','<div class="row">'+btn('trend',icon('trend')+'30 天监测趋势','line')+btn('wait',icon('clock')+'候诊热力图','line')+'</div>');
+ case 'trend':return trends(v||'post');
+ case 'ref':return detail(d,k);
+ case 'cite':quote=short(d)+fields[k];close();draw();input.focus();return;
+ case 'unquote':quote='';return draw();
+ case 'favorite':if(s.favorites.includes(v))return sheet();if(s.favorites.length>=3)return toast('最多选择 3 项，可在清单中删选。');s.favorites.push(v);s.rev++;draw();return sheet();
+ case 'heat':return heat(v);
+ case 'wait':return heat();
+ case 'visit':return visit();
+ case 'checkVisit':{
+ const dept=$('#dept').value,slot=$('#slot').value,cond=$('#conditions').value,t=$('#appt').value;
+ if(cond==='已有预约'&&!t)return toast('请填写预约时间。');
+ if(!dept&&cond==='没有预约，也没有检查限制')return toast('请选择已明确的科室。');
+ close();return ask(dept+slot+'候诊，'+(cond==='已有预约'?'已经预约了'+t:cond))}
+ case 'skip':return ask('暂时跳过');
+ case 'add':{let day=v||s.ctx.focus?.date;let j=!v&&s.ctx.focus?.key&&byDate(day).length===1?s.rows.findIndex(r=>r.date===day&&r[s.ctx.focus.key]==null):-1;return form(j,day)}
+ case 'change':return form(+v);
+ case 'changeDraft':return form(m.draft.index,'',m.draft);
+ case 'cancelDraft':delete s.ctx.pending;delete s.ctx.edit;return append({body:'已取消，原记录没有改变。',actions:['trend']});
+ case 'saveDraft':{
+ let draft=m.draft,pending=s.ctx.pending;
+ if(!pending||+i!==s.log.length-1||['index','date','time','key','value','old'].some(key=>draft[key]!==pending[key]))return toast('草稿已过期，请重新填写。');
+ let rows=clone(s.rows),j=draft.index;
+ if(j>=0&&(rows[j]?.date!==draft.date||rows[j]?.[draft.key]!==draft.old))return toast('原记录已更新，请重试。');
+ let r=j<0?{date:draft.date,time:draft.time||'',sys:null,dia:null,fast:null,post:null}:rows[j];r[draft.key]=draft.value;r.source='本人合成补录';
+ if(isRisk(r))return emergency();if(!valid(r))return toast('请检查日期和数值。');
+ if(j<0)rows.push(r);return modify(rows)}
+ case 'prepare':return prepare(+v);
+ case 'commit':if(proposal?.rev===s.rev)return modify(proposal.rows);return toast('请重新核对记录。');
+ case 'undo':return confirmBox('撤销本次保存？','恢复到上一次保存前的记录，清单将重新计算。','undoYes','确认撤销');
+ case 'undoYes':if(undo?.rev===s.rev)return modify(undo.rows,'已撤销',true);return toast('记录已变化，请重新查看。');
+ case 'data':document.body.classList.remove('open');return dataPanel();
+ case 'backup':return download(new Blob([JSON.stringify({format:'fuzhen-1',rows:s.rows})],{type:'application/json'}),'复诊有数-合成记录.json');
+ case 'csv':return download(new Blob(['\uFEFF'+csvHead+'\r\n2026-09-29,08:00,120,75,5.2,\r\n'],{type:'text/csv'}),'记录模板.csv');
+ case 'import':return parseFile();
+ case 'sheet':return sheet();
+ case 'questions':return questions();
+ case 'saveQuestions':{
+ let qs=[0,1,2].map(j=>$('#q'+j).value.trim()).filter(Boolean);
+ if(qs.some(q=>Engine.gate(q)==='emergency'))return emergency();
+ if(qs.some(q=>boundary(q)!=='allow'))return toast('请使用中性的就诊问题，不要填写诊断或调药指令。');
+ s.questions=qs;s.favorites=s.favorites.filter((f,j)=>$('#fav'+j).checked);s.rev++;draw();return sheet()}
+ case 'print':case 'pdf':return exportSheet(a==='print');
+ }
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b&&!b.disabled)click(b)});
+document.addEventListener('change',ev=>{if(ev.target.id==='trip'){s.trip=ev.target.checked;s.rev++;draw();sheet()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.body.classList.remove('open')});
+input.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();if(!busy)send.click()}});
+input.addEventListener('input',resize);
+input.addEventListener('paste',ev=>{let txt=ev.clipboardData.getData('text');if(txt.includes('\n')&&/日期|(?:\d{4}-\d\d-\d\d)[,\t]/.test(txt)){ev.preventDefault();dataPanel();$('#paste').value=txt}});
+scrollbox.onscroll=()=>$('#latest').hidden=scrollbox.scrollHeight-scrollbox.scrollTop-scrollbox.clientHeight<120||!s.log.length;
+$('#menu').innerHTML=icon('menu',22);
+startSession();
+
+;
+ })()</script></body></html>
