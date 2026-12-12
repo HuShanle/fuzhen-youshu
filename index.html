@@ -1032,7 +1032,7 @@ const brain=(()=>{
  async function converse(q,focus,context,current,onSentence){
  if(checking)await checking;
  if(!active||!current())return null;
- const question=q.normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\ufeff]/g,'').replace(/再短一点/g,'再简短些').replace(/一句话/g,'简短的话').replace(/一句/g,'简短的').replace(/这一个月/g,'这个月').replace(/[\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+(?:[.点．][\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+)?/gu,'某');
+ const question=q.normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\ufeff]/g,'').replace(/(漏记|缺测|缺失|没记|没测|空白)(为什么|为啥)?不能(算成|当成|当作|记成)(?:零|0)(?=吗|呢|[?？。]|$)/g,'$1$2不能当作实际读数').replace(/再短一点/g,'再简短些').replace(/一句话/g,'简短的话').replace(/一句/g,'简短的').replace(/这一个月/g,'这个月').replace(/[\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+(?:[.点．][\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+)?/gu,'某');
  if(!question||question.length>128||/[@<>]|https?:|姓名|电话|微信|身份证|住址|地址|病历|我叫|我姓|号码|邮箱|手机号|本人|真实|密码|密钥|联系人|医院名|患者|诊断|用药|症状/.test(question))return null;
  const c=controller=new AbortController(),tid=setTimeout(()=>c.abort(),26000);
  try{
@@ -1208,6 +1208,7 @@ async function respond(q,state,thinking,current){
   delete ctx.conversation;
   return localAnswer(q,state,null)
  }
+ const gapMeaning=/(漏记|缺测|缺失|没记|没测|空白)/.test(t)&&/(为什么|为啥|怎么理解|解释|什么意思|能不能|可以|算成|当成|补零)/.test(t)&&/(零|0|均值|平均|分母|不算|不计|当成|算成)/.test(t)&&!/(哪天|哪几|哪次|几天|最高|最低|多少|清单|补上|改成)/.test(t);
  const before=ctx.conversation;
  const revise=!!before&&/再短|短点|短些|简短|简单点|通俗|说人话|容易懂|听得懂|换个说法|换种说法|换个方式|一句话|换成|改写|怎么说|口吻|给家人|给老人|上面那句|刚才那句|刚才的话/.test(t);
  const metric=ctx.focus?.key||before?.metric;
@@ -1223,6 +1224,12 @@ async function respond(q,state,thinking,current){
  const safe=text&&boundary(text)==='allow'&&Engine.gate(text)==='allow';
  const pure=revise||/怎么开口|怎么跟医生|怎么和医生|跟医生怎么|跟大夫怎么|怎么向医生|说给医生|口语化|帮我措辞|帮我组织语言|紧张|害怕|担心|焦虑|开场白|打招呼|你好|你是谁|你能做什么|不知怎么说|准备什么|带些什么/.test(t);
  const hasQuery=/最高|最低|哪天|哪次|哪些|几天|多少|哪几天|时段|比较|平均值是|均值是|整理一页|清单|怎么计算/.test(t);
+ if(gapMeaning){
+  const reply=safe&&/漏|缺|记录|读数|测量|空白/.test(text)?text:'';
+  const facts=(reply?'':'漏记表示没有可用的读数。填成 0 会凭空多出一次测量，还会把均值拉低。')+'本页先按指标计算每天的均值，再按有记录的天数平均，缺测日不计入分母。';
+  ctx.conversation={topic:'其他',tone:'普通',metric:metric||null};
+  return {body:(reply?reply+'\n\n':'')+facts,prose:reply,facts,via:reply?result.name+' 生成 · 本页核对':'本地核对',actions:['trend'],suggestions:['餐后哪天没有记？','最近两周的餐后血糖均值相差多少？']}
+ }
  const conversation=safe&&pure&&!hasQuery;
  const ans=conversation?{body:'',actions:result.sheet?['sheet']:[],suggestions:[]}:localAnswer(q,state,result);
  if(ans.draft||['refuse','emergency','confirm','error'].includes(ans.status)){delete ctx.conversation;return ans}
@@ -1284,7 +1291,7 @@ function click(b){
  case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.6 · fac10dd34</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.6 · 7ead8b53e</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
