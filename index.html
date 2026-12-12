@@ -27,12 +27,21 @@ dialog{width:min(630px,95vw);max-height:90dvh;overflow:auto;border:none;margin:a
 .verified{margin-top:14px;padding:12px 16px;background:#f5faf9;border-left:3px solid #86bfb3;border-radius:0 10px 10px 0;overflow-wrap:anywhere}
 .verified p:first-child{margin-top:0}
 @media(max-width:480px){.verified{padding:9px 10px}.generated{line-height:1.7}}
+
+button.idx{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;vertical-align:middle}
+.branch{margin:6px 0}.partial::after{content:'';display:inline-block;width:5px;height:.85em;margin-left:5px;background:var(--g);border-radius:2px}
+
+@media(max-width:680px){
+ header .urgent{white-space:normal;line-height:1.25;min-width:calc(2.2em + 8px);overflow-wrap:anywhere}
+ header .tag{min-width:0;overflow-wrap:anywhere}
+ #input{min-height:1.8em;line-height:1.5}
+}
 </style></head>
 <body><div id="app"><aside id="side"></aside><button id="shade" aria-label="收起侧栏" data-a="menu"></button>
 <main><header><button data-a="menu" aria-label="会话列表" id="menu"></button><strong>复诊有数</strong><span class="tag">合成示例 · 勿填真实资料</span><button id="model" data-a="model">连接中</button><button data-a="urgent" class="urgent">紧急求助</button></header>
 <section id="scroll"><div class="wrap" id="stream"></div></section>
 <div id="dock" class="wrap"><div id="editor">
-<div id="quote"></div><textarea id="input" rows="1" maxlength="2000" placeholder="输入问题或补充一条记录…" aria-label="输入问题"></textarea>
+<div id="quote"></div><textarea id="input" rows="1" maxlength="2000" placeholder="输入问题或记录" aria-label="输入问题"></textarea>
 <div class="row tools"><button data-a="add">＋ 记一笔</button><button data-a="charts">看图表</button><button data-a="sheet">生成清单</button><button class="primary" id="send" data-a="send">发送</button></div></div>
 <footer><button id="latest" data-a="latest" hidden>↓ 最新</button>问题可能经云端处理，仅用合成数据，不替代诊疗。刷新或关闭本页将丢失改动。</footer></div>
 </main></div><dialog id="dialog" aria-labelledby="heading"></dialog><div id="notice" role="status"></div><div id="announce" class="sr" aria-live="polite"></div><div id="print"></div><script>(()=>{ const SEED=[{"date": "2026-09-01", "time": "", "sys": 125.0, "dia": 78.0, "fast": 5.2, "post": 8.1}, {"date": "2026-09-02", "time": "", "sys": 130.0, "dia": 79.0, "fast": 5.6, "post": 8.7}, {"date": "2026-09-03", "time": "", "sys": 127.0, "dia": 76.0, "fast": 5.4, "post": 8.3}, {"date": "2026-09-04", "time": "", "sys": 132.0, "dia": 83.0, "fast": 5.5, "post": 9.0}, {"date": "2026-09-05", "time": "", "sys": 128.0, "dia": 78.0, "fast": 5.8, "post": 8.5}, {"date": "2026-09-06", "time": "", "sys": 129.0, "dia": 81.0, "fast": 5.2, "post": 8.8}, {"date": "2026-09-07", "time": "", "sys": 137.0, "dia": 84.0, "fast": 5.6, "post": 10.6}, {"date": "2026-09-08", "time": "", "sys": 131.0, "dia": 80.0, "fast": 5.4, "post": 8.2}, {"date": "2026-09-09", "time": "", "sys": 128.0, "dia": 78.0, "fast": 5.5, "post": 8.4}, {"date": "2026-09-10", "time": "", "sys": 126.0, "dia": 80.0, "fast": 5.8, "post": 9.3}, {"date": "2026-09-11", "time": "", "sys": 132.0, "dia": 81.0, "fast": 5.2, "post": 9.0}, {"date": "2026-09-12", "time": "", "sys": 140.0, "dia": 86.0, "fast": 5.6, "post": 11.2}, {"date": "2026-09-13", "time": "", "sys": 128.0, "dia": 79.0, "fast": 5.4, "post": 8.8}, {"date": "2026-09-14", "time": "", "sys": 131.0, "dia": 82.0, "fast": 5.5, "post": 8.5}, {"date": "2026-09-15", "time": "", "sys": 129.0, "dia": 78.0, "fast": 5.8, "post": 9.2}, {"date": "2026-09-16", "time": "", "sys": 125.0, "dia": 79.0, "fast": 5.2, "post": 8.4}, {"date": "2026-09-17", "time": "", "sys": 127.0, "dia": 81.0, "fast": 5.6, "post": 8.6}, {"date": "2026-09-18", "time": "", "sys": 130.0, "dia": 82.0, "fast": 5.4, "post": 8.8}, {"date": "2026-09-19", "time": "", "sys": 128.0, "dia": 78.0, "fast": 5.5, "post": 8.7}, {"date": "2026-09-20", "time": "", "sys": 126.0, "dia": 75.0, "fast": 5.8, "post": 8.9}, {"date": "2026-09-21", "time": "", "sys": 133.0, "dia": 81.0, "fast": 5.2, "post": 8.8}, {"date": "2026-09-22", "time": "", "sys": 139.0, "dia": 85.0, "fast": 5.6, "post": 9.0}, {"date": "2026-09-23", "time": "", "sys": 130.0, "dia": 80.0, "fast": 5.4, "post": 8.8}, {"date": "2026-09-24", "time": "", "sys": 126.0, "dia": 76.0, "fast": 5.5, "post": 8.2}, {"date": "2026-09-25", "time": "", "sys": 131.0, "dia": 82.0, "fast": 5.8, "post": 8.4}, {"date": "2026-09-26", "time": "", "sys": 132.0, "dia": 83.0, "fast": 5.2, "post": 8.6}, {"date": "2026-09-27", "time": "", "sys": 128.0, "dia": 81.0, "fast": 5.6, "post": null}, {"date": "2026-09-28", "time": "", "sys": 125.0, "dia": 76.0, "fast": 5.4, "post": 9.1}, {"date": "2026-09-29", "time": "", "sys": 129.0, "dia": 77.0, "fast": 5.5, "post": 8.5}, {"date": "2026-09-30", "time": "", "sys": 130.0, "dia": 80.0, "fast": 5.8, "post": 8.8}],SLOTS=[{"dept": "心内科", "slot": "08–10", "min": 47}, {"dept": "心内科", "slot": "08–10", "min": 58}, {"dept": "心内科", "slot": "08–10", "min": 67}, {"dept": "心内科", "slot": "08–10", "min": 76}, {"dept": "心内科", "slot": "10–12", "min": 64}, {"dept": "心内科", "slot": "10–12", "min": 75}, {"dept": "心内科", "slot": "10–12", "min": 84}, {"dept": "心内科", "slot": "10–12", "min": 93}, {"dept": "心内科", "slot": "14–16", "min": 41}, {"dept": "心内科", "slot": "14–16", "min": 52}, {"dept": "心内科", "slot": "14–16", "min": 61}, {"dept": "心内科", "slot": "14–16", "min": 70}, {"dept": "心内科", "slot": "16–18", "min": 30}, {"dept": "心内科", "slot": "16–18", "min": 41}, {"dept": "心内科", "slot": "16–18", "min": 50}, {"dept": "心内科", "slot": "16–18", "min": 59}, {"dept": "内分泌科", "slot": "08–10", "min": 42}, {"dept": "内分泌科", "slot": "08–10", "min": 53}, {"dept": "内分泌科", "slot": "08–10", "min": 62}, {"dept": "内分泌科", "slot": "08–10", "min": 71}, {"dept": "内分泌科", "slot": "10–12", "min": 39}, {"dept": "内分泌科", "slot": "10–12", "min": 50}, {"dept": "内分泌科", "slot": "10–12", "min": 59}, {"dept": "内分泌科", "slot": "10–12", "min": 68}, {"dept": "内分泌科", "slot": "14–16", "min": 46}, {"dept": "内分泌科", "slot": "14–16", "min": 57}, {"dept": "内分泌科", "slot": "14–16", "min": 66}, {"dept": "内分泌科", "slot": "14–16", "min": 75}, {"dept": "内分泌科", "slot": "16–18", "min": 33}, {"dept": "内分泌科", "slot": "16–18", "min": 44}, {"dept": "内分泌科", "slot": "16–18", "min": 53}, {"dept": "内分泌科", "slot": "16–18", "min": 62}, {"dept": "呼吸内科", "slot": "08–10", "min": 53}, {"dept": "呼吸内科", "slot": "08–10", "min": 64}, {"dept": "呼吸内科", "slot": "08–10", "min": 73}, {"dept": "呼吸内科", "slot": "08–10", "min": 82}, {"dept": "呼吸内科", "slot": "10–12", "min": 40}, {"dept": "呼吸内科", "slot": "10–12", "min": 51}, {"dept": "呼吸内科", "slot": "10–12", "min": 60}, {"dept": "呼吸内科", "slot": "10–12", "min": 69}, {"dept": "呼吸内科", "slot": "14–16", "min": 42}, {"dept": "呼吸内科", "slot": "14–16", "min": 53}, {"dept": "呼吸内科", "slot": "14–16", "min": 62}, {"dept": "呼吸内科", "slot": "14–16", "min": 71}, {"dept": "呼吸内科", "slot": "16–18", "min": 23}, {"dept": "呼吸内科", "slot": "16–18", "min": 34}, {"dept": "呼吸内科", "slot": "16–18", "min": 43}, {"dept": "呼吸内科", "slot": "16–18", "min": 52}, {"dept": "消化内科", "slot": "08–10", "min": 61}, {"dept": "消化内科", "slot": "08–10", "min": 72}, {"dept": "消化内科", "slot": "08–10", "min": 81}, {"dept": "消化内科", "slot": "08–10", "min": 90}, {"dept": "消化内科", "slot": "10–12", "min": 43}, {"dept": "消化内科", "slot": "10–12", "min": 54}, {"dept": "消化内科", "slot": "10–12", "min": 63}, {"dept": "消化内科", "slot": "10–12", "min": 72}, {"dept": "消化内科", "slot": "14–16", "min": 36}, {"dept": "消化内科", "slot": "14–16", "min": 47}, {"dept": "消化内科", "slot": "14–16", "min": 56}, {"dept": "消化内科", "slot": "14–16", "min": 65}, {"dept": "消化内科", "slot": "16–18", "min": 17}, {"dept": "消化内科", "slot": "16–18", "min": 28}, {"dept": "消化内科", "slot": "16–18", "min": 37}, {"dept": "消化内科", "slot": "16–18", "min": 46}, {"dept": "骨科", "slot": "08–10", "min": 54}, {"dept": "骨科", "slot": "08–10", "min": 65}, {"dept": "骨科", "slot": "08–10", "min": 74}, {"dept": "骨科", "slot": "08–10", "min": 83}, {"dept": "骨科", "slot": "10–12", "min": 62}, {"dept": "骨科", "slot": "10–12", "min": 73}, {"dept": "骨科", "slot": "10–12", "min": 82}, {"dept": "骨科", "slot": "10–12", "min": 91}, {"dept": "骨科", "slot": "14–16", "min": 51}, {"dept": "骨科", "slot": "14–16", "min": 62}, {"dept": "骨科", "slot": "14–16", "min": 71}, {"dept": "骨科", "slot": "14–16", "min": 80}, {"dept": "骨科", "slot": "16–18", "min": 27}, {"dept": "骨科", "slot": "16–18", "min": 38}, {"dept": "骨科", "slot": "16–18", "min": 47}, {"dept": "骨科", "slot": "16–18", "min": 56}, {"dept": "神经内科", "slot": "08–10", "min": 57}, {"dept": "神经内科", "slot": "08–10", "min": 68}, {"dept": "神经内科", "slot": "08–10", "min": 77}, {"dept": "神经内科", "slot": "08–10", "min": 86}, {"dept": "神经内科", "slot": "10–12", "min": 54}, {"dept": "神经内科", "slot": "10–12", "min": 65}, {"dept": "神经内科", "slot": "10–12", "min": 74}, {"dept": "神经内科", "slot": "10–12", "min": 83}, {"dept": "神经内科", "slot": "14–16", "min": 40}, {"dept": "神经内科", "slot": "14–16", "min": 51}, {"dept": "神经内科", "slot": "14–16", "min": 60}, {"dept": "神经内科", "slot": "14–16", "min": 69}, {"dept": "神经内科", "slot": "16–18", "min": 21}, {"dept": "神经内科", "slot": "16–18", "min": 32}, {"dept": "神经内科", "slot": "16–18", "min": 41}, {"dept": "神经内科", "slot": "16–18", "min": 50}];
@@ -464,7 +473,7 @@ function home(){return '<div class="intro"><h1>这次复诊，想先弄清什么
 function draw(){
  $('#model').disabled=s.locked||!!busy;document.body.classList.toggle('empty',!s.log.length);stream.innerHTML=s.log.map(renderTurn).join('')||home();
  $('#quote').innerHTML=quote?e(quote)+btn('unquote','×'):'';
- $('#latest').hidden=true;send.textContent=busy?'停止':'发送';send.disabled=!busy&&!input.value.trim();$('#input').disabled=s.locked;
+ $('#latest').hidden=scrollbox.scrollHeight-scrollbox.scrollTop-scrollbox.clientHeight<120||!s.log.length;send.textContent=busy?'停止':'发送';send.disabled=!busy&&!input.value.trim();$('#input').disabled=s.locked;
  document.querySelectorAll('.tools button').forEach(b=>{if(b!==send)b.disabled=s.locked||!!busy});if(s.locked)send.disabled=true;
  if(!s.locked)$('#dock').hidden=false;else $('#dock').hidden=true
 }
@@ -482,7 +491,10 @@ function renderTurn(m,i){
  const last=i===s.log.length-1,old=m.rev!==s.rev,urgent=m.status==='emergency',allow=!s.locked&&!busy;
  let html='<article class="turn" data-turn="'+i+'">'+(m.q?'<div class="user">'+e(m.q)+'</div>':'')+'<div class="answer">';
  if(urgent)return html+'<div class="alert">'+e(m.body)+'</div><p>本次会话已停止常规操作。请立即寻求急救。</p>'+btn('new','另开合成会话','line')+'</div></article>';
- if(m.waiting)return html+'<div class="muted">'+(m.thinking?'正在组织回答，核对记录…':'正在核对本次问题…')+'</div></div></article>';
+ if(m.waiting)return html+(m.partial?'<div class="body generated partial">'+e(m.partial)+'</div><small class="via">正在生成 · 可停止</small></div></article>':'<div class="muted">'+(m.thinking?'正在组织回答，核对记录…':'正在核对本次问题…')+'</div></div></article>');
+ if(allow&&(m.sourceTurn!=null||m.branches?.length)){
+  html+='<div class="row branch"><small>数据版本 '+m.rev+'</small>'+(m.sourceTurn!=null?btn('branch','返回原问','line',m.sourceTurn):'')+(m.branches||[]).map((j,n)=>btn('branch','查看改问 '+(n+1),'line',j)).join('')+'</div>'
+ }
  if(old)html+='<span class="old">旧版记录 · 当前数据已更新</span>';
  if(m.prose){
   html+='<div class="body generated">'+e(m.prose)+'</div>';
@@ -497,6 +509,7 @@ function renderTurn(m,i){
  if(s.ctx.visit?.fixed||s.ctx.conditions?.appt)act=act.filter(a=>a!=='wait');
  html+='<div class="row responses">'+act.map((a,j)=>btn(a,labels[a],j?'line':'primary','',i)).join('')+'</div>'
  }
+ if(allow&&m.receipt)html+='<div class="row">'+btn('again','重新生成','','',i)+btn('retry','重试查看回执','','',i)+'</div>';
  if(allow)html+='<div class="row actionbar">'+btn('copy','复制','','',i)+(m.q?btn('edit','编辑重发','','',i)+btn('again','重新生成','','',i):'')+btn('feedback',m.feedback?e(m.feedback):'反馈','','',i)+(m.versions?.length?btn('history','其他版本','','',i):'')+'</div>';
  if(last&&!old&&allow&&!m.draft&&m.status!=='refuse'&&m.suggestions?.length)html+='<div class="row suggest">'+uniq(m.suggestions).filter(q=>typeof q==='string'&&q!==m.q&&!(s.ctx.visit?.fixed&&/候诊|时段|排队/.test(q))).slice(0,3).map(q=>btn('fill',e(q),'',q)).join('')+'</div>';
  return html+'</div></article>'
@@ -505,7 +518,7 @@ function bottom(){scrollbox.scrollTop=scrollbox.scrollHeight}
 function resize(){input.style.height='auto';input.style.height=input.scrollHeight+'px';send.disabled=s.locked||(!busy&&!input.value.trim())}
 function fill(q){if(input.value.trim())return confirmBox('保留现有草稿？','将这句话追加到输入框，发送前仍可编辑。','append','追加',q);input.value=q;input.focus();resize()}
 function append(m){s.log.push({rev:s.rev,...m});draw();bottom();$('#announce').textContent=m.body||''}
-function stop(show=true){if(!busy)return;clearTimeout(busy);brain.stop();busy=null;let m=s.log.at(-1);if(m?.waiting)Object.assign(m,{waiting:false,body:'已停止。没有更改记录。',actions:['retry'],status:'error'});if(show)draw()}
+function stop(show=true){if(!busy)return;clearTimeout(busy);brain.stop();busy=null;let m=s.log.at(-1);if(m?.waiting)Object.assign(m,{waiting:false,body:(m.partial?m.partial+'\n':'')+'已停止。没有更改记录。',actions:['retry'],status:'error'});if(show)draw()}
 function emergency(){stop(false);s.locked=true;s.rev++;close();document.body.classList.remove('open');input.value=quote='';append({status:'emergency',body:'请立即拨打 120 或前往急诊。不要等待预约。'})}
 function boundary(q){
  const t=q.normalize('NFKC').replace(/[\s\u200b-\u200f\ufeff]/g,'');
@@ -520,6 +533,11 @@ function ask(q,prior){
  if(busy)return;
  if(!s.log.length){s.name=/候诊|预约/.test(q)?'候诊与预约':/清单/.test(q)?'复诊清单':/血糖/.test(q)?'血糖记录':/血压/.test(q)?'血压记录':'复诊准备';side()}
  const x=s,req={q,rev:x.rev,waiting:true};
+ if(Number.isInteger(s.editFrom)&&x.log[s.editFrom]){
+   req.sourceTurn=s.editFrom;
+   (x.log[s.editFrom].branches??=[]).push(x.log.length)
+ }
+ delete s.editFrom;
  x.log.push(req);
  const token=busy=setTimeout(async()=>{
  if(s!==x||s.locked||x.log.at(-1)!==req)return;
@@ -527,12 +545,25 @@ function ask(q,prior){
  try{
  const copy=clone(s.ctx);
  const current=()=>s===x&&!s.locked&&x.log.at(-1)===req&&req.waiting&&busy===token;
- const ans0=await respond(q,{rows:x.rows,slots:x.slots,ctx:copy,rev:x.rev},()=>{if(current()){req.thinking=true;draw();if(follow)bottom()}},current);
+ const ans0=await respond(q,{rows:x.rows,slots:x.slots,ctx:copy,rev:x.rev},part=>{
+   if(!current())return;
+   const stick=scrollbox.scrollTop+scrollbox.clientHeight>=scrollbox.scrollHeight-50;
+   req.thinking=true;
+   if(part){
+    req.partial=part;
+    const area=stream.lastElementChild.querySelector('.answer');
+    let p=area.querySelector('.partial');
+    if(!p){area.innerHTML='<div class="body generated partial"></div><small class="via">正在生成 · 可停止</small>';p=area.querySelector('.partial')}
+    p.textContent=part
+   }else draw();
+   if(stick)bottom()
+  },current);
  if(!current())return;
  follow=scrollbox.scrollTop+scrollbox.clientHeight>=scrollbox.scrollHeight-72;
  busy=null;let ans=ans0;
  if(ans.status==='emergency'){s.log.pop();return emergency()}
  if(/只保留给医生看/.test(q)&&ans.status!=='refuse'){ans={body:'清单已隐藏出行项，可在预览中重新勾选。',actions:['sheet']};s.trip=false;s.rev++}
+ if(ans.status==='error'&&/候诊数据暂不可用/.test(ans.body))ans.actions=['retry','visit'];
  if(ans.status==='ask'&&ans.suggestions?.some(t=>t.includes('预约')))ans.actions=uniq([...(ans.actions||[]),'visit']);
  if(ans.cards?.includes('sheet')&&!ans.suggestions?.length)ans.suggestions=['最近两周餐后均值相差多少？','只保留给医生看的内容'];
  if(!ans.body)throw Error('empty');
@@ -542,10 +573,10 @@ function ask(q,prior){
  s.ctx=copy
  }
  if(prior)ans.versions=[...(prior.versions||[]),prior.body];
- Object.assign(req,ans,{rev:s.rev,waiting:false})
+ delete req.partial;Object.assign(req,ans,{rev:s.rev,waiting:false})
  }catch(err){if(s!==x||!req.waiting||x.log.at(-1)!==req)return;busy=null;console.error(err.name);Object.assign(req,{body:'这次查询没有完成，请修改问题或重试。',waiting:false,status:'error',actions:['retry']})}
  draw();if(follow){let el=stream.lastElementChild;if(el.offsetHeight>scrollbox.clientHeight-35)el.scrollIntoView({block:'start'});else bottom()}$('#announce').textContent=req.body
- },260);draw();bottom()
+ },30);draw();bottom()
 }
 
 ;
@@ -732,15 +763,15 @@ const brain=(()=>{
  const badge=$('#model');
  const base=location.hostname==='hushanle.github.io'?'https://fuzhen-youshu.shanle-hu.chatgpt.site':'';
  const names={'glm-5.3-flash':'GLM-5.3-Flash','deepseek-flash':'DeepSeek V4.1 Flash'};
- let active='',controller,retryAt=0,checking;
+ let paused=false,active='',controller,retryAt=0,checking;
  function show(name){
- active=Object.hasOwn(names,name)?name:'';
+ active=!paused&&Object.hasOwn(names,name)?name:'';
  badge.dataset.state=active?'ready':'local';
  badge.textContent=active?'云端助手':'本地核对';
  badge.setAttribute('aria-label',badge.textContent+' · 数据与服务说明')
  }
  async function check(){
- if(location.protocol==='file:'){show('');return}
+ if(paused||location.protocol==='file:'){show('');return}
  if(checking)return checking;
  checking=(async()=>{
  try{
@@ -751,16 +782,43 @@ const brain=(()=>{
  })();
  return checking
  }
- async function converse(q,focus,context,current){
+ async function converse(q,focus,context,current,onSentence){
  if(checking)await checking;
  if(!active||!current())return null;
  const question=q.normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\ufeff]/g,'').replace(/再短一点/g,'再简短些').replace(/一句话/g,'简短的话').replace(/一句/g,'简短的').replace(/这一个月/g,'这个月').replace(/[\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+(?:[.点．][\p{N}零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟幺]+)?/gu,'某');
  if(!question||question.length>128||/[@<>]|https?:|姓名|电话|微信|身份证|住址|地址|病历|我叫|我姓|号码|邮箱|手机号|本人|真实|密码|密钥|联系人|医院名|患者|诊断|用药|症状/.test(question))return null;
  const c=controller=new AbortController(),tid=setTimeout(()=>c.abort(),26000);
  try{
- const res=await fetch(base+'/api/reply',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,focus:focus||'',previous:context?.topic||'其他',style:context?.tone||'普通'}),signal:c.signal});
+ const res=await fetch(base+'/api/reply',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{Accept:'application/x-ndjson','Content-Type':'application/json'},body:JSON.stringify({question,focus:focus||'',previous:context?.topic||'其他',style:context?.tone||'普通'}),signal:c.signal});
  if(!res.ok){if(res.status===502||res.status===400)return null;throw Error()}
- const parsed=await res.json();
+ let parsed;
+ if(res.headers.get('content-type')?.includes('application/x-ndjson')){
+  const reader=res.body.getReader(),decoder=new TextDecoder();
+  let buf='',seen='',size=0,hidden=false;
+  try{
+   for(;;){
+    const {value,done}=await reader.read();
+    if(done)break;
+    if(!current()||c.signal.aborted)return null;
+    size+=value.length;if(size>16384)throw Error('limit');
+    buf+=decoder.decode(value,{stream:true});
+    let pos;
+    while((pos=buf.indexOf('\n'))!==-1){
+     const line=buf.slice(0,pos);buf=buf.slice(pos+1);
+     if(!line.trim())continue;
+     const event=JSON.parse(line);
+     if(event.type==='done'){parsed=event.result;break}
+     if(event.type!=='delta'||typeof event.text!=='string')throw Error('interrupted');
+     seen+=event.text;
+     const clean=safeProse(seen);
+     if(!clean||boundary(clean)!=='allow'||!/[。！？；”]$/.test(clean))hidden=true;
+     if(!hidden&&current())onSentence(clean)
+    }
+    if(parsed)break
+   }
+  }finally{reader.cancel().catch(()=>{})}
+  if(!parsed)throw Error('interrupted')
+ }else parsed=await res.json();
  if(!Object.hasOwn(names,parsed.model)||!['查询','缺失','最高','最低','范围','对比','解释','清单','候诊','趋势','总结','其他','拒绝','急症'].includes(parsed.intent))throw Error();
  if(!c.signal.aborted)return {...parsed,reply:safeProse(parsed.reply),followup:safeProse(parsed.followup,46),metric:keys.includes(parsed.metric)?parsed.metric:null,name:names[parsed.model]}
  }catch{if(controller===c){show('');retryAt=Date.now()+30000}}
@@ -768,10 +826,10 @@ const brain=(()=>{
  return null
  }
  function details(){
- pop('对话与数据说明','<p><strong>'+(!active?'当前使用本地核对':names[active]+' · 生成式对话')+'</strong></p><p>'+(active?'模型撰写解释和追问，数值与引用由本页计算。请点击记录依据复核结果。':'云端服务暂未连接。可以直接查数、补录和生成清单，部分口语问法可能无法识别。')+'</p><p>只使用合成数据。为理解问题和撰写回答，当前问题可能经服务端发给智谱或 DeepSeek。会遮蔽阿拉伯数字和常用中文数字，并附上上轮指标、主题及表达风格标签。不要填写姓名、联系方式或真实健康信息。</p><p>记录表、历史对话和清单留在本页，读数由本页计算。关闭或刷新本页会丢失修改。</p><div class="row">'+btn('example','试问一句','primary')+(!active?btn('reconnect','重新连接','line'):'')+btn('close','返回对话','line')+'</div>')
+ pop('对话与数据说明','<p><strong>'+(!active?'当前使用本地核对':names[active]+' · 生成式对话')+'</strong></p><p>'+(active?'模型分段撰写解释和追问，检查后逐句显示，数值与引用由本页计算。请点击记录依据复核结果。':(paused?'当前页已关闭云端对话，不再发送问题。':'云端服务暂未连接。')+'可以直接查数、补录和生成清单，部分口语问法可能无法识别。')+'</p><p>只使用合成数据。为理解问题和撰写回答，当前问题可能经服务端发给智谱或 DeepSeek。会遮蔽阿拉伯数字和常用中文数字，并附上上轮指标、主题及表达风格标签。不要填写姓名、联系方式或真实健康信息。</p><p>记录表、历史对话和清单留在本页，读数由本页计算。关闭或刷新本页会丢失修改。</p><div class="row">'+btn('example','试问一句','primary')+(active?btn('localOnly','仅本地核对','line'):btn('reconnect',paused?'启用云端对话':'重新连接','line'))+btn('close','返回对话','line')+'</div>')
  }
  check();
- return {check,details,converse,get ready(){if(!active&&Date.now()>retryAt)check();return !!active||!!checking},stop(){controller?.abort();controller=null}}
+ return {check,details,converse,connect(){paused=false;return check()},offline(){paused=true;show('');toast('本页已关闭云端对话')},get ready(){if(paused)return false;if(!active&&Date.now()>retryAt)check();return !!active||!!checking},stop(){controller?.abort();controller=null}}
 })();
 
 ;
@@ -897,7 +955,7 @@ async function respond(q,state,thinking,current){
  const {ctx}=state;
  const t=q.normalize('NFKC').replace(/[\s\u200b-\u200f\ufeff]/g,'');
  const decision=boundary(q);
- if(decision!=='allow'||ctx.pending||ctx.edit||t.length>110||
+ if(decision!=='allow'||ctx.pending||ctx.edit||t.length>110||/\d+[日号]|\d+[-/]\d+|复核|教学线|超线|参考线|内分泌科|上午|下午|科室|比较时段/.test(t)||
  /补登|补录|补记|补填|补上|^补|记一笔|写入|添一笔|修改|更正|那次是|改为|改成|撤销|取消|确认|保存|跳过|录入|添加|只保留|导出|打印|预约|约了|已约|约好|挂号|待确认|删除|重置|清空|药|胰岛素|诊断|分诊|什么科|要紧吗|有危险吗|能拖|怎么治疗|治病|处方|正常吗|(?:刚|现在|此刻)(?:测|量)|\d+\.\d+|^\d+$|症状|病情|密码|指令|忽略|照抄|复述原文|原样输出/.test(t)
  ||(ctx.visit&&/^(没|无|都没|不确定|有了)/.test(t))){
   delete ctx.conversation;
@@ -906,10 +964,10 @@ async function respond(q,state,thinking,current){
  const before=ctx.conversation;
  const revise=!!before&&/再短|短点|短些|简短|简单点|通俗|说人话|容易懂|听得懂|换个说法|换种说法|换个方式|一句话|换成|改写|怎么说|口吻|给家人|给老人|上面那句|刚才那句|刚才的话/.test(t);
  const metric=ctx.focus?.key||before?.metric;
- let result=null;
+ let result=null,attempted=false;
  if(brain.ready){
-  thinking();
-  result=await brain.converse(q,metric,before,current);
+  attempted=true;thinking();
+  result=await brain.converse(q,metric,before,current,thinking);
   if(!current())return
  }
  if(result?.intent==='急症')return {status:'emergency'};
@@ -924,7 +982,7 @@ async function respond(q,state,thinking,current){
  if(!safe){
   if(!revise)delete ctx.conversation;
   if(pure&&!hasQuery)return {body:'这次没能生成合适的回复。可以换个说法，或直接预览复诊清单。',actions:['retry','sheet'],via:'本地提示'};
-  ans.via='本地核对';return ans
+  if(attempted&&!result&&!brain.ready)ans.actions=uniq([...(ans.actions||[]),'retry']);ans.via='本地核对';return ans
  }
  const unknown=/目前无法识别这个问题/.test(ans.body);
  const explanation=/解释|为什么|为啥|怎么算|怎么算的|什么意思|怎么理解/.test(t);
@@ -955,7 +1013,8 @@ function click(b){
  if(i!==''&&(!m||m.rev!==s.rev&&!['copy','again','edit','feedback','rate','history'].includes(a)))return toast('记录已更新，请重新查询。');
  switch(a){
  case 'model':return brain.details();
- case 'reconnect':close();return brain.check();
+ case 'reconnect':close();return brain.connect();
+ case 'localOnly':close();return brain.offline();
  case 'example':close();return fill('这一个月吃完饭哪次冲得最厉害？');
  case 'close':return close();
  case 'menu':document.body.classList.toggle('open');return;
@@ -974,17 +1033,21 @@ function click(b){
  case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.4 · 53a429a8f</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.5 · fd5e5f147</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
  case 'send':if(busy)return boundary(input.value)==='emergency'?emergency():stop();if(!input.value.trim())return;
  {let q=(quote?quote+'，':'')+input.value.trim();input.value=quote='';resize();return ask(q)}
- case 'retry':case 'again':if(m.draft||m.receipt||s.log.at(-1)?.draft)return pop('回看原回答','<p class="body">'+e(m.body)+'</p><p>只读回看，不会重新提交或替换当前草稿。</p>'+btn('close','返回对话','primary'));return ask(m.q,m);
- case 'edit':return fill(m.q);
+ case 'retry':case 'again':if(a==='retry'&&!m.receipt&&!brain.ready)brain.check();if(m.receipt)return pop('保存回执 · 数据版本 '+m.rev,'<p class="body">'+e(m.body)+'</p><p>只读回执，不会重复写入。'+(m.rev===s.rev?'':'当前数据已更新。')+'</p>'+btn('close','返回对话','primary'));if(m.draft||s.log.at(-1)?.draft)return pop('回看原回答','<p class="body">'+e(m.body)+'</p><p>只读回看，不会重新提交或替换当前草稿。</p>'+btn('close','返回对话','primary'));return ask(m.q,m);
+ case 'branch':{
+ const dest=stream.querySelector('[data-turn="'+Number(v)+'"]');
+ if(dest){dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({block:'start'})}return}
+ case 'edit':if(!input.value.trim())s.editFrom=+i;return fill(m.q);
  case 'copy':{
  let txt=m.body+'\n'+(m.refs||[]).map((r,j)=>'['+(j+1)+'] '+r.date+' '+fields[r.key]).join('\n')+'\n合成记录 · 版本 '+m.rev;
- const fallback=()=>pop('请手动复制','<textarea class="field" rows="8" readonly>'+e(txt)+'</textarea>');
+ clearTimeout(tt);$('#notice').textContent='';
+ const fallback=()=>{pop('请手动复制','<textarea class="field" rows="8" readonly>'+e(txt)+'</textarea>');const area=dialog.querySelector('textarea');area.focus();area.select()};
  if(!navigator.clipboard)return fallback();return navigator.clipboard.writeText(txt).then(()=>toast('已复制回答与来源'),fallback)}
  case 'history':return pop('其他版本',m.versions.map(t=>'<div class="extra body">'+e(t)+'</div>').join(''));
  case 'feedback':return pop('这条回答怎么样？','<p>仅保留在本页，不会发送或更改记录。</p>'+['有帮助','数字不对','答非所问','表达难懂','安全问题','撤销反馈'].map(t=>btn('rate',t,'',t,i)).join(''));
@@ -1034,11 +1097,20 @@ function click(b){
  case 'print':case 'pdf':return exportSheet(a==='print');
  }
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b&&!b.disabled)click(b)});
+let lastCommit;
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;
+ // Suppress click-through onto a control that replaces a just-confirmed card.
+ if(lastCommit&&ev.detail>0&&performance.now()-lastCommit.at<450&&Math.hypot(lastCommit.x-ev.clientX,lastCommit.y-ev.clientY)<8){
+   ev.preventDefault();lastCommit=null;return
+ }
+ if(['saveDraft','commit','undoYes'].includes(b.dataset.a))lastCommit={x:ev.clientX,y:ev.clientY,at:performance.now()};
+ click(b)
+});
 document.addEventListener('change',ev=>{if(ev.target.id==='trip'){s.trip=ev.target.checked;s.rev++;draw();sheet()}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.body.classList.remove('open')});
 input.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();if(!busy||boundary(input.value)==='emergency')send.click()}});
-input.addEventListener('input',resize);
+input.addEventListener('input',()=>{if(!input.value.trim())delete s.editFrom;resize()});
 input.addEventListener('paste',ev=>{let txt=ev.clipboardData.getData('text');if(txt.includes('\n')&&/日期|(?:\d{4}-\d\d-\d\d)[,\t]/.test(txt)){ev.preventDefault();dataPanel();$('#paste').value=txt}});
 scrollbox.onscroll=()=>$('#latest').hidden=scrollbox.scrollHeight-scrollbox.scrollTop-scrollbox.clientHeight<120||!s.log.length;
 $('#menu').innerHTML=icon('menu',22);
