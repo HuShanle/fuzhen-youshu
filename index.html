@@ -36,9 +36,169 @@ button.idx{display:inline-flex;align-items:center;justify-content:center;min-wid
  header .tag{min-width:0;overflow-wrap:anywhere}
  #input{min-height:1.8em;line-height:1.5}
 }
+
+/* 复诊有数 1.6 — no remote fonts or imagery */
+body{--d:#193a3b;--g:#076f63;--mut:#506b6d;--f:#edf7f3;--line:#dce8e3;background:#fafcfb;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+aside{background:#edf4f1;border-color:#dceae4;padding:25px 18px 20px;width:244px;gap:5px}
+aside .brand{letter-spacing:.04em;font-size:21px;color:#124c45;margin:0 4px 24px}.logo{width:38px;height:38px;background:#086d60;border-radius:12px;box-shadow:inset 0 0 0 1px #0b615a1a}
+aside>button.primary{background:#0c7366;border-radius:12px;box-shadow:0 3px 5px #234e4510;font-size:15px}
+aside button svg{margin-right:10px}aside small{margin:25px 10px 5px;color:#647c78}
+aside>.spacer+button{border-top:1px solid #d6e5de;padding-top:18px;border-radius:0}aside .session.active{background:#d4ebe2}
+aside .session button:first-child{font-weight:500}aside>button:not(.primary){color:#355752}
+header{padding:8px clamp(16px,3vw,48px);background:#fff;border-color:var(--line);gap:14px;min-height:65px}
+header .tag{color:#49645e;background:none;padding:0;font-size:13px}
+#sectionName{font-size:16px;font-weight:600;max-width:36%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#model,#model[data-state=ready]{display:inline-flex;gap:7px;align-items:center;justify-content:center;color:#145e52;background:#eef8f3;border:0;border-radius:22px;padding:6px 15px}
+#model:before{content:"";width:7px;height:7px;border-radius:50%;background:#90aaa0;flex:none}#model[data-state=ready]:before{background:#138a63;box-shadow:0 0 0 3px #d4f0e2}
+header .urgent{display:flex;align-items:center;gap:6px;padding:6px 11px;color:#ae3830;font-size:14px}
+header .urgent:before{content:"!";font:bold 13px/16px Arial;display:inline-block;border-radius:50%;width:16px;height:16px;border:1.6px solid currentColor;flex:none}
+.wrap,.empty #stream{width:min(858px,calc(100% - 76px))}
+.empty #stream{padding:18px 0 13px}
+.panorama{position:relative;isolation:isolate;background:#e9f5ef;border-radius:23px;overflow:hidden}
+.hills{position:absolute;width:auto;height:100%;max-width:68%;mask-image:linear-gradient(to right,transparent 4%,black 52%);inset:0 0 0 auto;z-index:-1;pointer-events:none}
+.welcome{padding:27px 32px 30px}.eyebrow{font-size:13px;color:#34695f;display:flex;align-items:center;gap:7px;font-weight:500}
+.welcome h1{font-size:clamp(25px,2.22vw,34px);color:#123f39;margin:11px 0 6px;letter-spacing:.015em;line-height:1.4}
+.welcome p{margin:0;color:#36615a;font-size:15px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid #dee9e4;border-radius:17px;margin-top:15px;overflow:hidden;box-shadow:0 2px 4px #202f2905}
+.metric{border-radius:0;text-align:left;padding:15px 24px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,38%);position:relative;align-items:center;color:var(--d)}
+.metric+.metric:before{content:"";position:absolute;left:0;top:17%;height:66%;border-left:1px solid var(--line)}
+.measurehead{display:flex;align-items:center;gap:5px;font-weight:500;font-size:14px;grid-column:1/-1}.measurehead svg{color:#5a7975;margin:0;vertical-align:-2px}
+.measurevalue{color:var(--mut);font-size:13px;white-space:nowrap}.measurevalue b{font:600 31px/1.3 "Segoe UI",sans-serif;color:#14574e;letter-spacing:-.02em;margin-right:3px}
+.metric+.metric .measurevalue b{color:#2c537a}.coverage{font-size:12px;color:#536b6b;grid-row:3}
+.coverage em{color:#97531f;font-style:normal;margin-left:6px}
+.spark{grid-column:2;grid-row:2/4;justify-self:end;width:100%;max-width:144px;overflow:visible;margin:0}
+.intro .bar{margin:14px 3px 3px;gap:4px}.intro .bar h3{font-weight:600;font-size:16px}.intro .bar button{font-size:13px;color:#48736a}
+.prompts{background:#fff;border:1px solid var(--line);border-radius:17px;padding:0 17px}
+.prompts .question{background:transparent;min-height:55px;line-height:1.6;border:0;margin:0;padding:7px 2px;gap:13px;border-radius:0;font-size:15px}
+.prompts .question+.question{border-top:1px solid #ebf0ef}
+.question b{font-weight:400}.question i{border-radius:10px;width:34px;height:34px;flex:none;display:grid;place-items:center;background:#e5f5ee;color:#087967}
+.question:nth-child(2) i{background:#eaf0fb;color:#476b9d}.question:nth-child(3) i{background:#fcf0dc;color:#925a29}
+.question i svg,.question span svg{color:inherit}.question span{color:#63847f;font-size:15px}
+.question:hover{color:var(--g)}.question:hover span{transform:translate(1px,-1px)}
+#editor{background:#fff;box-shadow:0 5px 20px #2457420c,0 1px 3px #20513f0c;border-color:#b1cec3;border-radius:18px;padding:13px 14px 11px}
+#editor:focus-within{box-shadow:0 0 0 3px #06776b12,0 6px 16px #1441370e;border-color:#5a9b8d}
+#input{padding:3px 6px;font-size:16px}
+#input::placeholder{color:#728480}
+.tools button:not(#send){color:#395d59;padding:5px 10px}.tools button:not(#send) svg{color:#167667;vertical-align:-3px}
+.tools #send{border-radius:12px;min-width:86px;line-height:1.2;background:#087365}
+.tools #send:disabled{transition:none;background:#d9ebe5;color:#457067;opacity:1}
+footer{margin-top:10px;font-size:12px}
+.author{display:flex;align-items:center;gap:8px;font-size:14px;color:#216b61;font-weight:600;margin:10px 0}
+.author span{background:#0c7566;color:white;display:grid;place-items:center;border-radius:9px;width:27px;height:27px}
+.author svg{height:22px;width:22px}
+.turn{margin-bottom:26px}.user{background:#dff1eb;color:#134a41;padding:11px 17px}
+.answer{padding-top:3px}.answer .generated:first-line{font-weight:400}.answer-summary{padding:17px 19px 9px;background:white;border:1px solid var(--line);border-radius:17px}
+.answer-summary p{line-height:1.75;margin:1px 0}.readings{gap:8px}.readings>div{background:#eff7f3}.readings>div:nth-child(-n+2){background:#f0f4f9}
+button.idx{color:#106e60;font-family:"Segoe UI",sans-serif}.actionbar button{font-size:13px}
+.responses{gap:6px}.suggest button,.ref{background:#fff;border:1px solid var(--line);color:#27635b;font-size:14px;border-radius:12px}
+dialog{width:min(684px,95vw);border-radius:21px;box-shadow:0 20px 90px #14373033}
+dialog .head{background:#f3f9f6;padding:13px 21px}
+dialog .head h2{font-size:19px}dialog::backdrop{background:#092f3059}
+dialog .inner{padding:18px 24px 24px}.extra{background:#f3f8f6}
+.chart{background:#fff;border-radius:10px;margin:4px 0}
+.day{padding:6px 4px}.day span:nth-child(2){flex:1;text-align:right;color:#215349;margin-right:14px}.day button{background:#f0f7f5}
+.heat{gap:6px;margin-block:16px}.heat button{font:600 16px/1.2 "Segoe UI",sans-serif;min-height:51px;border-radius:8px}
+.heat .sel{outline-offset:1px}.outline{padding:16px 21px 12px;border-top:5px solid #147364}
+.outline h3{border-top:1px solid #e3ece7;padding-top:12px;margin:14px 0 5px}
+.outline h3:first-child{font-size:22px;border:0;margin-top:0;padding:0}.outline h3:first-child+p{font-size:13px;color:var(--mut)}.outline p{font-size:15px;margin:6px 0}
+@media (min-width:841px) and (max-height:785px){
+ .welcome{padding:20px 28px}.empty #stream{padding:12px 0 9px}
+ .metrics{margin-top:11px}.metric{padding:10px 21px}.intro .bar{margin:5px 2px 1px}
+ .question{min-height:49px}.prompts .question{min-height:49px}#editor{padding:8px 13px}#input{margin:0 0 3px}
+}
+@media(max-width:840px){
+ #sectionName{display:none}aside{width:min(290px,88vw)}
+ header{gap:4px;min-height:57px;padding:5px 12px}.wrap,.empty #stream{width:calc(100% - 34px)}
+ .welcome{padding:23px}.eyebrow{font-size:12px}.welcome h1{font-size:24px}.welcome p{font-size:14px}
+ .metrics{margin-top:11px}.metric{padding:13px 16px}.measurehead{font-size:13px}.measurevalue b{font-size:26px}.spark{max-width:105px}
+ .intro .bar{margin:6px 1px 1px}.prompts{padding:0 12px}
+ .prompts .question{font-size:14px;gap:10px}
+ #editor{padding:9px 10px}.tools button:not(#send){padding:5px 7px;font-size:13px}.tools #send{min-width:58px}
+ footer{font-size:11px;margin-top:7px}dialog .inner{padding:14px}dialog .head{padding:9px 14px}
+ .empty #stream{padding:12px 0 8px}.answer-summary{padding:13px 11px 2px}
+}
+@media(max-width:620px){
+ .wrap,.empty #stream{width:calc(100% - 28px)}
+ header{padding:4px 6px;gap:2px;min-height:52px}header strong{display:none}
+ header .tag{font-size:11px;margin-left:2px;margin-right:auto}
+ header .urgent,#model,#model[data-state=ready]{font-size:12px;padding:4px 7px;gap:4px}
+ header .urgent:before{display:none}
+ .panorama{border-radius:17px}.welcome{padding:16px 15px 44px}.welcome h1{font-size:clamp(20px,5.5vw,26px);letter-spacing:0;margin:6px 0 0}.welcome p{display:none}
+ .eyebrow{font-size:11px}.eyebrow svg{width:14px}
+ .hills{width:77%;height:72%;top:28%;mask-image:linear-gradient(transparent,#000 48%)}
+ .metrics{margin-top:9px;border-radius:14px}.metric{grid-template-columns:1fr;padding:11px 13px}.measurehead{font-size:12px;line-height:1.6;gap:0}.measurehead span{margin-left:auto}
+ .spark{display:none}.measurevalue{font-size:12px}.measurevalue b{font-size:25px}.coverage{font-size:11px}
+ .intro .bar h3{font-size:15px}.intro .bar{margin:4px 1px 0}
+ .prompts{border-radius:14px;padding-inline:10px}.prompts .question{min-height:52px;font-size:14px;line-height:1.52;gap:9px;padding:8px 0}
+ .question i{width:28px;height:28px;border-radius:8px}.question i svg{width:17px;height:17px}.question span svg{width:16px}
+ .heat{gap:3px}.heat button{min-height:45px}.tools button:not(#send){padding-inline:6px}.tools button svg{margin-right:4px}
+ .outline{padding:14px}.outline p{font-size:14px}.answer-summary{font-size:15px}
+ .actionbar button{padding:6px;font-size:12px}.readings>div{padding:8px}.readings small{font-size:12px}
+ #input{margin-bottom:2px}.body{line-height:1.75}
+}
+@media(max-width:370px){
+ .wrap,.empty #stream{width:calc(100% - 22px)}
+ header .tag{font-size:10px}#model:before,.question span,.tools button svg{display:none}
+ .tools button:not(#send){padding:4px 6px}
+ .metric{padding:10px 8px}.measurehead{font-size:11px}.measurehead span{display:none}.measurevalue b{font-size:22px}
+ .question i svg{display:block}.prompts .question{gap:7px}.prompts{padding-inline:8px}
+}
+@media(max-height:715px) and (max-width:840px){
+ .empty #stream{padding:5px 0}.welcome{padding:12px 13px 26px}.welcome h1{font-size:20px;margin:4px 0 0}
+ .prompts .question{min-height:45px;padding:5px 0}.metrics{margin-top:6px}.metric{padding-block:6px}
+ .intro .bar{margin:0}.intro .bar h3{font-size:14px}
+ #editor{padding:5px 7px}#dock{padding-block:5px}footer{margin-top:4px}
+}
+@media(max-height:605px) and (max-width:840px){
+ .welcome{padding:8px 11px 14px}.eyebrow{line-height:1.4}.prompts .question{font-size:13px}
+ .metric{padding-block:4px}.coverage{display:none}.measurevalue b{font-size:20px}.metrics{border-radius:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.littlebrand{display:none}
+@media(max-width:620px){
+ .littlebrand{display:inline}
+ .eyebrow{gap:4px}
+ .welcome{padding-bottom:88px}
+ .hills{height:74%;top:auto;width:auto;max-width:100%;mask-image:linear-gradient(transparent 10%,#000 58%)}
+ .welcome h1{font-size:clamp(20px,5.8vw,26px)}
+ .intro .bar{margin-block:8px 1px}
+ .metric{padding-block:14px}.coverage{font-size:12px}
+ .prompts .question{min-height:56px}
+}
+@media(max-width:620px) and (max-height:715px){
+ .intro{padding-top:0}.welcome{padding-bottom:53px}.hills{height:63%;mask-image:linear-gradient(transparent 15%,#000 63%)}
+ .prompts .question{min-height:45px}
+ .intro .bar{margin:0}.metric{padding-block:6px}
+}
+@media(max-width:620px) and (max-height:605px){
+ .welcome{padding-bottom:40px}.metric{padding-block:4px}
+}
+@media(max-width:840px) and (min-width:621px){
+ .hills{max-width:56%}
+}
+.chart rect[data-a]{cursor:pointer}.chart rect[data-a]:hover{fill:#06776b13}
+.measurevalue{white-space:normal;overflow-wrap:normal}.metric{min-width:0}
+
+@media(max-width:620px){
+ .hills{height:min(62%,100px);mask-image:linear-gradient(transparent,black 38%)}
+ .measurevalue{overflow-wrap:anywhere}
+ .measurehead{flex-wrap:wrap}
+ .eyebrow{flex-wrap:wrap}
+}
+@media(max-width:620px) and (max-height:715px){.hills{height:min(52%,57px)}}
+@media(max-width:620px) and (max-height:605px){.hills{height:min(46%,44px)}}
+
+/* The scroll pane, never the emergency control, absorbs vertical pressure. */
+main>header{flex:none}
+@media(max-width:680px){
+ header .tag{line-height:1.35}
+ header .urgent{min-width:calc(2.1em + 14px)}
+ #model{line-height:1.3}
+}
 </style></head>
 <body><div id="app"><aside id="side"></aside><button id="shade" aria-label="收起侧栏" data-a="menu"></button>
-<main><header><button data-a="menu" aria-label="会话列表" id="menu"></button><strong>复诊有数</strong><span class="tag">合成示例 · 勿填真实资料</span><button id="model" data-a="model">连接中</button><button data-a="urgent" class="urgent">紧急求助</button></header>
+<main><header><button data-a="menu" aria-label="会话列表" id="menu"></button><strong>复诊有数</strong><div id="sectionName">复诊准备</div><span class="tag">合成示例 · 勿填真实资料</span><button id="model" data-a="model">连接中</button><button data-a="urgent" class="urgent">紧急求助</button></header>
 <section id="scroll"><div class="wrap" id="stream"></div></section>
 <div id="dock" class="wrap"><div id="editor">
 <div id="quote"></div><textarea id="input" rows="1" maxlength="2000" placeholder="输入问题或记录" aria-label="输入问题"></textarea>
@@ -443,6 +603,8 @@ root.Engine={ask,gate};
 const $=s=>document.querySelector(s), input=$('#input'), dialog=$('#dialog'), stream=$('#stream'), scrollbox=$('#scroll'), send=$('#send');
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=(k,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="'+({
+ calendar:'M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3M7 3v5M17 3v5M3 11h18M8 15h2m4 0h2',
+ right:'M9 5l7 7-7 7',corner:'M5 19 18 6M7 6h11v11',bars:'M4 20h16M6 16V9M12 16V4M18 16v-5',
  plus:'M12 4v16M4 12h16',menu:'M3 6h18M3 12h18M3 18h13',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
  trend:'M2 12h5l3-9 4 18 3-9h5',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
  sheet:'M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6M9 16h5',
@@ -453,28 +615,30 @@ const icon=(k,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill
 const btn=(a,l,c='',val='',id='')=>'<button type="button" class="'+c+'" data-a="'+a+'" data-v="'+e(val)+'" data-i="'+id+'">'+l+'</button>';
 const fields={sys:'收缩压',dia:'舒张压',fast:'空腹血糖',post:'餐后两小时血糖'},keys=Object.keys(fields),unit=k=>['sys','dia'].includes(k)?'mmHg':'mmol/L',val=(k,v)=>v==null?'未记录':v+' '+unit(k);
 const short=d=>d?Number(d.slice(5,7))+' 月 '+Number(d.slice(-2))+' 日':'',uniq=a=>[...new Set(a)],clone=obj=>JSON.parse(JSON.stringify(obj));
-const prompts=[['过去 30 天，哪几天的记录值得带给医生看？','内分泌科上午两个时段的历史候诊情况如何？','复诊时有点紧张，怎么跟医生开口？'],['最近两周的餐后血糖均值相差多少？','9 月 12 日的收缩压是多少？','9 月哪天的餐后血糖没有记录？']];
-let seq=0, list=[],s,tt,busy,group=0,resumeFocus,proposal,preview,chartKey='post',quote='',lastMenu,backupRows,undo,origin;
+const prompts=[['过去 30 天，哪几天的记录要核对？','内分泌科上午两个时段各等多久？','复诊时有点紧张，怎么跟医生开口？'],['最近两周的餐后血糖均值相差多少？','9 月 12 日的收缩压是多少？','9 月哪天的餐后血糖没有记录？']];
+let sessionEpoch=0,seq=0, list=[],s,tt,busy,group=0,resumeFocus,proposal,preview,chartKey='post',quote='',lastMenu,backupRows,undo,origin;
 const seed=(empty=false)=>({id:++seq,name:'复诊准备',rows:empty?[]:clone(SEED),slots:SLOTS,ctx:{},rev:0,log:[],draft:'',quote:'',favorites:[],questions:['测量时间记不清的记录该怎样标注？','下次复诊前请我重点记录哪些信息？'],trip:true,locked:false});
 function toast(t){clearTimeout(tt);if(dialog.open){let m=$('#dialog .msg');if(m){m.textContent=t;m.scrollIntoView({block:'nearest'});return}}$('#notice').textContent=t;tt=setTimeout(()=>$('#notice').textContent='',2500)}
 function close(){if(dialog.open)dialog.close();if(resumeFocus?.isConnected)resumeFocus.focus({preventScroll:true})}
 function pop(title,html){if(!dialog.open)resumeFocus=document.activeElement;dialog.innerHTML='<div class="bar head"><h2 id="heading">'+e(title)+'</h2><button aria-label="关闭" data-a="close">×</button></div><div class="inner">'+html+'<div role="alert" class="msg"></div></div>';if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 function confirmBox(title,desc,action,label='确定',arg=''){pop(title,'<p>'+e(desc)+'</p><div class="row closebar">'+btn(action,label,'primary',arg)+btn('close','取消','line')+'</div>')}
 function side(){
- $('#side').innerHTML='<div class="brand"><span class="logo">'+icon('plus',25)+'</span><b>复诊有数</b><span class="spacer"></span>'+btn('menu','×','mobile')+'</div>'+btn('new','＋　新对话','primary')+'<small>本页会话</small>'+[...list].sort((a,b)=>Number(!!b.pin)-Number(!!a.pin)).map(x=>'<div class="session '+(s===x?'active':'')+'">'+btn('switch',icon('chat')+e((x.pin?'置顶 · ':'')+x.name),'',x.id)+'<button aria-label="会话选项" data-a="more" data-v="'+x.id+'">•••</button></div>').join('')+'<div class="spacer"></div>'+btn('search',icon('search')+'搜索会话')+btn('data',icon('db')+'记录与备份')+btn('clear',icon('trash')+'清除本页数据')+btn('help',icon('info')+'使用说明与隐私')
+ $('#side').innerHTML='<div class="brand"><span class="logo">'+crest+'</span><b>复诊有数</b><span class="spacer"></span>'+btn('menu','×','mobile')+'</div>'+btn('new',icon('plus',19)+'新对话','primary')+'<small>本页会话</small>'+[...list].sort((a,b)=>Number(!!b.pin)-Number(!!a.pin)).map(x=>'<div class="session '+(s===x?'active':'')+'">'+btn('switch',icon('chat')+e((x.pin?'置顶 · ':'')+x.name),'',x.id)+'<button aria-label="会话选项" data-a="more" data-v="'+x.id+'">•••</button></div>').join('')+'<div class="spacer"></div>'+btn('search',icon('search')+'搜索会话')+btn('data',icon('db')+'记录与备份')+btn('clear',icon('trash')+'清除本页数据')+btn('help',icon('info')+'使用说明与隐私')
 }
 function startSession(x=seed()){
  if(s){s.draft=input.value;s.quote=quote;s.y=scrollbox.scrollTop}
- stop(false);if(!list.includes(x))list.unshift(x);s=x;document.body.classList.remove('open');input.value=s.draft;quote=s.quote;proposal=preview=null;undo=s.undo;group=0;close();side();draw();resize();scrollbox.scrollTop=s.y??(s.log.length?scrollbox.scrollHeight:0)
+ stop(false);sessionEpoch++;clearTimeout(tt);
+ $('#announce').replaceChildren();$('#notice').replaceChildren();$('#print').replaceChildren();
+ resumeFocus=lastMenu=null;close();dialog.replaceChildren();chartKey='post';
+ if(!list.includes(x))list.unshift(x);s=x;document.body.classList.remove('open');input.value=s.draft;quote=s.quote;proposal=preview=null;undo=s.undo;group=0;side();draw();resize();scrollbox.scrollTop=s.y??(s.log.length?scrollbox.scrollHeight:0)
 }
 function dates(){return uniq(s.rows.map(r=>r.date)).sort()}
 function span(){let d=dates();return d.length?d[0]+' 至 '+d.at(-1):'暂无记录'}
-function home(){return '<div class="intro"><h1>这次复诊，想先弄清什么？</h1><p>我能帮你核对记录、解释数字，也能陪你练习怎么跟医生开口。</p><div class="bar"><span class="tag">'+(s.rows.length?'S01 · '+span().replace(/ 至 (\d{4})-(\d\d)-(\d\d)/,(_,y,m,d)=>dates()[0].startsWith(y+'-'+m)?' 至 '+d+' 日':' 至 '+y+'-'+m+'-'+d).replace(/^(\d{4})-(\d\d)-(\d\d) 至 (\d\d) 日$/, '$1 年 $2 月 $3–$4 日'):'记录为空')+'</span>'+btn('rotate',icon('refresh',16)+'换一组')+'</div>'+(s.rows.length?prompts[group].map((q,i)=>btn('fill',icon(['trend','clock','sheet'][i],21)+e(q)+'<span>＋</span>','question',q)).join(''):'<div class="extra">本页没有监测记录。请仅使用模拟数据。<div class="row">'+btn('add','记一笔','primary')+btn('reset','恢复合成示例','line')+'</div></div>')+'</div>'}
 function draw(){
  const expanded=[...stream.querySelectorAll('details.refs[open]')].map(d=>d.closest('article').dataset.turn);
  const refReturn=dialog.open?resumeFocus:document.activeElement;
  const refTurn=refReturn?.dataset?.a==='ref'?refReturn.closest('article')?.dataset.turn:null;
- $('#model').disabled=s.locked||!!busy;document.body.classList.toggle('empty',!s.log.length);stream.innerHTML=s.log.map(renderTurn).join('')||home();
+ $('#sectionName').textContent=s.name;$('#model').disabled=s.locked||!!busy;document.body.classList.toggle('empty',!s.log.length);stream.innerHTML=s.log.map(renderTurn).join('')||dashboard();
  if(busy||s.log.length){
   for(const turn of expanded)stream.querySelector('[data-turn="'+turn+'"] details.refs')?.setAttribute('open','');
   if(refTurn!=null){
@@ -500,6 +664,7 @@ function response(m,allow){
 function renderTurn(m,i){
  const last=i===s.log.length-1,old=m.rev!==s.rev,urgent=m.status==='emergency',allow=!s.locked&&!busy;
  let html='<article class="turn" data-turn="'+i+'">'+(m.q?'<div class="user">'+e(m.q)+'</div>':'')+'<div class="answer">';
+ if(!urgent)html+='<div class="author"><span>'+crest+'</span>复诊有数</div>';
  if(urgent)return html+'<div class="alert">'+e(m.body)+'</div><p>本次会话已停止常规操作。请立即寻求急救。</p>'+btn('new','另开合成会话','line')+'</div></article>';
  if(m.waiting)return html+(m.partial?'<div class="body generated partial">'+e(m.partial)+'</div><small class="via">正在生成 · 可停止</small></div></article>':'<div class="muted">'+(m.thinking?'正在组织回答，核对记录…':'正在核对本次问题…')+'</div></div></article>');
  if(allow&&(m.sourceTurn!=null||m.branches?.length)){
@@ -590,6 +755,70 @@ function ask(q,prior){
 }
 
 ;
+// Decorative landscape is drawn locally; it carries no data. Charts below use the session only.
+function landscape(){
+ const pine=(x,y,h,c)=>'<g transform="translate('+x+' '+y+') scale('+h/80+')" fill="'+c+'"><path d="M-1.3 0L0-80L1.4 0Z M0-80L-6-60L-2-62L-10-47L-6-48L-14-32L-8-34L-18-17L-11-19L-20-9L-6-10L-3-7L16-8L11-14L19-13L8-29L14-28L4-48L9-45L2-63L6-61Z"/></g>';
+ let trees='',ripples='';
+ for(let i=0;i<56;i++){
+  const x=345+4.8*i,y=159-38*Math.pow(i/55,2)-5*Math.sin(i/7);
+  trees+=pine(x,y,5+i*.6+12*Math.sin(i*29)**2,'#619f91')
+ }
+ for(let i=0;i<17;i++)trees+=pine(435+i*9,186-i*2,22+i*2.8+33*Math.cos(i*31)**2,'#20685f');
+ for(let i=0;i<19;i++)ripples+='<path d="M'+(265+126*Math.cos(i*28))+' '+(153+i*2.68)+'h'+(8+20*Math.sin(i*44)**2)+'"/>';
+ return `<svg class="hills" viewBox="0 0 560 210" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+ <linearGradient id="haze" x1="0" y1="0" x2="1" y2="0"><stop offset=".15" stop-color="#e9f5ef"/><stop offset=".56" stop-color="#e9f5ef" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c9e6dc"/><stop offset=".64" stop-color="#fbf5d9"/><stop offset="1" stop-color="#c2e5d9"/></linearGradient>
+ <linearGradient id="lake" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e2f3e4"/><stop offset="1" stop-color="#91c9bd"/></linearGradient>
+ <linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#75b0a0"/><stop offset="1" stop-color="#c7e2cd"/></linearGradient>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H560V210H0z"/>
+ <circle cx="364" cy="63" r="34" fill="#fffcdd"/><circle cx="364" cy="63" r="29" fill="#ffd083"/>
+ <path fill="#fffde9" d="M384 54 Q420 54 429 48Q436 44 454 47Q471 35 505 43L553 50Z M222 68 Q256 66 273 58Q291 53 302 58Q328 58 348 68Z" opacity=".76"/>
+ <path d="M0 114Q135 48 185 76T241 90Q262 91 306 72Q318 67 352 89T410 79Q455 27 482 55T560 42V154H0" fill="#b1d5c7"/>
+ <path d="M0 103Q129 94 168 88T262 107Q286 119 336 108T448 72Q472 61 498 49L560 32V150H0" fill="url(#shade)"/>
+ <path d="M560 61Q514 58 481 84T414 107Q391 106 365 119T267 143H560" fill="#68aa9b"/>
+ <path d="M0 58Q122 54 203 108Q233 125 319 142H0" fill="#7cb9aa"/>
+ <path d="M0 91Q153 80 193 120Q210 136 266 145H0" fill="#519b8f"/>
+ <path d="M0 142H560V210H0Z" fill="url(#lake)"/>
+ <path d="M302 144H468M121 148H290M394 153H543" stroke="#fffde0" stroke-width="2"/>
+ <path d="M343 145H381L366 149H392L361 153H373L362 156L373 160H336L356 155H329L355 150H340Z" fill="#fff7cc" opacity=".8"/>
+ <g stroke="#f4fbeb" stroke-width="1.5" stroke-linecap="round">${ripples}</g>
+ <g stroke="#39726c" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M258 53q7-2 11 4q2-7 10-9M281 39q4-1 7 3q2-5 7-5M292 56q4-1 7 3q2-5 7-5"/></g>
+ <path d="M315 176q19 4 38-1l-8 6h-23Z" fill="#35655a"/><path d="M334 176v-24l-14 23Z" fill="#fff9e0"/><path d="M336 176v-21l12 19Z" fill="#ec955b"/><path d="M314 184h40M322 188h16" stroke="#5f9f93" opacity=".8"/>
+ <path fill="#619f91" d="M310 161Q359 151 384 149L560 116V161Z"/><path fill="#20685f" d="M392 192L560 141V194Z"/>
+ ${trees}
+ <path d="M372 210Q391 193 461 184T560 156V210Z" fill="#164f4a"/>
+ ${pine(512,202,123,'#174f4a')}${pine(479,203,78,'#174f4a')}${pine(551,185,144,'#10453f')}${pine(425,205,42,'#174f4a')}
+ <path fill="url(#haze)" d="M0 0H560V210H0z"/></svg>`
+}
+const crest='<svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 10v13a3 3 0 003 3h15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m3 19h7l4-9 5 12 3-7h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="7" r="3" fill="#ffcf85"/></svg>';
+const art=landscape();
+function spark(k,a,color){
+ const nums=a.values.filter(x=>x!=null);
+ if(!nums.length)return '';
+ const low=Math.min(...nums),range=Math.max(...nums)-low;
+ let d='',dots='',move=true;
+ a.values.forEach((v,i)=>{
+ const x=(i*4+2),y=v==null?18:range?(32-26*(v-low)/range).toFixed(2):19;
+ if(v==null){move=true;dots+='<circle cx="'+x+'" cy="'+y+'" r="2.4" stroke="#ac651d" fill="white"/>';return}
+ d+=(move?'M':'L')+x+' '+y;move=false;
+ if(i===29)dots+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'"/>'
+ });
+ return '<svg aria-hidden="true" class="spark" viewBox="-2 0 126 39"><path d="'+d+'" fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>'+dots+'</svg>'
+}
+function snapshot(k,label,c){
+ const a=stats(k),missing=30-a.count;
+ return btn('trend','<span class="measurehead">'+label+'<span>'+icon('right',15)+'</span></span><span class="measurevalue"><b>'+a.mean+'</b> '+(a.count?unit(k):'')+'</span><span class="coverage">'+a.count+' 个有效日'+(missing?' <em>缺 '+missing+' 天</em>':'')+'</span>'+spark(k,a,c),'metric',k)
+}
+function dashboard(){
+ const ds=periodDays(),range=ds.length?ds[0].slice(0,4)+' 年 '+ds[0].slice(5,7)+' 月 '+ds[0].slice(8)+' 日 至 '+(ds[0].slice(0,4)!==ds.at(-1).slice(0,4)?ds.at(-1).slice(0,4)+' 年 ':'')+(ds[0].slice(5,7)!==ds.at(-1).slice(5,7)?ds.at(-1).slice(5,7)+' 月 ':'')+ds.at(-1).slice(8)+' 日':'暂无记录';
+ const id=!s.rows.length?'模拟会话':s.rev||s.rows.some(r=>r.source)?'合成副本':'S01';
+ return '<div class="intro"><div class="panorama">'+art+'<div class="welcome"><div class="eyebrow">'+icon('calendar',16)+'<span class="littlebrand">复诊有数 · </span>'+e(id)+'　·　'+range+'</div><h1>这次复诊，想先弄清什么？</h1><p>核对监测记录，整理一份带给医生的清单。</p></div></div>'+
+ (s.rows.length?'<div class="metrics" aria-label="近三十天记录">'+snapshot('post','餐后 2 小时血糖均值','#097b6b')+snapshot('sys','收缩压均值','#477bbe')+'</div><div class="bar"><h3>可以这样问</h3>'+btn('rotate',icon('refresh',16)+'换一组')+'</div><div class="prompts">'+prompts[group].map((q,i)=>btn('fill','<i>'+icon(['trend','clock','chat'][i],20)+'</i><b>'+e(q)+'</b><span>'+icon('corner',18)+'</span>','question',q)).join('')+'</div>':'<div class="extra">本页没有监测记录。请仅使用模拟数据。<div class="row">'+btn('add','记一笔','primary')+btn('reset','恢复合成示例','line')+'</div></div>')+'</div>'
+}
+
+;
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,fix=a=>(Math.round((a+1e-9)*100)/100).toFixed(2),byDate=d=>s.rows.filter(r=>r.date===d);
 function periodDays(count=30,end=dates().at(-1)){
  if(!end)return [];
@@ -604,7 +833,7 @@ function graph(k){
  const ds=periodDays(),st=stats(k,ds),values=st.values,limit=({sys:135,post:10})[k],nums=values.concat(limit).filter(v=>v!=null);
  if(!st.count)return '<p>'+fields[k]+'未记录。</p>';
  const min=Math.floor(Math.min(...nums))-1,max=Math.ceil(Math.max(...nums))+1,X=i=>38+15*i,Y=v=>22+140*(max-v)/(max-min);
- let svg='<svg class="chart" viewBox="0 0 506 202" role="img" aria-label="'+fields[k]+'日均趋势，明细在图下">';
+ let svg='<svg class="chart" viewBox="0 0 516 202" role="img" aria-label="'+fields[k]+'日均趋势，明细在图下">';
  for(let i=0;i<=4;i++){
  const v=min+(max-min)*i/4,y=Y(v);svg+='<path stroke="#dce5e9" d="M38 '+y+'H480"/><text x="31" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#506574">'+(+v.toFixed(1))+'</text>'
  }
@@ -634,7 +863,7 @@ function heat(sel=''){
  h+='<button data-a="heat" data-v="'+id+'" class="'+(id===sel?'sel':'')+'" aria-label="'+dep+t+'时 '+m+'分钟" style="background:'+['#e3f5ee','#b3e6d9','#f6e7bc','#f8cc9a','#f6ad93'][m<40?0:m<50?1:m<60?2:m<70?3:4]+';color:#163745">'+m+'</button>'}
  }
  let [dep,t]=sel.split('|'),a=SLOTS.filter(r=>r.dept===dep&&r.slot===t).map(r=>r.min);
- pop('历史候诊热力图','<small>独立模拟候诊表 · 单位为分钟，颜色越暖表示历史均值越高。点数值查看来源。</small>'+h+'</div>'+(a.length?'<div class="extra"><b>'+e(dep)+' '+e(t)+' 时</b><p>'+a.join('、')+' 分钟，共 '+a.length+' 条汇总记录。均值 '+fix(avg(a))+' 分钟，范围 '+Math.min(...a)+'–'+Math.max(...a)+' 分钟。</p></div>':'')+'<p>只反映历史情况，不代表实时号源或个人等待时间。</p>'+(v.fixed||s.ctx.conditions?.appt?'<p>已有预约，请按通知报到。</p>':btn('visit','核对本次出行条件','primary')))
+ pop('历史候诊热力图','<small>独立模拟候诊表 · 单位为分钟，点数值查看来源。颜色按均值分为五档，从绿到橙依次为低于 40、40 至不足 50、50 至不足 60、60 至不足 70、70 及以上。</small>'+h+'</div>'+(a.length?'<div class="extra"><b>'+e(dep)+' '+e(t)+' 时</b><p>'+a.join('、')+' 分钟，共 '+a.length+' 条汇总记录。均值 '+fix(avg(a))+' 分钟，范围 '+Math.min(...a)+'–'+Math.max(...a)+' 分钟。</p></div>':'')+'<p>只反映历史情况，不代表实时号源或个人等待时间。</p>'+(v.fixed||s.ctx.conditions?.appt?'<p>已有预约，请按通知报到。</p>':btn('visit','核对本次出行条件','primary')))
 }
 function visit(){
  const v=s.ctx.visit||{};
@@ -670,10 +899,10 @@ function download(blob,name){
 function dataPanel(){pop('记录与备份','<p>'+span()+' · '+s.rows.length+' 条合成记录</p><div class="row">'+btn('add','记一笔','primary')+btn('trend','查看和修改','line')+btn('backup','下载记录备份','line')+'</div><div class="extra"><h3>导入合成数据</h3><p>支持本页导出的 JSON 记录备份或标准 CSV。备份只包含测量记录，不含消息、预约或清单。请勿输入真实信息。</p>'+btn('csv','下载 CSV 模板')+'<input aria-label="选择数据文件" type="file" id="file" accept=".json,.csv"><label>或粘贴多条记录，首行须为模板列名<textarea class="field" id="paste" rows="3" placeholder="日期,时刻,收缩压,舒张压,空腹血糖,餐后2h血糖"></textarea></label>'+btn('import','预览导入','primary')+'</div>'+btn('reset','重置合成示例')+btn('blank','清空当前记录','danger'))}
 const csvHead='日期,时刻,收缩压,舒张压,空腹血糖,餐后2h血糖';
 async function parseFile(){
- let file=$('#file').files[0],raw=$('#paste').value,x=s,r0=x.rev;
+ const epoch=sessionEpoch,source=$('#file');let file=source.files[0],raw=$('#paste').value,x=s,r0=x.rev;
  try{
  if(file?.size>250000||raw.length>250000)throw Error('文件上限为 250 KB。');
- if(file)raw=await file.text();if(s!==x||s.rev!==r0||!$('#file'))return;
+ if(file)raw=await file.text();if(epoch!==sessionEpoch||s!==x||s.rev!==r0||source!==$('#file')||!dialog.open)return;
  raw=raw.replace(/^\uFEFF/,'').trim();let a=[],json=raw.startsWith('{');
  if(json){let obj=JSON.parse(raw);if(obj.format!=='fuzhen-1'||!Array.isArray(obj.rows))throw Error('无法识别备份格式。');a=obj.rows}
  else{
@@ -713,7 +942,7 @@ function sheetContent(){
  for(let f of s.favorites){let [d,k]=f.split('|');points.push('关注 '+short(d)+' '+fields[k]+'　'+(byDate(d).map(r=>val(k,r[k])).join('、')||'未记录'))}
  let trip=visit.fixed?'本人提供　'+(visit.dept||'科室待核实')+' '+visit.fixed+' 预约。请按医院通知核对报到时间、地点和资料。':'请向医院核实预约、报到地点和检查要求。';
  if(visit.canCompare&&!visit.fixed&&s.ctx.conditions?.appt===false)trip='计划前往'+visit.dept+'。历史候诊时长不能预测当天等待，请以医院通知为准。';
- return [['复诊准备清单','合成示例　/　'+(ds.length?ds[0]+' 至 '+ds.at(-1):'暂无记录')+'　/　版本 '+s.rev],['监测摘要',...keys.map(k=>summary(k))],['想核对的记录',...(points.length?points:['未选中记录'])],['我想问医生',...s.questions.map((q,i)=>(i+1)+'. '+q)],...(s.trip?[['出行提示',trip]]:[]),['来源与说明','当前会话合成记录。按指标先算日均，再以有效日等权，缺测不计。','仅用于沟通练习，不能替代医生诊疗。如有紧急不适，请立即拨打 120 或前往急诊。']]
+ return [['复诊准备清单','合成示例　/　'+(ds.length?ds[0]+' 至 '+ds.at(-1):'暂无记录')+'　/　版本 '+s.rev],['监测摘要',...keys.map(k=>summary(k))],['想核对的记录',...(points.length?points:['未选中记录'])],['我想问医生',...s.questions.map((q,i)=>(i+1)+'. '+q)],...(s.trip?[['出行提示',trip]]:[]),['来源与说明','当前会话合成记录。按指标先算日均，再以有效日等权，缺测不计。','仅供沟通练习，不能替代诊疗。紧急不适请拨打 120 或前往急诊。']]
 }
 function sheet(){
  preview={rev:s.rev,content:sheetContent()};let c=preview.content;
@@ -726,21 +955,28 @@ function exportSheet(print){
  const g=canvas.getContext('2d');g.scale(2,2);g.fillStyle='white';g.fillRect(0,0,744,1053);
  let y;
  for(let size=18;size>=12;size--){
- g.fillStyle='white';g.fillRect(0,0,744,1053);y=46;
+ g.fillStyle='white';g.fillRect(0,0,744,1053);y=43;
+ g.fillStyle='#075c54';g.fillRect(0,0,744,10);
+ g.fillStyle='#eaf5ef';g.fillRect(0,10,744,102);
+ g.fillStyle='#cde6dc';g.beginPath();g.moveTo(423,112);g.quadraticCurveTo(600,56,744,95);g.lineTo(744,112);g.fill();
+ g.fillStyle='#9bd1be';g.beginPath();g.moveTo(533,112);g.quadraticCurveTo(644,82,744,66);g.lineTo(744,112);g.fill();
+ 
  preview.content.forEach(([h,...lines],i)=>{
- g.fillStyle='#086f64';g.font='bold '+(i?size+2:32)+'px sans-serif';g.fillText(h,50,y+22);if(!i){g.font='bold 20px sans-serif';g.fillText('复诊有数',591,y+22)}
- y+=size*2.5;g.fillStyle='#193347';g.font=size+'px sans-serif';
+ if(i){g.fillStyle='#138579';g.fillRect(50,y+4,4,20)}
+ g.fillStyle='#075c54';g.font='bold '+(i?size+2:32)+'px "Microsoft YaHei",sans-serif';g.fillText(h,i?64:50,y+22);if(!i){g.font='bold 20px sans-serif';g.fillText('复诊有数',591,y+22)}
+ y+=i?size*2.5:49;g.fillStyle='#193347';g.font=(i?size:15)+'px "Microsoft YaHei",sans-serif';
  for(let line of lines){
  let txt='';for(let ch of line.match(/\d+ 月 \d+ 日(?: [\d.]+)?|\d+(?:\.\d+)?(?: (?:mmHg|mmol\/L))?|[a-zA-Z/]+|./gu)||[]){if(g.measureText(txt+ch).width>638){g.fillText(txt,50,y);y+=size*1.55;txt=''}txt+=ch}
  g.fillText(txt,50,y);y+=size*1.65
  }
- g.fillStyle='#cde3e1';g.fillRect(50,y-7,644,1);y+=size*.94
+ if(i){g.fillStyle='#cde3e1';g.fillRect(50,y-7,644,1)}y+=size*.94
  });if(y<1040)break
  }
  if(y>=1040)return toast('内容超出一页，请减少关注项目。');
  if(print){const target=$('#print');target.replaceChildren(canvas);canvas.style.width='100%';close();window.print();target.replaceChildren();return}
+ const epoch=sessionEpoch,sheetRef=preview;
  canvas.toBlob(async blob=>{
- if(!blob||preview?.rev!==s.rev||s.locked)return;
+ if(!blob||epoch!==sessionEpoch||preview!==sheetRef||preview?.rev!==s.rev||s.locked)return;
  const data=new Uint8Array(await blob.arrayBuffer()),enc=new TextEncoder(),bytes=[],offset=[0];let len=0;
  function put(a){if(typeof a==='string')a=enc.encode(a);bytes.push(a);len+=a.length}
  function obj(n,txt){offset[n]=len;put(n+' 0 obj\n'+txt+'\nendobj\n')}
@@ -749,6 +985,7 @@ function exportSheet(print){
  const cmd='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(4,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'\nendstream');
  offset[5]=len;put('5 0 obj\n<< /Type /XObject /Subtype /Image /Width 1488 /Height 2105 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+data.length+' >>\nstream\n');put(data);put('\nendstream\nendobj\n');
  const start=len;put('xref\n0 6\n0000000000 65535 f \n'+offset.slice(1).map(n=>(''+n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');
+ if(epoch!==sessionEpoch||preview!==sheetRef||preview?.rev!==s.rev||s.locked)return;
  download(new Blob(bytes,{type:'application/pdf'}),'复诊准备清单-合成示例.pdf')
  },'image/jpeg',.95)
 }
@@ -990,6 +1227,10 @@ async function respond(q,state,thinking,current){
  const ans=conversation?{body:'',actions:result.sheet?['sheet']:[],suggestions:[]}:localAnswer(q,state,result);
  if(ans.draft||['refuse','emergency','confirm','error'].includes(ans.status)){delete ctx.conversation;return ans}
  if(!safe){
+  if(pure&&!hasQuery&&(/怎么开口|怎么跟医生|怎么和医生|开场白|复诊.*紧张/.test(t)||revise&&before?.topic==='复诊沟通')){
+   ctx.conversation={topic:'复诊沟通',tone:'普通',metric:metric||null};
+   return {body:revise?'“医生，您能帮我看看记录，告诉我下次要记些什么吗？”':'可以这样开口：“医生，我有点紧张，怕漏说。这是我最近的记录，能请您一起看看，哪些地方需要再核对吗？”',via:'本地沟通示例',actions:['sheet'],suggestions:revise?['帮我整理一页']:['再短一点，给我一句能照着念的。']}
+  }
   if(!revise)delete ctx.conversation;
   if(pure&&!hasQuery)return {body:'这次没能生成合适的回复。可以换个说法，或直接预览复诊清单。',actions:['retry','sheet'],via:'本地提示'};
   if(attempted&&!result&&!brain.ready)ans.actions=uniq([...(ans.actions||[]),'retry']);ans.via='本地核对';return ans
@@ -1043,7 +1284,7 @@ function click(b){
  case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.5 · f499f46f1</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.6 · fac10dd34</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
@@ -1057,8 +1298,9 @@ function click(b){
  case 'copy':{
  let txt=m.body+'\n'+(m.refs||[]).map((r,j)=>'['+(j+1)+'] '+r.date+' '+fields[r.key]).join('\n')+'\n合成记录 · 版本 '+m.rev;
  clearTimeout(tt);$('#notice').textContent='';
- const fallback=()=>{pop('请手动复制','<textarea class="field" rows="8" readonly>'+e(txt)+'</textarea>');const area=dialog.querySelector('textarea');area.focus();area.select()};
- if(!navigator.clipboard)return fallback();return navigator.clipboard.writeText(txt).then(()=>toast('已复制回答与来源'),fallback)}
+ const epoch=sessionEpoch;
+ const fallback=()=>{if(epoch!==sessionEpoch||s.locked)return;pop('请手动复制','<textarea class="field" rows="8" readonly>'+e(txt)+'</textarea>');const area=dialog.querySelector('textarea');area.focus();area.select()};
+ if(!navigator.clipboard)return fallback();return navigator.clipboard.writeText(txt).then(()=>epoch===sessionEpoch&&!s.locked&&toast('已复制回答与来源'),fallback)}
  case 'history':return pop('其他版本',m.versions.map(t=>'<div class="extra body">'+e(t)+'</div>').join(''));
  case 'feedback':return pop('这条回答怎么样？','<p>仅保留在本页，不会发送或更改记录。</p>'+['有帮助','数字不对','答非所问','表达难懂','安全问题','撤销反馈'].map(t=>btn('rate',t,'',t,i)).join(''));
  case 'rate':m.feedback=v==='撤销反馈'?'':v;close();return draw();
@@ -1131,6 +1373,10 @@ input.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isC
 input.addEventListener('input',()=>{if(!input.value.trim())delete s.editFrom;resize()});
 input.addEventListener('paste',ev=>{let txt=ev.clipboardData.getData('text');if(txt.includes('\n')&&/日期|(?:\d{4}-\d\d-\d\d)[,\t]/.test(txt)){ev.preventDefault();dataPanel();$('#paste').value=txt}});
 scrollbox.onscroll=()=>$('#latest').hidden=scrollbox.scrollHeight-scrollbox.scrollTop-scrollbox.clientHeight<120||!s.log.length;
+for(const [action,symbol] of [['add','plus'],['charts','bars'],['sheet','sheet']]){
+ const button=document.querySelector('.tools [data-a='+action+']');
+ button.innerHTML=icon(symbol,17)+'<span>'+button.textContent.replace('＋ ','')+'</span>'
+}
 $('#menu').innerHTML=icon('menu',22);
 startSession();
 
