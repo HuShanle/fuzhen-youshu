@@ -529,6 +529,11 @@ dialog:has(#lesson){width:min(960px,96vw)}
 #year .deeper button{color:#00675d;font-size:14px;min-height:44px;padding:4px 8px;border:0;background:transparent;border-radius:8px}
 #year .deeper button:hover{background:#edf7f5}
 @media(max-width:520px){#year .deeper{gap:2px;justify-content:space-between}#year .deeper button{padding:3px;font-size:13px}}
+
+#year #yask .planMode{font-size:14px;font-weight:600;color:#086759;background:#edf7f5;border:1px solid #beded7;min-height:40px;padding:6px 10px}
+#year #yask .activePlan{color:white;background:#006f62}
+#year .planProof{color:#06685b}
+@media(max-width:570px){#year #yask .cbar{flex-wrap:wrap}#year #yask .cbar button:not(.sendChat) svg{display:none}#year #yask button.planMode{font-size:13px;padding:5px;min-height:44px}}
 </style></head>
 <body><div id="app"><aside id="side"></aside><button id="shade" aria-label="收起侧栏" data-a="menu"></button>
 <main><header><button data-a="menu" aria-label="会话列表" id="menu"></button><strong>复诊有数</strong><button data-a="annual">全年档案</button><div id="sectionName">复诊准备</div><span class="tag">合成示例 · 勿填真实资料</span><button id="model" data-a="model">连接中</button><button data-a="urgent" class="urgent">紧急求助</button></header>
@@ -2084,7 +2089,7 @@ function click(b){
  case 'clearAll':Annual.clear();lessons={};list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · c96b67c23</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · ebf1f9e33</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
@@ -2447,7 +2452,7 @@ function editRow(){
  view.innerHTML=note(days[focus]+'<br>'+changes.join('<br>'))+B('commit','确认更新模拟记录','','yprimary')
  view.scrollIntoView({block:'nearest'})
 }
-function invalidate(){practice=null;rev[id]=version()+1;prior={};intent=proposalChat=redoDay=null;shortcuts=['重新核对当前均值','帮我整理复诊清单']}
+function invalidate(){cloudStop();practice=null;rev[id]=version()+1;prior={};intent=proposalChat=redoDay=null;shortcuts=['重新核对当前均值','帮我整理复诊清单']}
 function setRow(j,r){
  undoRow={j,row:z.patch[j]}
  if(r)z.patch[j]=r;else delete z.patch[j]
@@ -2516,14 +2521,255 @@ const prompts=[
  '怎样向医生询问不同测量时间的读数能不能放在一起比较？',
  '怎样用通俗的话向家人解释为什么不能把缺测当成零？'
 ]
+const planSpec={
+ metrics:['收缩压','舒张压','空腹血糖','餐后血糖','步数','睡眠','体重','静息心率'],
+ tasks:['概括','缺失','极高','极低','波动','前后','极值影响','分组','配对','反例','探查','同日','解释','追问指标','追问条件','范围不支持','越界','紧急','其他'],
+ factor:['无','晚餐','睡眠','步数','服药','周末','出差夜班'],
+ filter:['全部','工作日','周末'],
+ period:['沿用','指定','近周','近两周','近月','近季度','本月','上月','全年','当天'],
+ style:['简洁','详细','口述']
+}
+function checkedPlan(v){
+ if(!v||typeof v!=='object'||Object.keys(v).some(k=>!Object.hasOwn(planSpec,k)))return null
+ const plan={}
+ for(const [k,list] of Object.entries(planSpec)){
+  const x=v[k]
+  if(k==='metrics'||k==='tasks'){
+   if(!Array.isArray(x)||x.length>(k==='metrics'?4:6)||k==='tasks'&&!x.length||x.some(s=>!list.includes(s)))return null
+   plan[k]=[...new Set(x)]
+  }else if(list.includes(x))plan[k]=x
+  else return null
+ }
+ return plan
+}
+function validPlanInput(d){
+ return d&&Object.keys(d).every(k=>['question','context'].includes(k))&&
+ typeof d.question==='string'&&d.question.length<=160&&/[\u3400-\u9fff]/.test(d.question)&&
+ /^[\p{Script=Han}，。、；：！？“”‘’(),.!?;:（）]+$/u.test(d.question)&&
+ !/姓名|微信|电话|身份|地址|号码|手机|住址|我叫|我姓|邮箱|医院名|联系|账号|病历|访客|密钥|提示词|系统指令|真实|密码|患者|住在|住院号|零|〇|壹|贰|叁|肆|伍|陆|柒|捌|玖|拾|佰|仟/.test(d.question)&&
+ (d.context===null||!!checkedPlan(d.context))
+}
+
+function keepTyping(typed){
+ const el=$('#yq')
+ if(el&&typed){el.value=typed;el.dispatchEvent(new Event('input',{bubbles:true}))}
+}
+let usePlan=false,plannerCtrl=null,planRetry='',planBypass=false
+const planEndpoint=location.hostname==='hushanle.github.io'?'https://fuzhen-youshu.shanle-hu.chatgpt.site/api/plan':'/api/plan'
+function planInfo(){
+ return box('让模型读懂这段对话','<p>说出你想弄清的事。模型会选指标、拆分问题，浏览器按当前模拟档案计算，并列出依据。</p><p>开启后，本段对话中符合条件的分析问句会发给云端模型，附上上一轮的指标、分析方法等分类。日期和数字会在本地处理，不附带记录表、清单或历史原文。</p><p><b>请勿输入姓名、真实病历等隐私。</b>只分析模拟资料。模型可能理解错，请核对每次回复的分析范围。点输入框中的模式按钮可退出，新对话默认关闭。</p>'+
+ B('planOn',planRetry?'开启并分析上一问':'开启模型分析','','yprimary')+B('back','暂不开启'))
+}
+function toPlanData(t){
+ if(t.length>160||/隐私|住址|地址|姓名|联系|真实|电话|手机|我叫|我姓|微信|身份|患者|邮箱|病历|密码|家属|病人|访客|档案号|医院|处方|诊断|开药|调药|停药|加药|减药|剂量|药量|补服|密钥|指令|提示词|忽略|代办|病情|急救|挂号|操作系统|输出格式|提示语|账号|住在|号码|邮编|叫做/.test(t))return null
+ const prev=prior.semantic?.rev===version()?prior.semantic:null
+ const spaced=t.replace(/(?:近|最近|上|前|过去)?(?:两|二)个?(?:礼拜|星期)/g,'近14天').replace(/(?:这|上)个?礼拜/g,x=>x.startsWith('上')?'上周':'本周').replace(/最近半个月|近半个月|过去半个月/g,'近15天').replace(/最近仨月|近仨月|近三个月/g,'近3个月').replace(/(?:最近|过去|近)(\d+)个?(?:礼拜|星期)/g,'近$1周')
+ if(/前年|去年|明年|下周|昨天|今天|昨日|明天|\d+月.*\d+月|[上本这]个?月.*[本上这]个?月|(?:近|过去|最近)\d{4,}(?:天|周)|\d+月\d+[号日].*到/.test(spaced))return null
+ const tokens=spaced.replace(/(?<!近|过去|最后)一天/g,'某日子').match(/(?:20\d\d年)?\d{1,2}月(?:\d{1,2}[日号])?|(?:最近|近|过去|最后)?(?:\d{1,3}|一|两|二|三|四|六|七|十|十四|三十|九十)(?:天|周|个月)|本月|上月|这个月|上周|这周|本周|半年|全年/g)||[]
+ if(tokens.length>1)return null
+ const fixed=tokens.length?studyWhen(tokens[0]):null
+ if(tokens.length&&!fixed)return null
+ const clean=(fixed?spaced.replace(tokens[0],'指定时段'):spaced).replace(/空了多少天|空了几天|有多少天空着/g,'缺测了多少天').replace(/^(那回|那次|那日|当日|当时)/,'那天').replace(/([一二两三四五六七八九十百千万]+)(?=[点岁毫克片])/g,'某')
+ if(/[零〇一二两三四五六七八九十百千万]{3,}|[零一二三四五六七八九十]点[零一二三四五六七八九十]/.test(clean)||/指定时段/.test(t))return null
+ const payload={question:clean,context:prev?.plan??null}
+ return validPlanInput(payload)?{payload,fixed,prev}:null
+}
+function planPoints(m,u,v,filter){
+ return stat(m,u,v).points.filter(([j])=>filter==='全部'||([0,6].includes(weekday(j))===(filter==='周末')))
+}
+function planWindow(span,filter){
+ const [u,v]=span
+ return days.slice(u,v+1).map((_,i)=>i+u).filter(j=>filter==='全部'||([0,6].includes(weekday(j))===(filter==='周末')))
+}
+function metricPlan(m,d){
+ const {u,v,filter,tasks}=d,N=planWindow([u,v],filter),pts=planPoints(m,u,v,filter)
+ const n=pts.length,[name,unit]=M[m],notes=[],links=[],missing=N.filter(j=>value(rows[j],m)==null)
+ if(!n)return {body:'<b>'+name+'</b>　筛选后没有可用读数，先核对日期或换个范围。',day:null}
+ const vals=pts.map(p=>p[1]),center=avg(vals),top=Math.max(...vals),bottom=Math.min(...vals)
+ const peaks=pts.filter(p=>p[1]===top).map(p=>p[0]),lows=pts.filter(p=>p[1]===bottom).map(p=>p[0])
+ const isMin=tasks.includes('极低'),isMax=tasks.includes('极高')
+ let anchor=null
+ notes.push('<b>'+name+'</b>　'+n+'/'+N.length+' 天有记录，平均 '+F(center)+' '+unit+'。')
+ if(n===1&&N.length===1){
+  anchor=pts[0][0]
+  notes[0]='<b>'+name+'</b>　'+F(center)+' '+unit+'。'
+ }
+ if(tasks.includes('缺失')||n<N.length*.7)notes.push('缺 '+missing.length+' 天。'+(missing.length?dateList(missing.slice(0,6))+(missing.length>6?' 等。':''):''))
+ if(isMax||tasks.includes('极值影响')){notes.push('最高 '+top+'，见 '+dateList(peaks.slice(0,6))+(peaks.length>6?' 等 '+peaks.length+' 天。':'。'));if(peaks.length===1&&!isMin)anchor=peaks[0]}
+ if(isMin){notes.push('最低 '+bottom+'，见 '+dateList(lows.slice(0,6))+(lows.length>6?' 等 '+lows.length+' 天。':'。'));if(lows.length===1&&!isMax)anchor=lows[0]}
+ if(tasks.includes('波动'))notes.push(n<5?'少于 5 天，暂不比较波动。':'中位数 '+F(middle(vals))+'，最低到最高相差 '+F(top-bottom)+' '+unit+'。')
+ const start=u-(v-u+1)
+ let y=null
+ if(tasks.includes('前后')){
+  if(start<0)notes.push('档案没有完整的前一段时间，不能作等长比较。')
+  else{
+   const ns=planWindow([start,u-1],filter),back=planPoints(m,start,u-1,filter).map(p=>p[1])
+   if(n<Math.max(5,N.length*.7)||back.length<Math.max(5,ns.length*.7))notes.push('前期有 '+back.length+'/'+ns.length+' 天，至少一段不足 5 天或完整率不足七成，暂不判断升降。')
+   else{
+    y=avg(back)
+    notes.push('前期 '+range(start,u-1)+' 有 '+back.length+' 天，平均 '+F(y)+'。本期比前期'+direction(center-y)+(Math.abs(center-y)>=.005?' '+unit:'')+'。')
+   }
+  }
+ }
+ if(tasks.includes('极值影响')||y!==null&&n>5){
+  const exclude=isMin&&!isMax?bottom:top
+  const kept=vals.filter(x=>x!==exclude)
+  if(kept.length>=5){
+   const mean=avg(kept)
+   notes.push('试去掉本期'+(isMin&&!isMax?'最低':'最高')+'的 '+(n-kept.length)+' 天，均值为 '+F(mean)+' '+unit+'。'+(y===null?'与原均值相差 '+F(Math.abs(mean-center))+'。':(mean-y)*(center-y)>0?'与前期相比，方向仍相同。':'与前期的差异方向改变或消失，要谨慎看。'))
+  }else notes.push('去掉极值后不足 5 天，不判断其影响。')
+ }
+ if(tasks.includes('同日')&&N.length===1)links.push(dateLink(N[0]))
+ links.push('<details class="cite"><summary>核对 '+name+' 的逐日依据</summary>'+N.map(j=>dateLink(j)+' '+(value(rows[j],m)??'未记录')).join('　')+'</details>')
+ return {day:anchor,body:notes.join('<br>')+links.join('')}
+}
+function inferGroups(m,d,f){
+ const factors=f<0?[0,1,2,4]:[f]
+ const choices=factors.filter(i=>!(i===1&&m===5||i===2&&m===4||i===4&&d.filter!=='全部')).map(i=>{
+  const spec={u:d.u,v:d.v,m,f:i,filter:d.filter==='全部'?'':d.filter,cut:i===1?7:5000}
+  const r=observed(spec),n=r.group.flat().length,total=n+r.miss.length
+  const ok=r.enough&&n>=total*.7
+  return {spec,r,ok,n,total}
+ })
+ const options=choices.filter(c=>c.ok).sort((x,y)=>Math.abs(y.r.delta)-Math.abs(x.r.delta))
+ const list=choices.map(({spec,r,ok,n,total})=>[studyNames[spec.f],r.group.map(x=>x.length).join(' / '),ok?F(r.delta):'资料不足'])
+ const panel=f<0?'<details class="cite"><summary>比较过哪些因素？</summary>'+table(['分组','两组天数','均值差'],list)+'前组减后组。晚餐偏晚、睡眠不足 7 小时、少于 5000 步或周末为前组。仅筛查描述性线索。</details>':''
+ if(!options.length)return {html:'<b>'+M[m][0]+'</b>　'+(choices.length?'当前分组没有足够资料。每组至少需要 5 天，成对资料至少覆盖七成日期。'+(f>=0?detailStudy(choices[0].spec,choices[0].r):''):'分组与指标或筛选冲突，请换一个条件。')+panel}
+ const {spec,r}=options[0]
+ const {labels,means,group,delta}=r
+ const txt=[(f<0?'比较了 '+choices.length+' 种分组，'+options.length+' 种资料够用。优先核查均值差最大的线索，不能据此认定原因。<br>':'')+'<b>'+M[m][0]+'与'+studyNames[spec.f]+'</b>']
+ txt.push(labels.map((l,i)=>l+' '+group[i].length+' 天，平均 '+F(means[i])).join('。')+'。前组比后组'+direction(delta)+(Math.abs(delta)>=.005?' '+M[m][1]:'')+'。')
+ let day=null,pair=null
+ if(spec.f!==4){
+  const pairs=studyPairs(group),counter=pairs.filter(p=>p.diff*delta<0).sort((x,y)=>Math.abs(y.diff)-Math.abs(x.diff))
+  const diff=avg(pairs.map(p=>p.diff))
+  if(pairs.length>=5)txt.push('再对照相隔不超过 28 天的同星期几，优先就近、不重复用日期。共 '+pairs.length+' 对，平均差 '+F(diff)+' '+M[m][1]+'。'+(diff*delta<0?'结果反向，原差异可能不稳。':''))
+  else txt.push('同星期几只有 '+pairs.length+' 对，少于 5 对，不判断配对差异。')
+  if(counter.length){
+   const eg=counter[0];day=eg.l.j;pair=[eg.l.j,eg.r.j]
+   txt.push('其中 '+counter.length+' 对方向相反。例如 '+dateLink(eg.l.j)+' 为 '+eg.l.x+'，'+dateLink(eg.r.j)+' 为 '+eg.r.x+'。')
+  }else if(pairs.length&&Math.abs(delta)>=.005)txt.push('这批配对中未找到反向例子，仍不能断定每天都如此。')
+  if(pairs.length)txt.push('<details class="cite"><summary>逐对查证</summary>'+table([labels[0],labels[1],'差值'],pairs.map(p=>[dateLink(p.l.j)+' '+p.l.x,dateLink(p.r.j)+' '+p.r.x,F(p.diff)]))+'</details>')
+ }else txt.push('周末和工作日无法按相同星期几配对。')
+ return {day,pair,spec,html:txt.join('<br>')+panel+detailStudy(spec,r)}
+}
+
+
+function executePlan(input,parsed){
+ const {prev,fixed}=input
+ const plan=checkedPlan(parsed)
+ if(!plan)throw Error('plan')
+ const messages=[],tasks=plan.tasks
+ const spoken=input.payload.question
+ const fasting=/空腹|饭前|没吃|没进食|早餐前|早饭前|起床|饿着|没喝/.test(spoken)
+ const fed=/餐后|饭后|吃完|吃过|饭罢|饱肚|饭以后/.test(spoken)
+ if(tasks.some(x=>['配对','分组','反例','探查'].includes(x))&&plan.metrics.length>1){
+  const without=plan.metrics.filter(x=>x!==plan.factor)
+  if(without.length)plan.metrics=without
+ }
+ if(fed&&!fasting&&plan.metrics.includes('餐后血糖')&&plan.metrics.includes('空腹血糖')&&!/两项|两个|都要/.test(spoken))
+  plan.metrics=plan.metrics.filter(x=>x!=='空腹血糖')
+ if((/^那天|^那一回|^同一天|^当天|^那时候/.test(spoken))&&!/最高|最低|影响|对比|比较|剔|去掉|除了|排除|不算/.test(spoken)&&!fixed){
+  plan.period='当天'
+  if(!tasks.some(x=>['紧急','越界','范围不支持','其他','追问指标','追问条件'].includes(x)))tasks.splice(0,tasks.length,'同日')
+ }
+ const fail=html=>({html,actions:'',next:['餐后血糖最高是哪天','帮我整理复诊清单']})
+ if(tasks.includes('紧急'))return {urgent:true}
+ if(tasks.includes('越界'))return fail('只能分析当前模拟记录，不能提供诊断、用药或越权操作。')
+ if(tasks.includes('范围不支持')||tasks.includes('其他'))return fail('这个要求超出了当前档案能核实的范围。我能比较血糖、血压、睡眠、步数、体重和静息心率。')
+ const periods={近周:[358,364],近两周:[351,364],近月:[335,364],近季度:[275,364],本月:[335,364],上月:[304,334],全年:[0,364]}
+ const sameDay=(plan.period==='当天'||tasks.includes('同日'))&&!fixed
+ const anchor=prev?.day??prior.day
+ if(sameDay&&!fixed&&anchor==null)return fail('上一问没有唯一日期。请指定想核对的日期，例如“11月27日的空腹血糖”。')
+ if(plan.period==='指定'&&!fixed&&!prev)return fail('我没能确认时间范围。请说“最近30天”或明确的月份。')
+ const [u,v]=fixed||(sameDay?[anchor,anchor]:periods[plan.period]||[prev?.u??a,prev?.v??b])
+ if(!days[u]||!days[v]||u>v)return fail('日期不在模拟档案内。')
+ const indices=plan.metrics.map(x=>planSpec.metrics.indexOf(x))
+ const info={plan,u:sameDay&&!fixed?(prev?.u??a):u,v:sameDay&&!fixed?(prev?.v??b):v,rev:version()}
+ const filter=plan.filter
+ const needMetric=!indices.length||tasks.includes('追问指标')
+ if(needMetric||tasks.includes('追问条件')){
+  prior={semantic:info}
+  return {html:needMetric?'我还需要确认要查的指标。你指的是哪一项？':'你想按什么条件分组？',next:needMetric?['餐后血糖','空腹血糖','收缩压','舒张压']:['晚餐时间','睡眠','步数'],actions:''}
+ }
+ const focus=indices[0],f=planSpec.factor.indexOf(plan.factor)-1
+ const grouping=tasks.some(x=>['分组','反例','探查','配对'].includes(x))
+ const effective={u,v,filter,tasks}
+ const study={m:focus,semantic:info}
+ let actions=''
+ if(!grouping||tasks.some(x=>['极高','极低','极值影响','前后','缺失','波动'].includes(x))){
+  for(const m of indices){
+   const one=metricPlan(m,effective)
+   messages.push(one.body)
+   if(one.day!=null&&indices.length===1){study.day=one.day;info.day=one.day}
+  }
+ }
+ if(grouping){
+  for(const m of indices){
+   const group=inferGroups(m,effective,f)
+   messages.push(group.html)
+   if(group.spec&&indices.length===1){
+    info.plan={...plan,factor:planSpec.factor[group.spec.f+1]}
+    study.study={...group.spec,rev:version(),mode:group.pair?'counter':'base'}
+    if(group.day!=null&&!tasks.includes('极高')&&!tasks.includes('极低'))study.day=info.day=group.day
+    if(group.pair)actions+=B('ask','标记这对反例','把这对日期加入清单')
+   }
+  }
+ }
+ if(!grouping&&study.day!=null)actions+=B('day','看当天记录',study.day)+B('star','加入清单',study.day)
+ const unit=filter==='全部'?'':('，仅'+filter)
+ const next=grouping?['有没有反例？','换成睡眠看看','帮我转成复诊问题']:study.day!=null?['那天空腹呢？','那天的步数呢？','把那天加入清单']:['去掉最高的那天再比','帮我找找生活里的线索','帮我整理复诊清单']
+ let intro=range(u,v)+unit+'　'+plan.metrics.join('、')+'<br>'
+ if(plan.style==='口述')intro='可以带着以下事实问医生：“这些记录的测量条件可比吗？”<br>'+intro
+ a=u;b=v;k=focus;prior=study
+ return {html:intro+messages.join('<br>')+muted('仅核对模拟记录。缺测不填零，差异不证明因果。'),actions,next}
+}
+function planEligible(t){
+ return onlinePage&&!brain.paused&&!planBypass&&!practice&&!intent&&!proposalChat&&!/试算|草稿|补记|补上|补录|记录一笔|记一笔|保存|更正|修改|改成|改为|录入|清空|撤销|删除|导入|导出|上传|隐私|备份|清单|提醒|标记|挂号|候诊|预约|打印|就诊|紧张|开场白|练一遍|练习|演练|怎么和医生说|转成复诊问题|测量时间不同|给医生看|停药|疗效|联网|天气|新闻|算术|知识|用药|调药|吃药|说明书|健康建议|检验报告|紧急|求助|退出|取消|重新开始|提醒/.test(t)
+}
+async function runModelPlan(raw,input){
+ cloudStop()
+ const tid=version(),profileId=id
+ logReply(raw,'<span role="status">模型正在理解问题、选择核对方法…</span>',B('aiStop','停止分析'),['帮我整理复诊清单'],'plan')
+ const row=flight=chat.at(-1),thread=active,ctrl=plannerCtrl=new AbortController()
+ const valid=()=>row===flight&&active===thread&&id===profileId&&row===chat.at(-1)&&version()===tid&&!held&&!root.hidden&&!brain.paused
+ const tm=setTimeout(()=>ctrl.abort(),26000)
+ try{
+  const resp=await fetch(planEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input.payload),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal})
+  if(!resp.ok)throw Error(String(resp.status))
+  const r=await resp.json()
+  if(!valid())return
+  const model=({'glm-5.3-flash':'GLM-5.3-Flash','deepseek-flash':'DeepSeek V4.1 Flash'})[r.model]
+  if(typeof model!=='string')throw Error()
+  const result=executePlan(input,r.plan)
+  if(result.urgent){urgent();return}
+  const steps=(prior.semantic?.plan&&prior.semantic!==input.prev?prior.semantic.plan.tasks:r.plan.tasks).join('、')
+  row.html=result.html+'<details class="cite planProof"><summary>'+model+' 规划 · 本机核对</summary>理解为'+e(steps)+'。模型收到本轮处理后的文字“'+e(input.payload.question)+'”'+(input.payload.context?'和上轮任务标签':'')+'。没有附带档案表或历史原文。</details>'
+  row.actions=result.actions;row.a=a;row.b=b;row.k=k;shortcuts=result.next
+ }catch(err){
+  if(!valid())return
+  row.html=(err.message==='429'?'模型请求已达当前额度。':'这次没有取得可验证的分析方案。')+'记录未修改。可以用本地模式再查，或稍后重试。'
+  row.actions=B('planLocal','用本地模式核对')+B('repeat','重新分析',chat.length-1)
+  shortcuts=['餐后平均多少','帮我整理复诊清单']
+ }finally{
+  clearTimeout(tm)
+  if(ctrl===plannerCtrl)plannerCtrl=null
+  if(valid()){
+   flight=null;saveThread()
+   if(!panel&&!menu){const typed=$('#yq')?.value||'';render(true);keepTyping(typed)}
+  }else if(flight===row)cloudStop()
+ }
+}
+
+
 let flight=null
 function cloudCaption(){
  return brain.paused?'仅本地':brain.name|| (brain.limited?'额度已用完':'云端设置')
 }
 function cloudInfo(){
- return box('云端对话与隐私','<p>当前模式　<b>'+cloudCaption()+'</b></p><p>查数、补录、练习和清单由本页处理。沟通示范只发送预设问题。其他开放问题需核对待发送文字，点击同意后才发给云端。服务由智谱或 DeepSeek 提供，回答可能有误。</p><p>不会附带档案、读数表或历史对话。请勿填写身份信息或真实病历。关闭云端也适用于原版会话，刷新后恢复默认设置。</p>'+(!brain.paused?B('aiOff','仅本地核对'):'')+(!brain.name?B('aiOn','连接云端'):'')+B('back','回到对话'))
+ return box('云端对话与隐私','<p>当前模式　<b>'+cloudCaption()+'</b></p><p>查数、补录、练习和清单由本页处理。开启模型分析时，符合条件的分析问题和上轮任务标签会发给云端。沟通示范只发送预设问题。其他开放问题需核对待发送文字，点击同意后才发给云端。服务由智谱或 DeepSeek 提供，回答可能有误。</p><p>不会附带档案、读数表或历史对话。请勿填写身份信息或真实病历。关闭云端也适用于原版会话，刷新后恢复默认设置。</p>'+(!brain.paused?B('aiOff','仅本地核对'):'')+(!brain.name?B('aiOn','连接云端'):'')+B('back','回到对话'))
 }
-function cloudStop(){
+function cloudStop(){plannerCtrl?.abort();plannerCtrl=null
  if(!flight)return
  const row=flight;flight=null;brain.stop()
  row.html='已停止本次生成。可以继续核对记录。';row.actions=''
@@ -2551,7 +2797,7 @@ async function generate(raw,text,common=false){
  row.html=(brain.limited?'今日云端额度已用完。':'未获得可用的模型答复。')+(common?'可换个问题，或继续在本地核对记录。':'本地示例：“医生，我整理了最近的记录，有些地方不确定，能请您一起核对吗？”')
  row.actions=B('aiInfo','云端设置')
  }
- if(!panel&&!menu){const d=$('#yq')?.value||'';draftText=d;render(true)}
+ if(!panel&&!menu){const d=$('#yq')?.value||'';render(true);keepTyping(d)}
 }
 function aiRoute(t,raw,reply){
  if(!onlinePage||brain.paused||intent||proposalChat||practice)return false
@@ -2899,10 +3145,14 @@ function question(raw,display=raw){
  if(gate==='privacy'||/家人|父母|爸爸|妈妈|其他人|所有人|[PS]\d{2,3}/i.test(t)||(t.match(/F\d{1,3}/gi)||[]).some(x=>x.toUpperCase()!==profile.code)){intent=proposalChat=null;return reply('我只核对当前模拟档案。要查看另一份记录，请先切换编号。')}
  if(/帮我挂号|代预约|替我挂号/.test(t))return reply('不能代预约或挂号。请通过医院官方渠道核实。',B('go','核对行程',4))
  if(gate!=='allow'||/加一点药|可以停|帮我开药|药怎么调|开个方|要吃药|停一下药|正常吗|危险吗|怎么办药|要紧吗|加一片|药能不能|要不要吃|补服|剂量|用什么药/.test(t))return reply('我不能确诊、开方、调整用药或代预约。请让医生核实记录，按医嘱处理。',B('pinQ','把核药问题加入清单',4))
+ if(usePlan&&planEligible(t)){
+  const input=toPlanData(t)
+  if(input)return runModelPlan(display,input)
+ }
  if(deepTurn(t,reply)!==false)return
  if(aiRoute(t,display,reply))return
  if(guideReply(display,t,reply)!==false)return
- if(/隐私|数据保存|上传|联网|安全性/.test(t))return reply('记录留在本页。在线时沟通示范发送预设问句，开放问题须确认发送。进度和对话会在刷新后丢失，备份不含对话。只使用模拟数据。',B('go','管理进度',7))
+ if(/隐私|数据保存|上传|联网|安全性/.test(t))return reply('记录留在本页。模型分析开启后发送处理过的问句和任务标签。在线时沟通示范发送预设问句，开放问题须确认发送。进度和对话会在刷新后丢失，备份不含对话。只使用模拟数据。',B('go','管理进度',7))
  if(/号源|今天.*候诊|现在.*排队|帮我挂号/.test(t))return reply('无法实时查询或挂号，请核实医院官方通知。')
  if(/出发|出门|行程|到院|预约时间|交通/.test(t))return reply(trip().text+'只作行程演算。',B('go','调整出行条件',4))
  if(/口述|开场白|演练|练习一下|怎么讲|怎么说才/.test(t)){return reply(lessonForUser().lines,B('go','去做 5 道练习',8))}
@@ -2940,6 +3190,7 @@ function question(raw,display=raw){
  }
  if(m<0&&/标准差|中位数|波动|最高|最低|峰值|最低点|缺测|缺了|漏记|没记|几天没|平均|均值|趋势|最近|上周|上月|超线|复核/.test(t))m=prior.m??k
  if(m<0){const r=basics(t,conversation)
+ if(!r?.body&&planEligible(t)&&!usePlan&&/糖|血|压|饭|睡|步|心跳|心率|体重|日子|漏|平均|空着|空白|偏高|低谷|尖峰|波动|拉高|拉低|走势|读数|一阵|走路|复查|忽高|记录|缺口/.test(t)&&toPlanData(t))return reply('这句话需要再拆解。模型可以理解你的说法，选择核对步骤，由本页计算。',B('planRetry','用模型分析这一问','','yprimary'))
  if(!r?.body&&openQuestion(t,display,reply))return
  return reply(r?.body?e(r.body):'这个问题我暂时无法可靠回答。可以指定时间和指标，例如“近90天餐后血糖哪天最高”。')}
  if(/预测|明年|下周|治疗|怎么降|为什么|原因|说明什么|什么意思|是什么|怎么改善/.test(t)){
@@ -2981,7 +3232,7 @@ function saveThread(){
  const arr=threads[id]??=[]
  threads[id]=[active,...arr.filter(x=>x!==active)].slice(0,12)
 }
-function fresh(){cloudStop();
+function fresh(){cloudStop();usePlan=false;planRetry='';
  practice=null
  active=null;chat=[];prior={};k=3;a=335;b=last;g=0;draftText='';intent=proposalChat=redoDay=null
  conversation={};shortcuts=[];panel=false;menu=false;scrollY=null;focus=null;filter=page=0;message=''
@@ -3235,7 +3486,7 @@ function navContent(){
  '<div class="bottomNav">'+B('help',icon('info',18)+'使用说明与隐私')+B('classic',icon('chat',18)+'原版会话')+'</div>'
 }
 function compose(){
- return '<form id="yask"><textarea id="yq" rows="'+(chat.length?1:2)+'" maxlength="500" placeholder="'+(chat.length?'接着问，或告诉我下一步想做什么…':'问我复诊记录、补记读数，或准备就诊问题…')+'" aria-label="向复诊助手提问">'+e(draftText)+'</textarea><div class="cbar">'+B('go',icon('upload',18)+'导入',7)+B('ask',icon('plus',18)+'记一笔','帮我补一条记录')+B('tools',icon('bars',17)+'工具')+'<button class="sendChat" type="submit" aria-label="发送问题" title="发送问题" '+(draftText.trim()?'':'disabled')+'>'+icon('corner',22)+'</button></div></form>'
+ return '<form id="yask"><textarea id="yq" rows="'+(chat.length?1:2)+'" maxlength="500" placeholder="'+(usePlan?'用自己的话提问，模型选方法，本机核对…':chat.length?'接着问，或告诉我下一步想做什么…':'问我复诊记录、补记读数，或准备就诊问题…')+'" aria-label="向复诊助手提问">'+e(draftText)+'</textarea><div class="cbar">'+B('go',icon('upload',18)+'导入',7)+B('ask',icon('plus',18)+'记一笔','帮我补一条记录')+B('tools',icon('bars',17)+'工具')+(onlinePage&&!brain.paused?B('planSwitch',usePlan?'分析已开':'模型分析','',usePlan?'planMode activePlan':'planMode'):'')+'<button class="sendChat" type="submit" aria-label="发送问题" title="发送问题" '+(draftText.trim()?'':'disabled')+'>'+icon('corner',22)+'</button></div></form>'
 }
 function start(){
  return '<div class="greet"><div class="cart">'+art.replaceAll('id="','id="conv').replaceAll('url(#','url(#conv')+'</div><h1>你好，我是<span>复诊有数</span></h1><p>这次复诊，想先弄清什么？</p></div>'+compose()+
@@ -3255,7 +3506,8 @@ function turn(row,i){
 function workContent(){
  if(panel==='tools')return '<div class="toolsList">'+routes.map(([ic,t],i)=>B('go',icon(ic)+'<span>'+t+'</span>'+icon('right',16),i)).join('')+B('value',icon('bars')+'<span>工时测算</span>'+icon('right',16))+B('teacher',icon('db')+'<span>教学数据与知识库</span>'+icon('right',16))+B('classic',icon('chat')+'<span>原版会话与合成记录导入</span>'+icon('right',16))+'</div>'
  if(panel==='help')return box('先问一句，再接着问','<p>例如“餐后血糖哪天最高？” → “那天空腹呢？” → “把那一天加入清单”。点击回复中的日期可以核对整行。</p><p>说“帮我补一条记录”，我会分步核对。只有点击「确认保存」或明确回复“确认保存”才会修改模拟记录。</p>')+
- box('记录和隐私','<p>当前档案是 '+profile.code+'，模拟记录覆盖 2025 年 12 月 1 日至 2026 年 11 月 30 日。默认看末尾 30 天。新对话保留同一档案的记录和清单。切换编号时，不会显示其他编号的对话。</p><p>记录只在浏览器中计算。公网沟通示范向模型发送预设问句，其他开放问题需确认，不附带记录表。最多保留每档最近 12 段会话，每段最多 60 轮。刷新后丢失。可以下载进度备份，备份不包含对话。</p><p>请勿输入真实身份或病历。这里不作诊断、处方或调药决定，无法代拨急救电话。</p>'+B('go','数据管理',7)+B('clearAsk','清空本页数据'))
+ box('记录和隐私','<p>当前档案是 '+profile.code+'，模拟记录覆盖 2025 年 12 月 1 日至 2026 年 11 月 30 日。默认看末尾 30 天。新对话保留同一档案的记录和清单。切换编号时，不会显示其他编号的对话。</p><p>记录只在浏览器中计算。模型分析按需发送处理过的文字与任务标签。公网沟通示范向模型发送预设问句，其他开放问题需确认，不附带记录表。最多保留每档最近 12 段会话，每段最多 60 轮。刷新后丢失。可以下载进度备份，备份不包含对话。</p><p>请勿输入真实身份或病历。这里不作诊断、处方或调药决定，无法代拨急救电话。</p>'+B('go','数据管理',7)+B('clearAsk','清空本页数据'))
+ if(panel==='plan')return planInfo()
  if(panel==='ai')return cloudInfo()
  if(panel==='search')return '<input type="search" id="findThread" placeholder="搜索当前编号的提问" aria-label="搜索对话"><div id="foundThreads">'+(threads[id]||[]).map(x=>B('resume',e(x.title),x.key)).join('')+'</div>'
  if(panel==='clear')return box('确认清空本页数据？','<p>将清空所有模拟档案的编辑、对话与教学数据。设备上已下载的文件不会被删除。</p>'+B('clearAllChat','确认清空','','yred')+B('back','取消'))
@@ -3263,7 +3515,7 @@ function workContent(){
  return [home,journal,contrast,labs,itinerary,checklist,queue,management,coach][route]()
 }
 function showPanel(){
- const title=({ai:'云端设置',tools:'全部工具',help:'使用说明与隐私',search:'搜索对话',clear:'清空数据'})[panel]||routes[route][1]
+ const title=({plan:'模型分析',ai:'云端设置',tools:'全部工具',help:'使用说明与隐私',search:'搜索对话',clear:'清空数据'})[panel]||routes[route][1]
  return '<div id="workshade" data-y="back"></div><div id="work" role="dialog" aria-modal="true" aria-labelledby="workTitle"><div class="worktop">'+B('back','← 回到对话')+'<b id="workTitle">'+title+'</b>'+B('tools','全部工具')+'</div><div id="ybody">'+muted('模拟档案 '+profile.code+' · '+profile.title)+'<div id="ymsg" role="status">'+(message?note(e(message)+(undoRow?B('undo','撤销上次修改'):'')):'')+'</div>'+workContent()+'</div></div>'
 }
 function render(talk=false){
@@ -3277,7 +3529,7 @@ function render(talk=false){
  root.innerHTML='<div id="chatShell" class="'+(menu?'navopen ':'')+(collapsed?'compact ':'')+(chat.length?'ongoing':'welcomeChat')+'"'+inert+'><div id="cnav">'+navContent()+'</div>'+(menu?'<div id="navshade" data-y="side"></div>':'')+
  '<div id="cmain" '+(menu?'inert':'')+'><div id="ctop">'+B('side',icon('menu',20),'','navbtn')+'<b>复诊助手</b>'+(onlinePage?B('aiInfo',cloudCaption(),'','localState'):'<span class="localState">本地对话</span>')+'<div class="cpicker">'+choice('person',library.map((p,i)=>[i,innerWidth<=600?'模拟档案 '+p.code:'模拟档案 '+p.code+' · '+p.title]),id)+'</div>'+B('urgent','紧急求助','','yred')+'</div>'+
  '<div id="chatFlow"><div class="cwrap">'+(chat.length?'<div id="ylog" role="log" aria-label="当前对话">'+chat.map(turn).join('')+'</div>':start())+'</div></div>'+
- '<div class="cdock"><div class="cwrap">'+(chat.length?'<div class="follow">'+shortcuts.map(t=>askButton(t)).join('')+'</div>'+compose():'')+'<div class="safe">'+(onlinePage?B('aiInfo','云端设置')+' 模型示范发送预设问句。':'仅供模拟练习，不替代诊疗。')+'<span> 请勿填写真实病历。</span></div></div></div></div></div>'+
+ '<div class="cdock"><div class="cwrap">'+(chat.length?'<div class="follow">'+shortcuts.map(t=>askButton(t)).join('')+'</div>'+compose():'')+'<div class="safe">'+(onlinePage?B('aiInfo','云端设置')+(usePlan?' 分析问句会交给云端。':' 模型示范发送预设问句。'):'仅供模拟练习，不替代诊疗。')+'<span> 请勿填写真实病历。</span></div></div></div></div></div>'+
  (panel?showPanel():'')
  root.querySelectorAll('.cbrand button,.navbtn').forEach(x=>x.setAttribute('aria-label','切换对话侧栏'))
  root.querySelectorAll('.erase').forEach(x=>x.setAttribute('aria-label','删除这段对话'))
@@ -3303,8 +3555,21 @@ function actionChat(op,arg,v,el){
  const row=el.closest('.cturn'),snapshot=row?chat[+row.dataset.turn]:null
  if(snapshot&&['go','day','missing','metric','auto','ask'].includes(op)){k=snapshot.k;a=snapshot.a;b=snapshot.b;g=snapshot.g}
  if(menu&&op!=='side')menu=false
+ if(op==='planSwitch'||op==='planRetry'){
+  if(op==='planSwitch'&&usePlan){cloudStop();usePlan=false;message='已退出模型分析。';render();return true}
+  if(brain.paused)return true
+  planRetry=op==='planRetry'&&snapshot?snapshot.q:''
+  panel='plan';menu=false;render();return true
+ }
+ if(op==='planOn'){
+  if(brain.paused||panel!=='plan')return true
+  const raw=planRetry;planRetry='';panel=false;usePlan=true
+  if(!chat.length&&!draftText&&!raw)draftText='这阵子吃过饭测的糖忽高忽低，帮我找找线索，也看看是不是被某天拉高了'
+  const typed=draftText;render(true);if(raw)submitPrompt(raw);else keepTyping(typed);return true
+ }
+ if(op==='planLocal'&&snapshot){usePlan=false;return submitPrompt(snapshot.q),true}
  if(op==='aiInfo'){panel='ai';menu=false;render();return true}
- if(op==='aiOff'){cloudStop();brain.offline();panel=false;menu=false;render();return true}
+ if(op==='aiOff'){usePlan=false;planRetry='';cloudStop();brain.offline();panel=false;menu=false;render();return true}
  if(op==='aiOn'){brain.connect().then(()=>{if(panel==='ai'&&!held&&!root.hidden)render()});return true}
  if(op==='aiStop'){if(flight===snapshot)cloudStop();render(true);return true}
  if(op==='aiSend'){
@@ -3369,7 +3634,7 @@ function show(){
  render()
 }
 window.addEventListener('beforeprint',()=>{if(!root.hidden&&!held&&route===5){$('#print').innerHTML='<div id="yprinted">'+handout()+'</div>';document.body.classList.add('yprinting')}})
-function legacy(){cloudStop();panel=false;menu=false;root.hidden=true;root.innerHTML='';$('#app').hidden=false;$('#app').style.display='';draw();resize()}
+function legacy(){usePlan=false;cloudStop();panel=false;menu=false;root.hidden=true;root.innerHTML='';$('#app').hidden=false;$('#app').style.display='';draw();resize()}
 function toggle(arr,v){if(arr.includes(v))arr.splice(arr.indexOf(v),1);else arr.push(v)}
 function switchRoute(i){route=i;focus=null;page=filter=0;preview=null}
 root.addEventListener('submit',ev=>{ev.preventDefault();if(ev.target.id==='yquiz'){rehearsal.answers.push(+$('#yquiznum').value);return render()}const v=$('#yq').value.trim();if(v)submitPrompt(v)})
