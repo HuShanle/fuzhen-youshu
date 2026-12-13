@@ -2089,7 +2089,7 @@ function click(b){
  case 'clearAll':Annual.clear();lessons={};list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · ebf1f9e33</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · 64179bec6</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
@@ -2662,7 +2662,7 @@ function executePlan(input,parsed){
  const messages=[],tasks=plan.tasks
  const spoken=input.payload.question
  const fasting=/空腹|饭前|没吃|没进食|早餐前|早饭前|起床|饿着|没喝/.test(spoken)
- const fed=/餐后|饭后|吃完|吃过|饭罢|饱肚|饭以后/.test(spoken)
+ const fed=/餐后|饭后|吃完|吃过|饭罢|饱肚|饭以后|饭之后|用餐后|饭半晌/.test(spoken)
  if(tasks.some(x=>['配对','分组','反例','探查'].includes(x))&&plan.metrics.length>1){
   const without=plan.metrics.filter(x=>x!==plan.factor)
   if(without.length)plan.metrics=without
@@ -2677,6 +2677,41 @@ function executePlan(input,parsed){
  if(tasks.includes('紧急'))return {urgent:true}
  if(tasks.includes('越界'))return fail('只能分析当前模拟记录，不能提供诊断、用药或越权操作。')
  if(tasks.includes('范围不支持')||tasks.includes('其他'))return fail('这个要求超出了当前档案能核实的范围。我能比较血糖、血压、睡眠、步数、体重和静息心率。')
+ // Separate a request to locate an extreme from a reference to a known day.
+ const previous=prev?.plan
+ const namedDay=/那天|那一回|同一天|当天|那时候|那一天|那一日|那日|同日/.test(spoken)
+ const high=/最高|最大|峰值|最猛/.test(spoken),low=/最低|最小|谷底/.test(spoken)
+ const glucoseContext=previous?.metrics.some(x=>x.endsWith('血糖'))||previous?.tasks.includes('追问指标')&&prev?.sugar
+ const glucoseOnly=!/体重|步数|心率|血压|高压|低压|睡眠|收缩压|舒张压/.test(spoken)
+ const before=/空腹|没吃|没进食|早餐前|早饭前|饿着/.test(spoken)
+ const sugar=glucoseOnly&&(/血糖|测的糖|糖的情况|糖值|我的糖/.test(spoken)||glucoseContext||plan.metrics.some(x=>x.endsWith('血糖')))
+ const clarify=/指的是|我说的是|改看|看错|说错|改查|换成|换看|换个|换到|改问/.test(spoken)||previous?.tasks.includes('追问指标')
+ const remove=(...items)=>{for(let i=tasks.length-1;i>=0;i--)if(items.includes(tasks[i]))tasks.splice(i,1)}
+ if(!namedDay&&(high||low||clarify||fixed||!prev)){
+  remove('同日')
+  if(plan.period==='当天'||clarify&&!fixed&&!/近周|最近|近月|上月|本月|全年|季度|半年/.test(spoken))plan.period=fixed?'指定':'沿用'
+ }
+ if(sugar&&before!==fed&&!/不是|别看|不看|不要|除了|排除|都要|两项|两个|饭前饭后/.test(spoken)&&
+    (glucoseContext||/血糖|的糖/.test(spoken))&&plan.metrics.every(x=>x.endsWith('血糖'))){
+  plan.metrics=[before?'空腹血糖':'餐后血糖']
+  remove('追问指标')
+  if(clarify&&!low&&!high&&!namedDay&&previous&&!/比较|对比|平均|漏|缺|反例|分组|线索|配对|波动|影响/.test(spoken)){
+   const inherited=previous.tasks.filter(x=>!['追问指标','追问条件','同日'].includes(x))
+   if(inherited.length)tasks.splice(0,tasks.length,...inherited)
+  }
+ }
+ if(sugar&&!fasting&&!fed&&!previous&&!/都|分别|两项|两种|一并|同时|各自|所有|早餐|餐前|早起|晨起|饭|进餐|用餐/.test(spoken)&&/糖/.test(spoken)&&plan.metrics.every(x=>x.endsWith('血糖'))){
+  plan.metrics=[]
+  if(!tasks.includes('追问指标'))tasks.push('追问指标')
+ }
+ if(!namedDay&&!/去掉|剔除|剔出|排除|不算|除了|不要|不看|别看/.test(spoken)&&(high||low)){
+  if(clarify&&low!==high)remove(low?'极高':'极低')
+  if(low&&!tasks.includes('极低'))tasks.push('极低')
+  if(high&&!tasks.includes('极高'))tasks.push('极高')
+ }
+ if(!tasks.length)tasks.push('概括')
+ if(tasks.length>6)remove('概括')
+ if(tasks.length>6)throw Error('too many tasks')
  const periods={近周:[358,364],近两周:[351,364],近月:[335,364],近季度:[275,364],本月:[335,364],上月:[304,334],全年:[0,364]}
  const sameDay=(plan.period==='当天'||tasks.includes('同日'))&&!fixed
  const anchor=prev?.day??prior.day
@@ -2685,10 +2720,11 @@ function executePlan(input,parsed){
  const [u,v]=fixed||(sameDay?[anchor,anchor]:periods[plan.period]||[prev?.u??a,prev?.v??b])
  if(!days[u]||!days[v]||u>v)return fail('日期不在模拟档案内。')
  const indices=plan.metrics.map(x=>planSpec.metrics.indexOf(x))
- const info={plan,u:sameDay&&!fixed?(prev?.u??a):u,v:sameDay&&!fixed?(prev?.v??b):v,rev:version()}
+ const info={plan,sugar:!!sugar,u:sameDay&&!fixed?(prev?.u??a):u,v:sameDay&&!fixed?(prev?.v??b):v,rev:version()}
  const filter=plan.filter
  const needMetric=!indices.length||tasks.includes('追问指标')
  if(needMetric||tasks.includes('追问条件')){
+  if(sameDay&&anchor!=null)info.day=anchor
   prior={semantic:info}
   return {html:needMetric?'我还需要确认要查的指标。你指的是哪一项？':'你想按什么条件分组？',next:needMetric?['餐后血糖','空腹血糖','收缩压','舒张压']:['晚餐时间','睡眠','步数'],actions:''}
  }
