@@ -1092,12 +1092,12 @@ const brain=(()=>{
  const badge=$('#model');
  const base=location.hostname==='hushanle.github.io'?'https://fuzhen-youshu.shanle-hu.chatgpt.site':'';
  const names={'glm-5.3-flash':'GLM-5.3-Flash','deepseek-flash':'DeepSeek V4.1 Flash'};
- let paused=false,active='',controller,retryAt=0,checking;
+ let limited=false,paused=false,active='',controller,retryAt=0,checking;
  function show(name){
  active=!paused&&Object.hasOwn(names,name)?name:'';
  badge.dataset.state=active?'ready':'local';
  badge.textContent=active?'云端助手':'本地核对';
- badge.setAttribute('aria-label',badge.textContent+' · 数据与服务说明')
+ badge.setAttribute('aria-label',badge.textContent+(!paused&&limited?' · 今日云端额度已用完':'')+' · 数据与服务说明')
  }
  async function check(){
  if(paused||location.protocol==='file:'){show('');return}
@@ -1105,7 +1105,7 @@ const brain=(()=>{
  checking=(async()=>{
  try{
  const r=await fetch(base+'/api/status',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4000)});
- const res=await r.json();show(r.ok&&res.available?res.model:'')
+ const res=await r.json();limited=res.limited===true;show(r.ok&&res.available?res.model:'')
  }catch{show('')}
  finally{retryAt=Date.now()+60000;checking=null}
  })();
@@ -1155,10 +1155,10 @@ const brain=(()=>{
  return null
  }
  function details(){
- pop('对话与数据说明','<p><strong>'+(!active?'当前使用本地核对':names[active]+' · 生成式对话')+'</strong></p><p>'+(active?'模型分段撰写解释和追问，检查后逐句显示，数值与引用由本页计算。请点击记录依据复核结果。':(paused?'当前页已关闭云端对话，不再发送问题。':'云端服务暂未连接。')+'可以直接查数、补录和生成清单，部分口语问法可能无法识别。')+'</p><p>只使用合成数据。为理解问题和撰写回答，部分明确查数直接在本页完成。常识和口语问题可能经服务端发给智谱或 DeepSeek。会遮蔽阿拉伯数字和常用中文数字，并附上上轮指标、主题及表达风格标签。不要填写姓名、联系方式或真实健康信息。</p><p>记录表、历史对话和清单留在本页，读数由本页计算。关闭或刷新本页会丢失修改。</p><div class="row">'+btn('example','试问一句','primary')+(active?btn('localOnly','仅本地核对','line'):btn('reconnect',paused?'启用云端对话':'重新连接','line'))+btn('close','返回对话','line')+'</div>')
+ pop('对话与数据说明','<p><strong>'+(!active?'当前使用本地核对':names[active]+' · 生成式对话')+'</strong></p><p>'+(active?'模型分段撰写解释和追问，检查后逐句显示，数值与引用由本页计算。请点击记录依据复核结果。':(paused?'当前页已关闭云端对话，不再发送问题。':limited?'今日云端额度已用完，北京时间零点重置。仍可问常见科普、算术或单位换算。':'云端服务暂未连接。')+'可以直接查数、补录和生成清单，部分口语问法可能无法识别。')+'</p><p>只使用合成数据。为理解问题和撰写回答，部分明确查数直接在本页完成。常识和口语问题可能经服务端发给智谱或 DeepSeek。会遮蔽阿拉伯数字和常用中文数字，并附上上轮指标、主题及表达风格标签。不要填写姓名、联系方式或真实健康信息。</p><p>记录表、历史对话和清单留在本页，读数由本页计算。关闭或刷新本页会丢失修改。</p><div class="row">'+btn('example','试问一句','primary')+(active?btn('localOnly','仅本地核对','line'):btn('reconnect',paused?'启用云端对话':'重新连接','line'))+btn('close','返回对话','line')+'</div>')
  }
  check();
- return {check,details,converse,connect(){paused=false;return check()},offline(){paused=true;show('');toast('本页已关闭云端对话')},get ready(){if(paused)return false;if(!active&&Date.now()>retryAt)check();return !!active||!!checking},stop(){controller?.abort();controller=null}}
+ return {check,details,converse,connect(){paused=false;return check()},offline(){paused=true;show('');toast('本页已关闭云端对话')},get limited(){return limited&&!paused},get ready(){if(paused)return false;if(!active&&Date.now()>retryAt)check();return !!active||!!checking},stop(){controller?.abort();controller=null}}
 })();
 
 ;
@@ -1195,6 +1195,23 @@ function basics(t,ctx){
   return say(descriptions[k]||(/高|收缩/.test(k)?'收缩压也叫高压，是心脏收缩射血时动脉压力的峰值。':'舒张压也叫低压，是心脏舒张期间动脉压力的最低值。'))
  }
  if(/实时天气|当地天气|明日天气|(?:今天|明天|现在|当地|实时|最近|周末).*(?:天气|气温|下雨|几度|新闻|股价|汇率|热搜)|天气预报|^天气/.test(x))return say('我无法查询实时信息。天气和降雨请查看当地气象台的预报，其他时效信息请核对官方发布。');
+ if(/温室效应/.test(x))return say('地表会发出红外辐射。大气中的水汽、二氧化碳等温室气体吸收其中一部分，再向各个方向发出红外辐射。返回地面的部分使地表和低层大气更温暖。',['二氧化碳是什么？']);
+ if(/二氧化碳是什么|什么是二氧化碳/.test(x))return say('二氧化碳是一种无色气体，分子由一个碳原子和两个氧原子组成。呼吸和燃烧能产生它，绿色植物在光合作用中会利用它。');
+ if(/彩虹/.test(x)&&/怎么|怎样|如何|为什么|形成|颜色|几种/.test(x))return say('阳光进入小水滴时发生折射，在水滴内反射，离开时再次折射。不同颜色的光偏折程度不同，形成彩虹。常说的七色是人为划分，实际颜色连续变化。');
+ if(/铁.*(?:生锈|会锈)/.test(x)&&!/防止|除锈|不生锈/.test(x))return say('铁接触水和氧气时会发生腐蚀，形成以水合氧化铁等为主的铁锈。潮湿和含盐的环境通常会加快这个过程。');
+ if(/海水.*咸|海.*为什么.*咸|为什么.*海.*咸/.test(x))return say('岩石风化释放的离子随河流进入海洋，海底也会提供溶解物。水蒸发时大部分盐分留在海里，因此海水有咸味。',['那为什么雨水不咸？']);
+ if(/雨水.*不咸/.test(x))return say('海水蒸发时，大部分盐分留在海里。水蒸气凝结成云滴再落下，雨水中通常只含很少的盐分。');
+ if(/蝙蝠.*(?:辨别|辨认|方向|定位|黑暗|飞行|导航)/.test(x))return say('许多蝙蝠会发出超声波，利用回声返回的时间和方向判断障碍物的位置，这叫回声定位。不同种类也会利用视觉和嗅觉。');
+ if(/昼夜|白天.*黑夜|黑夜.*白天/.test(x))return say('地球自转时，面向太阳的一侧是白天，背向太阳的一侧是黑夜。同一地点随自转经历昼夜更替。');
+ if(/太阳.*(?:东升|哪边升|哪个方向升|从哪.*升)/.test(x))return say('地球自西向东自转，所以从地面看，太阳大致从东方升起，在西方落下。具体方位随季节和纬度而变。');
+ if(/太阳系.*(?:行星|星球)/.test(x))return say('太阳系有八颗行星。从靠近太阳到远离太阳依次为水星、金星、地球、火星、木星、土星、天王星和海王星。');
+ if(/地球.*(?:卫星|绕.*转)|月球.*(?:绕.*转|卫星)/.test(x))return say('月球是地球的天然卫星，绕地球运行。地球与月球一起绕太阳运行。');
+ if(/冰.*浮|为什么.*冰.*水面/.test(x))return say('水结冰时，水分子排列成较疏松的晶体结构，体积增大，密度比液态水小，所以冰能浮在水面上。');
+ if(/(?:闪电|打雷|雷声).*(?:听|看到|先|后)|先.*闪电.*雷/.test(x))return say('闪电发出的光比雷声传播得快得多。距离越远，看到闪电和听到雷声之间的间隔通常越长。');
+ if(/(?:一年|平年|闰年).*(?:多少天|几天)|怎么判断闰年/.test(x))return say('公历平年有 365 天，闰年有 366 天。年份能被 4 整除通常是闰年，整百年份还须能被 400 整除。');
+ if(/世界.*最高.*山|最高.*山峰/.test(x))return say('按海拔计算，世界最高峰是珠穆朗玛峰。中尼两国在 2020 年共同公布的雪面高程为 8848.86 米。');
+ if(/(?:最大|最广).*海洋|最大.*洋/.test(x))return say('地球上面积最大的海洋是太平洋。');
+ if(/水的化学式|水分子.*组成/.test(x))return say('水的化学式是 H₂O。每个水分子由两个氢原子和一个氧原子组成。');
  if(/天空.*蓝|天为什么.*蓝|为什么天.*蓝/.test(x))return say('阳光中不同颜色的光经过大气时，波长较短的蓝光更容易被空气分子散射。我们从各个方向看到这些散射光，晴天的天空就显得蓝。',['那晚霞为什么是红色的？'],'天空');
  if(/晚霞.*红|日落.*红|夕阳.*红/.test(x)||ctx.conversation?.topic==='天空'&&/^(那)?(傍晚|日落|晚霞)$/.test(x))return say('日落时阳光穿过的大气更厚，蓝光大多已散射到别的方向，直达眼睛的红光和橙光占比更高。');
  if(/四季.*(?:形成|原因|怎么来|为什么|变化)|为什么.*四季/.test(x))return say('地轴相对公转轨道面是倾斜的。地球绕太阳公转时，各地的日照时长和太阳高度随季节改变，形成了四季。南北半球的季节相反。');
@@ -1371,7 +1388,7 @@ async function respond(q,state,thinking,current){
  if(general){
   ctx.conversation={topic:'常识',tone:'普通'};
   if(safe)return {body:text,prose:text,facts:'',via:result.name+' 生成 · 常识参考',suggestions:[]};
-  return {body:'目前无法识别这个问题或核实答案。可换个具体问法，或试试下方的离线常识。',via:'本地提示',suggestions:['地球为什么有四季？','1 公斤等于多少克？','水的沸点是多少？'],actions:['retry']}
+  return {body:(brain.limited?'今日云端额度已用完，北京时间零点重置。':'')+'目前无法识别这个问题或核实答案。可换个具体问法，或试试下方的离线常识。',via:'本地提示',suggestions:['地球为什么有四季？','1 公斤等于多少克？','水的沸点是多少？'],actions:['retry']}
  }
  const pure=revise||/怎么开口|怎么跟医生|怎么和医生|跟医生怎么|跟大夫怎么|怎么向医生|说给医生|口语化|帮我措辞|帮我组织语言|紧张|害怕|担心|焦虑|开场白|打招呼|你好|你是谁|你能做什么|不知怎么说|准备什么|带些什么/.test(t);
  const hasQuery=/最高|最低|哪天|哪次|哪些|几天|多少|哪几天|时段|比较|平均值是|均值是|整理一页|清单|怎么计算/.test(t);
@@ -1442,7 +1459,7 @@ function click(b){
  case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · dec30921a</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · c8e06cea9</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
