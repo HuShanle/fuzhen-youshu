@@ -524,6 +524,11 @@ dialog:has(#lesson){width:min(960px,96vw)}
 #year .aiSource{font-size:13px;margin-top:10px;color:#36665d}
 #year .begins .aiDemo:hover{background:#ebf7f3}
 @media(max-width:520px){#year .begins .yrow>b{display:none}#year .begins .aiDemo{max-width:72%}}
+
+#year .deeper{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;border-top:1px solid #e2eeec;padding-top:8px}
+#year .deeper button{color:#00675d;font-size:14px;min-height:44px;padding:4px 8px;border:0;background:transparent;border-radius:8px}
+#year .deeper button:hover{background:#edf7f5}
+@media(max-width:520px){#year .deeper{gap:2px;justify-content:space-between}#year .deeper button{padding:3px;font-size:13px}}
 </style></head>
 <body><div id="app"><aside id="side"></aside><button id="shade" aria-label="收起侧栏" data-a="menu"></button>
 <main><header><button data-a="menu" aria-label="会话列表" id="menu"></button><strong>复诊有数</strong><button data-a="annual">全年档案</button><div id="sectionName">复诊准备</div><span class="tag">合成示例 · 勿填真实资料</span><button id="model" data-a="model">连接中</button><button data-a="urgent" class="urgent">紧急求助</button></header>
@@ -2079,7 +2084,7 @@ function click(b){
  case 'clearAll':Annual.clear();lessons={};list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · 922d5163b</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · c96b67c23</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
@@ -2566,6 +2571,323 @@ function openQuestion(t,raw,reply){
 }
 
 
+function explainStudy(t,reply){
+ const d=prior.study?.rev===version()?prior.study:null
+ const p=prior.period?.rev===version()?prior.period:null
+ if(!d&&!p||d?.waiting)return false
+ const simple=/大白话|说人话|说简单点|讲简单|简单说|通俗|说清楚|听不懂|没听懂|没看懂|一句话|给家人|啥意思|什么意思|能说明什么|怎么理解|再短一点|意味着什么|这说明/.test(t)
+ const next=/还缺什么|还缺哪些|怎么验证|还要记|还要记录|下次记|缺什么证据|还需要什么|要记什么|有哪些局限|有什么局限|下一步|怎么证明|怎么确定|能否证明|^为什么[呢吗?？。]*$|可以证明|能证明|确认原因|能确定|是原因吗|怎么排除/.test(t)
+ if(!simple&&!next||/治疗|吃药|调药|挂号|预约|开方|医生说|诊断|怎么吃|怎么降|为什么.*导致|哪个药|改药/.test(t))return false
+ const {m,u,v}=d||p,[label,unit]=M[m]
+ const variable=m===3?'饭后过了多久才测、当时吃了什么':m===2?'空腹时长、测量时刻':m<2?'测量前的休息情况、测量时刻和设备':'当天的测量时刻和设备'
+ const more=['帮我转成复诊问题','这个结论可靠吗？']
+ if(p){
+  const n=v-u+1,x=stat(m,u,v),y=stat(m,u-n,u-1)
+  const ok=Math.min(x.count,y.count)>=Math.max(5,n*.7)
+  if(!ok)return reply('这两段有一段记录太少。先找回能核实的原记录，不用估计值补空白。','',['换成近90天再看'])
+  const delta=x.mean-y.mean
+  const fact='把两段各 '+n+' 天的记录放在一起看，后面这段的'+label+'平均'+direction(delta)+(Math.abs(delta)>=.005?' '+unit:'')+'。'
+  return reply(fact+(simple?'单看两个平均数，看不出每天都在往同一个方向变。':'前后分别缺 '+y.miss.length+' 天和 '+x.miss.length+' 天。还应核对'+variable+'，再请医生判断这两段记录能否直接比较。'),'', ['按晚餐时间拆开','去掉两期最高值再看','怎么问医生？'])
+ }
+ const r=observed(d)
+ const gaps='有 '+r.miss.length+' 天缺分组或读数。'
+ if(!r.enough)return reply('这次不能可靠比较。'+r.labels.map((x,i)=>x+'有 '+r.group[i].length+' 天').join('，')+'。'+gaps+'先扩大时间范围，或者找回有凭据的记录。','',['换成近90天再看','换成全年再看'])
+ const {labels,delta}=r
+ if(simple){
+  const driver=labels[delta<0?1:0]
+  const fact=Math.abs(delta)<.005?'两组平均读数几乎相同。':'“'+driver+'”这组的'+label+'平均高 '+F(Math.abs(delta))+' '+unit+'。'
+  return reply(fact+'这是两组记录的平均差，不能据此判断哪天一定更高，也不能把原因归给'+studyNames[d.f]+'。','',['还缺什么证据？','帮我转成复诊问题','这个结论可靠吗？'])
+ }
+ const missing=r.miss.length?'缺少配对资料的日期有 '+r.miss.length+' 天，例如 '+dateList(r.miss.slice(0,3))+'。':'这些日期的分组和读数都能对应。'
+ return reply('还不能认定是'+studyNames[d.f]+'造成的。'+missing+'<br>这份表没有完整记录'+variable+'，也不能排除其他生活因素。可以带上原始记录，问医生哪些测量条件需要统一。'+detailStudy(d,r),'',more)
+}
+
+
+// Check the user's premise first. Two-period standardisation is descriptive, never causal.
+function trendCheck(t,reply){
+ const old=prior.period?.rev===version()?prior.period:null
+ const explicit=outcome(t)
+ if(/降压|降糖|如何|怎么做|怎样|建议|帮我降|病情|能不能降|需要降/.test(t))return false
+ const check=/变高|变低|涨了|升了|降了|上升|下降|变差|升高|降低|变好|提高|变多|变少|越来越|到底变|真的高|真的低|为什么.*变化|拆解变化|核实变化|变化原因/.test(t)
+ const after=old&&/可靠|极端|峰值影响|最高值|最高那天|最高日|分开看|拆开|重算|比例|占比|按晚餐|按睡眠|按步数|按周末|变化原因|查看两期|两期明细|换成近|那.*呢|换成空腹|原来结论|怎么问医生|给医生|两段对比|分析晚餐/.test(t)
+ const ff=studyFactors.findIndex(re=>re.test(t))
+ if(!after&&(!check||ff>=0&&analysisRE.test(t)&&!/比例|占比|拆解/.test(t)))return false
+ if(/加药|停药|服药|吃药|怎么办|药量|控制|调整|怎样降|如何降|怎么降|预测|降压|降糖|怎么升|怎么提高|如何提高|如何升/.test(t))return false
+ let m=explicit>=0?explicit:/步数/.test(t)&&!old?4:/睡眠/.test(t)&&!old?5:old?.m??prior.m??-1
+ if(m<0||m>7||explicit<0&&/血糖|血压/.test(t)){
+  if(!/血糖|血压|变化|变高|变低|最近|均值/.test(t))return false
+  const scope=studyWhen(t)
+  if(!scope)return reply('日期范围不清，请先说一个连续的时段。')
+  prior={findTrend:true,scope}
+  return reply('先核实变化是否存在。想对比哪项指标和前一段时间？','',/血压/.test(t)?['收缩压','舒张压']:['餐后血糖','空腹血糖','收缩压','静息心率'])
+ }
+ const scope=after&&!/月|年|周$|近\d|过去|最后/.test(t)?[old.u,old.v]:studyWhen(t)
+ if(!scope)return reply('需要连续的日期范围，例如“最近 90 天餐后血糖变高了吗”。')
+ const [u,v]=scope,n=v-u+1
+ if(u<n)return reply('这段时间之前没有足够的 '+n+' 天可作等长比较。请缩短区间。','',['近90天'+M[m][0]+'变高了吗','最近30天'+M[m][0]+'变低了吗'])
+ const y=stat(m,u-n,u-1),x=stat(m,u,v),unit=M[m][1],label=M[m][0]
+ const enough=x.count>=n*.7&&y.count>=n*.7&&Math.min(x.count,y.count)>=5
+ const delta=x.mean-y.mean
+ const askHigh=/变高|升高|提高|上升|升了|涨了|变多|真的高/.test(t),askLow=/变低|降低|下降|降了|变少|真的低/.test(t)
+ a=u;b=v;k=m
+ prior={m,period:{m,u,v,rev:version()}}
+ const evidence='<details class="cite"><summary>核对两期日期与缺测</summary>前期 '+range(u-n,u-1)+'，缺测 '+y.miss.length+' 天。'+dateList(y.miss)+'<br>本期 '+range(u,v)+'，缺测 '+x.miss.length+' 天。'+dateList(x.miss)+'<br>两个时段各 '+n+' 天。每期须有七成且至少 5 个有效日。缺测不填零。</details>'
+ const result=label+'前期 '+F(y.mean)+'（'+y.count+'/'+n+' 天），本期 '+F(x.mean)+'（'+x.count+'/'+n+' 天），单位 '+unit+'。'
+ if(!enough)return reply('记录不够，暂不判断变化方向。'+result+evidence,'',['换成近90天再看','哪些天没有记录？'])
+ const lead=(askHigh&&delta<.005?'先核实一下，没有看到均值上升。':askLow&&delta>-.005?'先核实一下，没有看到均值下降。':'')+'本期比前 '+n+' 天'+direction(delta)+(Math.abs(delta)>=.005?' '+unit:'')+'。'
+ let text='<b>'+lead+'</b><br>'+result+'<br>两段均值的差别不能说明持续趋势，也不能说明病因。'
+ let next=['去掉两期最高值再看','按晚餐时间拆开','按睡眠拆开','用大白话说','怎么问医生？']
+ if(/可靠|极端|最高值|最高那天|最高日|峰值影响/.test(t)){
+  const trim=z=>z.points.filter(p=>p[1]!==z.max).map(p=>p[1])
+  const l=trim(y),r=trim(x),diff=avg(r)-avg(l)
+  text+='<br>试算时各去掉本期内并列最高的日期，前期去掉 '+y.peaks.length+' 天，本期去掉 '+x.peaks.length+' 天。'
+  text+=Math.min(l.length,r.length)>=5?'剩下的均值分别为 '+F(avg(l))+' 和 '+F(avg(r))+'，差值 '+F(diff)+' '+unit+'。'+(Math.sign(Math.round(diff*100))===Math.sign(Math.round(delta*100))?'方向未变。':'方向有变化，不能忽略极端日期的影响。'):'剩余天数不足，不再比较。'
+  text+='<br>原始记录未修改。'
+ }else if(/怎么问医生|给医生/.test(t)){
+  text='可以这样问。<blockquote>'+result+'这两段的测量时间、测量条件和缺测天数，会不会影响比较？哪些原始记录需要我带来？</blockquote>'
+ }else if(ff>=0&&/按|比例|占比|拆|分开|分析/.test(t)&&ff<=4){
+  if(ff===1&&m===5||ff===2&&m===4)return reply('这会用被比较的指标给自己分组，无法解释变化。请换一个条件。','',['按晚餐时间拆开','按周末拆开'])
+  const spec={m,f:ff,cut:ff===1?7:5000}
+  const prev=observed({...spec,u:u-n,v:u-1}),now=observed({...spec,u,v})
+  const rate=r=>r.group[0].length/(r.group[0].length+r.group[1].length)
+  const total=r=>r.group.flat().length
+  const rowsFor=r=>r.labels.map((s,i)=>s+' '+r.group[i].length+' 天，均值 '+F(r.means[i])).join('。')
+  const detail='<details class="cite"><summary>复核两期的分组方法</summary>前期 '+rowsFor(prev)+'。<br>本期 '+rowsFor(now)+'。<br>只用分组和指标都有记录的日期。按前期两组的天数占比，对本期两组均值重新加权。所有差值使用未舍入的数计算。</details>'
+  if(!prev.enough||!now.enough||Math.min(total(prev),total(now))<n*.7)return reply(text+'<br>有分组不足 5 天或完整率不足七成，不能可靠地按'+studyNames[ff]+'拆开。'+detail+evidence,'',['换成近90天再看','去掉两期最高值再看'])
+  const weighted=(r,w)=>r.means[0]*w+r.means[1]*(1-w)
+  const past=weighted(prev,rate(prev)),current=weighted(now,rate(now)),fixed=weighted(now,rate(prev))
+  text+='<br>只保留资料齐全的日期（前期 '+total(prev)+' 天，本期 '+total(now)+' 天）。'+now.labels[0]+'的占比从 '+F(100*rate(prev))+'% 变为 '+F(100*rate(now))+'%。'
+  text+='<br>在这部分记录中，前期均值 '+F(past)+'，本期 '+F(current)+'。如果把本期的两组占比固定在前期水平，本期均值为 <b>'+F(fixed)+' '+unit+'</b>。'
+  text+='<br>本期减前期的差值从 '+F(current-past)+' 变为 '+F(fixed-past)+' '+unit+'。这只调整了一种分组比例，其他因素仍可能影响结果。'+detail
+  next=['按周末拆开','去掉两期最高值再看','怎么问医生？']
+ }
+ return reply(text+evidence,'',next)
+}
+
+
+// A conversational study is per thread and revision. It never writes measurements.
+const studyFactors=[/晚饭|晚餐|吃晚|吃得晚|晚吃|吃太晚|晚点吃/,/睡|熬夜/,/步数|走路|运动量|走得少|活动量/,/按时服药|吃药时间|按时吃药|服药时间|服药情况/,/周末|工作日|周六|周日/,/出差|夜班/]
+const studyNames=['晚餐时间','睡眠','步数','服药记录','周末','出差或夜班']
+const hints=['晚餐时间','睡眠','步数','周末']
+const analysisRE=/关系|有关|相关|导致|影响|原因|造成|更高|更低|会高|会低|升高|有关联|关联|验证|猜想|猜测|是不是|会不会|差异|差别|对比|比较|一样|越.+越|为什么|总是|有没有联系|联系大/
+const outcome=t=>/收缩|高压/.test(t)?0:/舒张|低压/.test(t)?1:/空腹|饭前/.test(t)?2:/餐后|饭后|吃完饭/.test(t)?3:/心率|心跳/.test(t)?7:/体重/.test(t)?6:-1
+const middle=v=>{let x=[...v].sort((a,b)=>a-b);return x.length?(x[(x.length-1)>>1]+x[x.length>>1])/2:null}
+const direction=x=>Math.abs(x)<.005?'相近（差值小于 0.005）':(x>0?'高 ':'低 ')+F(Math.abs(x))
+const weekday=j=>new Date(days[j]).getUTCDay()
+
+function observed(d){
+ const {u,v,m,f,filter,cut}=d
+ const labels=f===1?['睡眠不足 '+cut+' 小时','睡眠至少 '+cut+' 小时']:f===2?['不足 '+cut+' 步','至少 '+cut+' 步']:groups[f].split(' / ')
+ const group=[[],[]],miss=[],omit=[]
+ for(let j=u;j<=v;j++){
+  const r=rows[j],x=value(r,m),w=weekday(j)
+  if(filter==='工作日'&&[0,6].includes(w)||filter==='周末'&&![0,6].includes(w)){omit.push(j);continue}
+  let side=split(r,f)
+  if(side!=null&&(f===1||f===2))side=r[f===1?6:5]<cut?0:1
+  if(x==null||side==null){miss.push(j);continue}
+  group[side].push({j,x})
+ }
+ const means=group.map(g=>avg(g.map(p=>p.x)))
+ const enough=group.every(g=>g.length>=5)
+ return {group,means,labels,miss,omit,enough,delta:enough?means[0]-means[1]:null}
+}
+// Greedy matches by shortest calendar distance, with dates as stable tie-breaks.
+function studyPairs(group){
+ const available=[]
+ for(const l of group[0])for(const r of group[1]){
+  let dist=Math.abs(l.j-r.j)
+  if(dist<=28&&weekday(l.j)===weekday(r.j))available.push({l,r,dist,diff:l.x-r.x})
+ }
+ available.sort((a,b)=>a.dist-b.dist||a.l.j-b.l.j||a.r.j-b.r.j)
+ const used=new Set(),chosen=[]
+ for(const pair of available){
+  if(used.has(pair.l.j)||used.has(pair.r.j))continue
+  used.add(pair.l.j);used.add(pair.r.j);chosen.push(pair)
+ }
+ return chosen
+}
+function detailStudy(d,r){
+ const {group,labels,miss,omit}=r
+ const list=group.map((g,i)=>'<p><b>'+labels[i]+'</b>　'+g.map(p=>dateLink(p.j)+' '+p.x).join('　')+'</p>').join('')
+ return '<details class="cite"><summary>核对分组与原始日期</summary>'+range(d.u,d.v)+'，'+M[d.m][0]+'（'+M[d.m][1]+'）。'+(d.m<2?'同日早晚取均值。':'')+list+(miss.length?'缺少分组或读数，未计入 '+dateList(miss):'')+(omit.length?'时段筛选排除 '+omit.length+' 天。':'')+'</details>'
+}
+function studyAnswer(d,mode,reply){
+ const {m,f,u,v,filter}=d,[metric,unit]=M[m]
+ const r=observed(d),{group,means,labels,miss,omit,enough,delta}=r
+ const daysN=v-u+1-omit.length
+ const n=daysN-miss.length,scope=range(u,v)+(filter?'，仅'+filter:'')
+ const headline='按'+studyNames[f]+'分组，'+metric+'均值在“'+labels[0]+'”组比“'+labels[1]+'”组'+direction(delta||0)+(Math.abs(delta)>=.005?' '+unit:'')+'。'
+ const counts=labels.map((name,i)=>name+' '+group[i].length+' 天，均值 '+F(means[i])).join('。')+'。'
+ const explain=muted(scope+'。符合条件 '+daysN+' 天，其中 '+miss.length+' 天缺分组或读数。')
+ const evidence=detailStudy(d,r)
+ a=u;b=v;k=m;g=f;prior={m,study:{...d,rev:version(),mode}}
+ if(!enough)return reply('先不下结论。'+metric+'（'+unit+'）　'+counts+'<br>每组至少需要 5 个有效日，现有记录不能说明因果。'+explain+evidence,'',['把范围扩大到近90天','换成全年再看','换一个因素'])
+ const pair=studyPairs(group)
+ const matched=pair.length>=5?avg(pair.map(x=>x.diff)):null
+ const same=(x,y)=>Math.sign(Math.round(x*100))===Math.sign(Math.round(y*100))
+ const typical=middle(group[0].map(p=>p.x))-middle(group[1].map(p=>p.x))
+ const loo=group.flatMap((g,i)=>g.map(p=>({j:p.j,d:delta+(i?-1:1)*(means[i]-p.x)/(g.length-1)})))
+ const low=Math.min(...loo.map(z=>z.d)),high=Math.max(...loo.map(z=>z.d))
+ const strong=group.every(x=>x.length>=6)&&n>=daysN*.7&&same(low,delta)&&same(high,delta)&&same(typical,delta)&&Math.abs(delta)>=.005
+ let text='<b>'+headline+'</b><br>'+counts
+ let next=['这个结论可靠吗？','用大白话说',f===4?'换成近90天再看':'同星期几再比','有没有反例？','帮我转成复诊问题']
+ const caution='这只是模拟记录里的差异，不能说明因果。'
+ if(mode==='match'||mode==='counter'){
+  if(f===4)return reply('周末和工作日不可能是同一个星期几。可以改看差异是否由少数日期拉大。'+explain,'',['去掉最高值再看','换成睡眠','重新看分组'])
+  const rows2=pair.map(p=>[dateLink(p.l.j)+' '+p.l.x,dateLink(p.r.j)+' '+p.r.x,F(p.diff)])
+  const opposite=pair.filter(p=>p.diff*delta<0)
+  const tableHtml='<details class="cite"><summary>逐对核对 '+pair.length+' 对日期</summary>前组减后组，单位 '+unit+'。'+table([labels[0],labels[1],'差值'],rows2)+'</details>'
+  const sample=opposite.slice().sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff))[0]
+  const lead=matched==null?'仅找到 '+pair.length+' 对，少于 5 对，不判断配对差异。':'按同星期几找到了 <b>'+pair.length+' 对</b>。'+labels[0]+'组的'+metric+'平均比对照组'+direction(matched)+(Math.abs(matched)>=.005?' '+unit:'')+'。'+(same(delta,matched)?'方向与原比较一致。':'配对后方向有变化，原结论需要保留。')
+  const example=sample?'<br>有 '+opposite.length+' 对与整组均值方向相反。例如'+labels[0]+'的 '+dateLink(sample.l.j)+' 为 '+sample.l.x+'，'+labels[1]+'的 '+dateLink(sample.r.j)+' 为 '+sample.r.x+' '+unit+'。':Math.abs(delta)<.005?'两组均值很接近，暂不定义相反方向。':'未发现方向相反的配对，不能据此认定每一天都如此。'
+  if(sample)prior.day=sample.l.j
+  text=lead+example+'<br>只配相隔 28 天以内的同星期几，先选相隔最近的，每个日期只用一次。还有 '+(n-2*pair.length)+' 天没有配对。'+tableHtml
+  next=sample?['反例那天的原记录','把这对日期加入清单','这个结论可靠吗？']:['换成全年再看','这个结论可靠吗？','重新看分组']
+ }else if(mode==='audit'){
+  const influence=loo.slice().sort((a,b)=>Math.abs(delta-b.d)-Math.abs(delta-a.d))[0]
+  const verdict=!strong?'这个差异需要谨慎看。':f!==4&&matched==null?'删去单日后方向不变，但同星期几的配对还不够。':matched!=null&&!same(matched,delta)?'同星期几比较后方向有变化，不能把原差异当成稳定规律。':'几种算法的方向一致，仍不能推断病因。'
+  text='<b>'+verdict+'</b><br>以'+labels[0]+'减去'+labels[1]+'，'+metric+'均值差 '+F(delta)+'，中位数差 '+F(typical)+' '+unit+'。'
+  text+='<br>每次去掉一个有效日，重算 '+n+' 次，差值范围 '+F(low)+' 至 '+F(high)+' '+unit+'。影响最大的是 '+dateLink(influence.j)+'，去掉后为 '+F(influence.d)+'。'
+  if(f!==4)text+='<br>同星期几可配 '+pair.length+' 对，'+(matched==null?'不足 5 对，先不比较。':'配对均差 '+F(matched)+' '+unit+'。')
+  if(n<daysN*.7)text+='<br>完整记录不足七成，缺失可能影响比较。'
+  text+='<br>这些检查只评估方向是否容易改变，没有做显著性检验。'
+  prior.day=influence.j
+  next=['还缺什么证据？','那天的原记录',f===4?'换成近90天再看':'有没有反例？','去掉最高值再看','帮我转成复诊问题']
+ }else if(mode==='trim'){
+  const peak=Math.max(...group.flat().map(p=>p.x)),gone=group.flat().filter(p=>p.x===peak)
+  const cut=group.map(g=>g.filter(p=>p.x!==peak))
+  const diff=avg(cut[0].map(p=>p.x))-avg(cut[1].map(p=>p.x))
+  text='只做试算，记录没有改变。去掉两组里达到最高值 '+peak+' '+unit+' 的 '+gone.length+' 天（'+gone.map(p=>dateLink(p.j)).join('、')+'）。<br>'+labels[0]+'减去'+labels[1]+'，原均值差 '+F(delta)+' '+unit+'。'+(cut.every(g=>g.length>=5)?'现在为 <b>'+F(diff)+' '+unit+'</b>，'+(same(delta,diff)?'方向未变。':'方向有变化。'):'去除后有一组不足 5 天，先不比较。')
+  if(gone.length===1)prior.day=gone[0].j
+  next=['重新看分组','这个结论可靠吗？','帮我转成复诊问题']
+ }else if(mode==='doctor'){
+  text='可以带着这段话去核对。<blockquote>我整理了'+scope+'的记录。'+counts+'单位是 '+unit+'。两组的'+metric+'差异会不会和测量时刻、记录缺失或其他情况有关？我下次还要记什么？</blockquote>'
+  next=['把核对问题加入清单','重新看分组','还缺什么证据？']
+ }
+ return reply(text+explain+muted(caution)+evidence,'',next)
+}
+
+
+function studyWhen(t){
+ const s=t.replace(/前一个月/g,'上月').replace(/近三个月/g,'近3个月').replace(/近半年/g,'半年')
+ if(/明年|明天|下周|昨天|今天|下月|未来|季度|去年|前年|\d{4}[-/]|(?:近|过去|最近|最后)\d{4,}(天|周|个月)/.test(s))return null
+ const v=parseWhen(s)
+ return v&&v[0]>=0&&v[1]<=last&&v[1]>=v[0]?v:null
+}
+function tryEdit(t,reply){
+ const old=prior?.trial
+ const cont=old&&old.rev===version()&&/^(?:那|如果|假如|换成|改成|换作|改为|试试|是|那就)*(?:\d+(?:\.\d+)?)(?:呢|会怎样|怎么样|试试|[?？。!])*$/i.test(t)
+ if(!cont&&!(/假如|假设|如果|要是|试算|模拟一下|先不保存|先别保存|先别改/.test(t)&&/补|录入|改|填|加一条|读数|记为/.test(t)))return false
+ intent=proposalChat=null
+ let m=cont?old.m:metricOf(t),j=cont?old.j:commDate(t)
+ const nums=t.replace(/(?:20\d\d年)?\d{1,2}月\d{1,2}[日号]/g,'').match(/-?\d+(?:\.\d+)?/g)||[]
+ if(m<2||m>7||j<0||nums.length!==1||/mg|毫克|换算|[\d.]万|磅|分钟|斤|%|多次|加上|提高|降低|增加|减少|超过|不足/i.test(t))return reply('我不会修改记录。请给出一个模拟日期、一项指标和一个完整读数，例如“如果11月1日餐后补9.3呢”。血糖只接受 mmol/L。')
+ const num=+nums[0],r=rows[j].slice();r[m+1]=num
+ if(!validRow(r,j))return reply('这个数值不符合模拟表的单位或范围，未修改原记录。请先核对 '+M[m][1]+'。')
+ const month=days[j].slice(0,7),u=days.indexOf(month+'-01'),v=days.findLastIndex(x=>x.startsWith(month))
+ const before=stat(m,u,v),copy=rows.slice();copy[j]=r
+ const after=stat(m,u,v,copy)
+ prior={m,day:j,trial:{m,j,num,rev:version()}}
+ return reply('<b>只试算，没有写入。</b> '+dayName(j)+'，'+M[m][0]+' '+(rows[j][m+1]??'空白')+' → '+num+' '+M[m][1]+'。<br>'+range(u,v)+'，有效日 '+before.count+' → '+after.count+'，均值 '+F(before.mean)+' → <b>'+F(after.mean)+'</b> '+M[m][1]+'。'+(M[m][3]?'严格超过教学线的天数 '+before.high.length+' → '+after.high.length+'。':'')+'<br>可以继续换一个数试算。若已有原始凭据，先生成草稿，再确认保存。',B('ask','转为待核对草稿','把试算转为草稿'),['放弃试算','看那天原始记录'])
+}
+function complexSummary(t,reply){
+ const m=metricOf(t)
+ if(m<0||m>7||/补|录入|写入|修改|储存|吃药|停药|怎么办|病因|原因|比较|对比|推测|预测/.test(t))return false
+ const parts=[/均值|平均/,/最高|峰值|最大/,/最低|最小/,/缺测|漏记|空白|没记|缺了|缺几|缺哪|没测|缺失/,/中位数/,/超线|超过教学线/].map(x=>x.test(t))
+ if(parts.filter(Boolean).length<2)return false
+ const metrics=[/收缩|高压|血压/,/舒张|低压|血压/,/空腹|饭前/,/餐后|饭后/,/步数/,/睡眠/,/体重/,/心率/].flatMap((x,i)=>x.test(t)?[i]:[])
+ if(!metrics.length)return reply('要同时核对哪种血糖的均值、峰值或缺测？','',['餐后均值和缺测','空腹均值和缺测'])
+ const scope=studyWhen(t);if(!scope)return reply('日期范围不清楚，请指定一个连续区间。')
+ ;[a,b]=scope;k=m;prior={m}
+ const lines=metrics.map(i=>{
+  const x=stat(i),vals=x.points.map(p=>p[1])
+  const s=['<b>'+M[i][0]+'</b>　'+x.count+' 个有效日，单位 '+M[i][1]]
+  if(parts[0])s.push('均值 '+F(x.mean))
+  if(parts[4])s.push('中位数 '+F(middle(vals)))
+  if(parts[1]&&x.count)s.push('最高 '+x.max+'，'+dateList(x.peaks))
+  if(parts[2]&&x.count)s.push('最低 '+x.min+'，'+dateList(x.bottom))
+  if(parts[3])s.push('缺测 '+x.miss.length+' 天 '+dateList(x.miss))
+  if(parts[5])s.push(M[i][3]?'严格超过教学线 '+M[i][3]+' 的有 '+x.high.length+' 天':'未设置教学线')
+  if(metrics.length===1&&parts[1]!==parts[2]){const match=parts[1]?x.peaks:x.bottom;if(match.length===1)prior.day=match[0]}
+  return s.join('<br>')
+ })
+ return reply(range(a,b)+'<br>'+lines.join('<br><br>')+muted('各指标分开统计，缺测不填零。'),B('go','看逐日记录',1),prior.day!=null?['那天的原记录','把那天加入清单','帮我准备复诊']:['餐后哪天最高','帮我准备复诊'])
+}
+function deepTurn(t,reply){
+ if(practice||proposalChat||intent)return false
+ if(/^(?:放弃试算|退出分析|不比较了|结束分析|取消分析)[。!？?]*$/.test(t)){prior={};return reply('已结束这次核对，原始记录保持不变。')}
+ if(/^(?:把试算转为草稿|按试算生成草稿|转为待核对草稿)$/.test(t)){
+  const x=prior.trial
+  if(!x||x.rev!==version())return reply('没有可用的试算结果，请用当前档案重新试算。')
+  prior={};return offerEdit(dayName(x.j).replaceAll(' ','')+M[x.m][0]+'补录'+x.num,'',reply)
+ }
+ if(tryEdit(t,reply)!==false)return true
+ if(prior.trial&&!/那天|试算/.test(t))delete prior.trial
+ if(/补录|补记|写入|更新记录|确认保存|撤销|删除|修改记录|\d+月\d+日.*(?:改|补|填)|(?:改为|改成)\d+(?:\.\d+)?(?:[?？。]|$)|求助|停药|剂量|加药|治疗|诊断|预测|预约|号源|天气|联网|隐私/.test(t))return false
+ if(/^(?:反例)?(?:看|查|核对)?那天的?原始?记录[?？。]*$/.test(t)&&prior.day!=null)return reply(serveDay(prior.day,''),B('day','查看当天',prior.day))
+ if(explainStudy(t,reply)!==false)return true
+ if(prior.findTrend&&outcome(t)>=0&&t.length<=8){[a,b]=prior.scope;prior={};return trendCheck(t+'核实变化',reply)}
+ if(trendCheck(t,reply)!==false)return true
+ const old=prior.study?.rev===version()?prior.study:null
+ if(/^把核对问题加入清单/.test(t)&&old){
+  if(!z.qs.includes(0))z.qs.push(0)
+  return reply('已加入清单：“'+questions[0]+'”',B('go','查看清单',5))
+ }
+ if(/^把这对日期加入清单/.test(t)){
+  if(!old||old.mode!=='counter'&&old.mode!=='match')return reply('请先重新查找一对反例日期。')
+  const {group,delta}=observed(old)
+  const pair=studyPairs(group).filter(p=>p.diff*delta<0).sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff))[0]
+  if(!pair)return reply('没有可标记的反例日期。')
+  const stars=[...new Set([...z.stars,pair.l.j,pair.r.j])]
+  if(stars.length>5)return reply('清单最多标记 5 天。没有写入，请先腾出位置。',B('go','查看清单',5))
+  z.stars=stars
+  return reply('清单已包含 '+dayName(pair.l.j)+' 和 '+dayName(pair.r.j)+'。',B('go','查看清单',5))
+ }
+ const factorList=studyFactors.flatMap((re,i)=>re.test(t)?[i]:[])
+ const hasFilter=/只看工作日|只看周末|排除周末|去掉周末|不看周末|不含周末|包括周末|不限工作日|恢复全部日期/.test(t)
+ if(/次日|前一天|后一天|第二天|隔天|隔日|前一晚|上一个晚上|前晚/.test(t)&&analysisRE.test(t)&&factorList.length)return reply('当前分组按同一天对应，无法确认记录中的睡眠或晚餐属于前一晚。不能用同日均值回答跨日影响。','',['比较近90天同日睡眠与餐后血糖','近90天晚餐时间与餐后血糖有关吗'])
+ if(hasFilter&&factorList.includes(4))factorList.splice(factorList.indexOf(4),1)
+ let f=factorList[0],m=outcome(t)
+ const analysis=analysisRE.test(t)||/找规律|分析一下|找线索|帮我分析|帮我查查|验证一下/.test(t)
+ const mode=/反例|反过来|相反的|例外/.test(t)?'counter':/配对|星期几|同一星期|排除星期|同周几/.test(t)?'match':/可靠|可信吗|信得过|稳不稳|稳健|靠谱吗|确定吗|有把握|经得起|复查结论|确定么|置信|显著/.test(t)?'audit':/去掉最高|去掉峰值|剔除最高|排除最高|不算最高/.test(t)?'trim':/转成复诊问题|整理成医生|怎么问医生|怎么跟医生|怎么和医生说|带给医生/.test(t)?'doctor':'base'
+ const continuation=old&&(mode!=='base'||hasFilter||/换一个因素|换成|改看|扩大|改为|改成|那.*呢|再看|重新看分组|重新比较|^近\d+天|^全年|^上月|只看|还成立|还有差别|阈值|分界|小时以下|分组|我说的是|我是说|我想看|不对|改成|按\d+(?:小时|步)|^[0-9]+月/.test(t)||f!=null&&t.length<=9&&!/多少|均值|平均|最高|最低|趋势|缺测|漏记/.test(t)||old.waiting&&m>=0)
+ if(!continuation&&!(f!=null&&analysis||/找规律|找线索|验证猜想|帮我分析.*(餐后|空腹|血糖|血压)|帮我查查.*原因/.test(t))){
+  if(complexSummary(t,reply)!==false)return true
+  if(!old&&mode!=='base'&&mode!=='doctor'&&/结论|反例|同星期几|去掉最高/.test(t))return reply('要检验哪个猜想？先选一种比较。','',['近90天晚餐偏晚和餐后血糖有关吗','近90天睡眠和收缩压有关吗'])
+  return false
+ }
+ if(/哪天|那天|原始记录|加入清单|怎么补|检验报告|缺哪|清单预览/.test(t)&&mode==='base')return false
+ if(factorList.length>1){
+ const when=studyWhen(t);if(!when)return reply('请先明确一个连续的日期范围。')
+ prior={study:{waiting:true,m,u:when[0],v:when[1],rev:version()}}
+ return reply('这里有几个可能的分组。先选一项，再换条件核对，避免混淆。','',factorList.map(i=>studyNames[i]))}
+ if(/空腹|饭前/.test(t)&&/餐后|饭后/.test(t)&&f!=null)m=-1
+ if(m<0&&/血糖|血压|空腹|餐后/.test(t))m=-1
+ else if(m<0)m=old?.m??-1
+ if(f==null)f=old?.f
+ if(/换一个因素/.test(t))f=undefined
+ const when=studyWhen(t)
+ if(!when)return reply('请指定档案内的连续日期，例如近 90 天或今年 11 月。')
+ const [u,v]=/月|近\d|过去|全年|上周|本周|这周|半年|年|最后\d/.test(t)?when:old?[old.u,old.v]:when
+ const filter=hasFilter?(/只看周末/.test(t)?'周末':/包括周末|不限工作日|恢复全部日期/.test(t)?'':'工作日'):old?.filter||''
+ let cut=f===old?.f?old?.cut:null
+ const askCut=t.match(/(\d+(?:\.\d+)?)(小时|步)/)
+ if(askCut){
+  f=askCut[2]==='小时'?1:2;cut=+askCut[1]
+  if(!(cut>0&&cut<=(f===1?24:80000))||/以上|大于|超过|以下|不超过|不多于|至多|少于等于/.test(t))return reply('当前按“严格少于”和“至少”分组。请给出有效的分界值，例如“按6小时分组”。')
+ }
+ cut??=f===1?7:5000
+ const d={f,m,u,v,filter,cut,rev:version()}
+ if(m<0||f==null){
+  prior={study:{...d,waiting:true}}
+  if(m<0)return reply('先明确要比较的指标。'+(f!=null?'我会按'+studyNames[f]+'分组。':'')+'想看哪一项？','',/血压/.test(t)?['收缩压','舒张压']:['餐后血糖','空腹血糖','收缩压','静息心率'])
+  return reply('要验证哪一种猜想？我会把同一天的'+M[m][0]+'和生活记录放在一起比较。','',hints)
+ }
+ if(f===4&&filter)return reply('只看一类日期，就不能同时比较周末和工作日。可以恢复全部日期，或换一个因素。','',['恢复全部日期','换成睡眠'])
+ return studyAnswer(d,mode,reply)
+}
+
+
 function question(raw,display=raw){
  let t=raw.normalize('NFKC').replace(/最高的那天/g,'最高哪天').replace(/最低的那天/g,'最低哪天').replace(/最近一个月/g,'近30天').replace(/上个月/g,'上月').replace(/把那一天/g,'把那天').replace(/[\s\u200b-\u200f\ufeff]/g,'')
  t=regularWords(t)
@@ -2577,6 +2899,7 @@ function question(raw,display=raw){
  if(gate==='privacy'||/家人|父母|爸爸|妈妈|其他人|所有人|[PS]\d{2,3}/i.test(t)||(t.match(/F\d{1,3}/gi)||[]).some(x=>x.toUpperCase()!==profile.code)){intent=proposalChat=null;return reply('我只核对当前模拟档案。要查看另一份记录，请先切换编号。')}
  if(/帮我挂号|代预约|替我挂号/.test(t))return reply('不能代预约或挂号。请通过医院官方渠道核实。',B('go','核对行程',4))
  if(gate!=='allow'||/加一点药|可以停|帮我开药|药怎么调|开个方|要吃药|停一下药|正常吗|危险吗|怎么办药|要紧吗|加一片|药能不能|要不要吃|补服|剂量|用什么药/.test(t))return reply('我不能确诊、开方、调整用药或代预约。请让医生核实记录，按医嘱处理。',B('pinQ','把核药问题加入清单',4))
+ if(deepTurn(t,reply)!==false)return
  if(aiRoute(t,display,reply))return
  if(guideReply(display,t,reply)!==false)return
  if(/隐私|数据保存|上传|联网|安全性/.test(t))return reply('记录留在本页。在线时沟通示范发送预设问句，开放问题须确认发送。进度和对话会在刷新后丢失，备份不含对话。只使用模拟数据。',B('go','管理进度',7))
@@ -2899,7 +3222,8 @@ const exampleSets=[
  [['trend','最近 30 天，哪些指标变化最大？'],['search','最近一个月，餐后血糖哪天最高？'],['sheet','下周要复诊，帮我准备一份清单']],
  [['calendar','11 月哪几天漏记了餐后血糖？'],['bars','晚餐偏晚和餐后血糖有关吗？'],['chat','看医生时，我该怎么开口？']],
  [['trend','画一下近 90 天的收缩压趋势图'],['sheet','对比最近两次检验报告'],['plus','帮我补一条记录']],
- [['clock','去医院需要几点出发？'],['bars','10 月和 11 月的餐后血糖均值差多少？'],['chat','帮我写一段复诊开场白']]
+ [['clock','去医院需要几点出发？'],['bars','10 月和 11 月的餐后血糖均值差多少？'],['chat','帮我写一段复诊开场白']],
+ [['bars','近90天，晚餐吃得晚和餐后血糖有关吗？'],['search','11月餐后均值、最高和缺测一起查'],['plus','如果11月1日餐后补9.3呢？']]
 ]
 const askButton=(text,cls='')=>B('ask',e(text),text,cls)
 function navContent(){
@@ -2915,12 +3239,13 @@ function compose(){
 }
 function start(){
  return '<div class="greet"><div class="cart">'+art.replaceAll('id="','id="conv').replaceAll('url(#','url(#conv')+'</div><h1>你好，我是<span>复诊有数</span></h1><p>这次复诊，想先弄清什么？</p></div>'+compose()+
- '<div class="begins"><div class="yrow"><b>试着这样问</b>'+(onlinePage&&!brain.paused?B('ask','云端示范 · 复诊时紧张怎么办？','复诊时紧张怎么办？','aiDemo'):'')+''+B('more',icon('refresh',16)+'换一组')+'</div>'+exampleSets[pack].map(([ic,q])=>B('ask','<i>'+icon(ic,19)+'</i><span>'+q+'</span>'+icon('corner',17),q,'sample')).join('')+'</div>'
+ '<div class="begins"><div class="yrow"><b>试着这样问</b>'+(onlinePage&&!brain.paused?B('ask','云端示范 · 复诊时紧张怎么办？','复诊时紧张怎么办？','aiDemo'):'')+''+B('more',icon('refresh',16)+'换一组')+'</div>'+exampleSets[pack].map(([ic,q])=>B('ask','<i>'+icon(ic,19)+'</i><span>'+q+'</span>'+icon('corner',17),q,'sample')).join('')+'<div class="deeper">'+B('ask','验证一个猜想','近90天，晚餐吃得晚和餐后血糖有关吗？')+B('ask','同时查几项','11月餐后和空腹的均值、最高和缺测')+B('ask','先试算再决定','如果11月1日餐后补9.3呢？')+'</div></div>'
 }
 function turn(row,i){
  let act=row.actions
  const stale=row.rev!==version()
- if(row.tag==="previewAI"&&i!==chat.length-1)act=""
+ if(i!==chat.length-1&&act.includes('把试算转为草稿'))act=''
+ if(row.tag==="previewAI" &&i!==chat.length-1)act=""
  if(onlinePage&&!brain.paused&&row.html.includes('计算依据')&&i===chat.length-1)act+=B('ask','请模型帮我组织提问','测量时间不同，怎么问医生是否可比？')
  if(stale)act=''
  if(row.tag==='draft'&&(!proposalChat||i!==chat.length-1))act=''
