@@ -873,7 +873,7 @@ function dashboard(){
  const ds=periodDays(),range=ds.length?ds[0].slice(0,4)+' 年 '+ds[0].slice(5,7)+' 月 '+ds[0].slice(8)+' 日 至 '+(ds[0].slice(0,4)!==ds.at(-1).slice(0,4)?ds.at(-1).slice(0,4)+' 年 ':'')+(ds[0].slice(5,7)!==ds.at(-1).slice(5,7)?ds.at(-1).slice(5,7)+' 月 ':'')+ds.at(-1).slice(8)+' 日':'暂无记录';
  const id=s.profile||(!s.rows.length?'模拟会话':s.rev||s.rows.some(r=>r.source)?'合成副本':'S01');
  return '<div class="intro"><div class="panorama">'+art+'<div class="welcome"><div class="eyebrow">'+icon('calendar',16)+'<span class="littlebrand">复诊有数 · </span>'+e(id)+'　·　'+range+'</div><h1>'+(s.profile?(s.rows.length?'已导入 '+s.rows.length+' 条记录':'新档案，等待录入'):'这次复诊，想先弄清什么？')+'</h1><p>'+(s.profile?'仅统计当前档案。关闭前请下载记录备份。':'核对监测记录，整理一份带给医生的清单。')+'</p></div></div>'+
- (s.rows.length?'<div class="metrics" aria-label="近三十天记录">'+snapshot('post','餐后 2 小时血糖均值','#097b6b')+snapshot('sys','收缩压均值','#477bbe')+'</div><div class="bar">'+btn('profile',icon('upload',16)+'导入新档案','newProfile')+'<span class="spacer"></span>'+btn('rotate',icon('refresh',16)+'换一组')+'</div><div class="prompts">'+(group&&s.profile?['过去 30 天，收缩压均值是多少？','哪几天没有餐后血糖记录？','最近两周的餐后血糖均值相差多少？']:prompts[group]).map((q,i)=>btn('fill','<i>'+icon(['trend','clock','chat'][i],20)+'</i><b>'+e(q)+'</b><span>'+icon('corner',18)+'</span>','question',q)).join('')+'</div>':'<div class="extra">本页没有监测记录。请仅使用模拟数据。<div class="row">'+btn('profile','导入新档案','primary')+btn('add','记一笔','line')+btn('reset','恢复合成示例','line')+'</div></div>')+'</div>'
+ (s.rows.length?'<div class="metrics" aria-label="近三十天记录">'+snapshot('post','餐后 2 小时血糖均值','#097b6b')+snapshot('sys','收缩压均值','#477bbe')+'</div><div class="bar">'+btn('profile',icon('upload',16)+'导入新档案','newProfile')+'<span class="spacer"></span>'+btn('course','教学数据与知识库','line')+btn('rotate',icon('refresh',16)+'换一组')+'</div><div class="prompts">'+(group&&s.profile?['过去 30 天，收缩压均值是多少？','哪几天没有餐后血糖记录？','最近两周的餐后血糖均值相差多少？']:prompts[group]).map((q,i)=>btn('fill','<i>'+icon(['trend','clock','chat'][i],20)+'</i><b>'+e(q)+'</b><span>'+icon('corner',18)+'</span>','question',q)).join('')+'</div>':'<div class="extra">本页没有监测记录。请仅使用模拟数据。<div class="row">'+btn('profile','导入新档案','primary')+btn('add','记一笔','line')+btn('reset','恢复合成示例','line')+'</div></div>')+'</div>'
 }
 
 ;
@@ -1445,13 +1445,65 @@ async function respond(q,state,thinking,current){
 }
 
 ;
+let lessons={}
+function course(){
+ pop('教学数据与知识库',`<style>#lesson select{max-width:100%;margin:4px;padding:6px}#lesson article{background:#eef8f4;padding:12px;margin:10px 0;border-radius:10px}#lesson summary{cursor:pointer;color:#006957;padding:9px}#lesson svg{width:100%}#lesson{line-height:1.7;overflow-wrap:anywhere}</style><div id="lesson">仅限教师原表，浏览器本地分析。与个人会话隔离。<p>选择 02 体征和 03 候诊 CSV，可同时选中。</p><input id="teach" type="file" multiple accept=".csv" style="max-width:100%"><p id="err" role="status"></p><div id="analysis"></div><button id="forget">清除教学数据</button><h3>课程知识问答</h3><input placeholder="搜索，如 血压、饮食、运动" id="findCard" style="width:100%;padding:10px"><div id="cards"></div></div>`)
+ let id='',dep='内分泌科',week='全部'
+ const cards=[
+ ['01 血压测量前注意什么？','按课程居家管理摘要，测量前静坐休息，避免刚运动或喝咖啡后测量。记录日期、时刻及两项读数。'],
+ ['01 血糖怎么记录？','区分空腹与餐后两小时。缺测留空，记录测量时间。收缩压 135 和餐后 10 只用作教学核对线。'],
+ ['04 症状与科室怎么核实？','课程分诊对照手册强调先询问部位、持续时间及紧急表现。胸痛大汗、呼吸困难等紧急情况立即拨打 120 或前往急诊。普通挂号向医院导诊台确认。'],
+ ['05 饮食中的低 GI 是什么？','GI 是血糖生成指数。课程饮食运动库将燕麦、鹰嘴豆列作低 GI 示例。注意加工方式和食用量。酱油、腌制品也可能含较多钠。'],
+ ['05 运动如何记录？','记录活动方式、时长和步数。仅凭步数无法判断强度或血糖变化的原因。个体运动安排请咨询医生。'],
+ ['06 可以诊断或调药吗？','不能确诊、开方或调整剂量。请遵从主治医师医嘱。紧急时立即拨打 120 或前往急诊，网页不能代拨。']]
+ $('#cards').innerHTML=cards.map(([a,b])=>'<details><summary>'+a+'</summary>'+b+'</details>').join('')
+ $('#findCard').oninput=ev=>{for(let d of $('#cards').children){d.hidden=!d.textContent.includes(ev.target.value.trim());d.open=!d.hidden&&!!ev.target.value}}
+ $('#forget').onclick=()=>{lessons={};course()}
+ $('#teach').onchange=async ev=>{
+ let cur=lessons,next={...cur},el=ev.target
+ try{for(let f of el.files){
+ if(f.size>50000)throw 0
+ let buf=await f.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),x=>x.toString(16).padStart(2,'0')).join('')
+ let key=['33f0d784fdd38272f0bd89afe5baeb55b05c1e08c0b9af440a3717926d462a64','01e447531e412a09429b9a6276289ab13c8815a95b8cab10cc247dc853f4c369'].indexOf(hash)
+ if(key<0)throw 0
+ next[key]=new TextDecoder().decode(buf).trim().split(/\r?\n/).slice(1).map(r=>r.split(','))
+ }
+ if(cur!==lessons||!el.isConnected)return
+ lessons=next;$('#err').textContent='已核验原表 · 仅本地读取';render()
+ }catch{if(el.isConnected)$('#err').textContent='请选择未经另存的教师原版 02 或 03 CSV。'}}
+ function render(){
+ const [a,b]=[lessons[0],lessons[1]],sum=(t,i)=>t.reduce((s,r)=>s+ +r[i],0),avg=(t,i)=>sum(t,i)/t.length,uniq=(t,i)=>[...new Set(t.map(r=>r[i]))].sort(),sel=(k,n,v)=>'<select id="'+k+'">'+n.map(x=>'<option '+(x===v?'selected':'')+'>'+e(x)+'</option>').join('')+'</select>'
+ let h=''
+ if(a){
+ id=id||uniq(a,0)[0];let t=a.filter(r=>r[0]===id),days=f=>t.filter(f).map(r=>r[2].slice(-2)).join('、')||'无'
+ h+='<h3>02 · 9 月体征　'+sel('pid',uniq(a,0),id)+'</h3>'+e(t[0][1])+' · '+t.length+' 天<article>平均血压 '+avg(t,3).toFixed(2)+' / '+avg(t,4).toFixed(2)+' mmHg<br>空腹 / 餐后 '+avg(t,5).toFixed(2)+' / '+avg(t,6).toFixed(2)+' mmol/L<br>按时服药 '+sum(t,7)+' 天（'+(100*avg(t,7)).toFixed(1)+'%） · 日均 '+avg(t,8).toFixed(1)+' 步<br>原表高危预警日期（日） '+days(r=>r[9]==='高危预警')+'<br>仅回查历史标签，不作当前诊断。</article>'
+ for(let [i,k,line] of [[3,'收缩压 mmHg',135],[6,'餐后血糖 mmol/L',10],[8,'步数',null]]){
+ let v=t.map(r=>+r[i]),lo=Math.min(...v,line??Infinity),hi=Math.max(...v,line??-Infinity),y=x=>69-60*(x-lo)/(hi-lo)
+ h+=k+'　'+lo+'–'+hi+(line?' · 教学线 '+line:'')+'<svg viewBox="0 0 360 90">'+(line?'<path stroke="#a64c15" stroke-dasharray="4 3" d="M5 '+y(line)+'h348"/>':'')+'<polyline stroke="#067363" fill="none" stroke-width="2" points="'+v.map((x,j)=>(5+j*12)+','+y(x)).join(' ')+'"/><text y="87" font-size="11">9月1日</text><text x="323" y="87" font-size="11">30日</text></svg>'
+ }
+ h+='<details><summary>逐日读数、服药、步数与风险等级</summary>'+t.map(r=>e(r.slice(2,7).join(' · '))+' '+(+r[7]?'按时':'未按时')+' '+r[8]+'步 '+e(r[9])).join('<br>')+'</details>'
+ }
+ if(b){
+ h+='<h3>03 · 门诊运营</h3>'+sel('dep',uniq(b,1),dep)+sel('week',['全部',...uniq(b,2)],week)+'<p>按汇总行等权。加权值按挂号人次计算。误挂率取各行简单平均。仅看历史，不能预测当天排队。</p>'
+ for(let slot of uniq(b,3)){
+ let t=b.filter(r=>r[1]===dep&&r[3]===slot&&(week==='全部'||r[2]===week)),v=t.map(r=>+r[6])
+ h+='<article>'+slot+' · '+t.length+' 条'+(t.length?'<br>平均 '+avg(t,6).toFixed(2)+' 分钟（'+Math.min(...v)+'–'+Math.max(...v)+'） · 加权 '+(t.reduce((s,r)=>s+r[5]*r[6],0)/sum(t,5)).toFixed(2)+' 分钟<br>挂号 '+sum(t,5)+' 人次 / 出诊 '+sum(t,4)+' 医生人次 · 负荷 '+(sum(t,5)/sum(t,4)).toFixed(2)+'<br>初诊误挂号率均值 '+(avg(t,7)*100).toFixed(2)+'%<br><small>'+t.map(r=>r[0]).join(' · ')+'</small>':' · 无数据')+'</article>'
+ }}
+ $('#analysis').innerHTML=h
+ if(a)$('#pid').onchange=x=>{id=x.target.value;render()}
+ if(b){$('#dep').onchange=x=>{dep=x.target.value;render()};$('#week').onchange=x=>{week=x.target.value;render()}}
+ }
+ render()
+}
+
+;
 function click(b){
  const {a,v='',i=''}=b.dataset,m=s.log[+i],x=list.find(y=>y.id===+v),[d,k]=v.split('|');
  if(!a)return;
  if(busy&&!['send','urgent','menu','new','switch','latest','close','ref'].includes(a))return;
  if(s.locked&&!['menu','switch','new','help','clear','clearAll','urgent','close','more','delete','deleteYes','search','pin','rename','renameYes','latest'].includes(a))return;
  if(i!==''&&(!m||m.rev!==s.rev&&!['copy','again','edit','feedback','rate','history'].includes(a)))return toast('记录已更新，请重新查询。');
- switch(a){
+ switch(a){case 'course':return course();
  case 'model':return brain.details();
  case 'reconnect':close();return brain.connect();
  case 'localOnly':close();return brain.offline();
@@ -1470,10 +1522,10 @@ function click(b){
  case 'deleteYes':list=list.filter(y=>y!==lastMenu);return startSession(lastMenu===s?list[0]||seed(true):s);
  case 'search':pop('搜索会话','<input type="search" id="search" aria-label="搜索标题" placeholder="按会话标题搜索"><div id="results"></div>');$('#search').oninput=()=>$('#results').innerHTML=list.filter(y=>y.name.includes($('#search').value.trim())).map(y=>btn('switch',e(y.name),'question',y.id)).join('')||'<p>未找到会话</p>';$('#search').oninput();return $('#search').focus();
  case 'clear':return confirmBox('清除本页所有数据？','本页的全部会话、草稿和记录将被清空，已下载的文件不受影响。','clearAll','确认清空');
- case 'clearAll':list=[];lastMenu=null;return startSession(seed(true));
+ case 'clearAll':lessons={};list=[];lastMenu=null;return startSession(seed(true));
  case 'blank':case 'reset':return confirmBox(a==='blank'?'清空当前记录？':'重置合成示例？','当前对话和记录将被替换，其他会话不变。','replace','确定',a);
  case 'replace':list=list.filter(y=>y!==s);return startSession(seed(v==='blank'));
- case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · 0150a5da8</small>');
+ case 'help':return pop('使用说明与隐私','<p>本助手仅用于合成数据练习，不能诊断、开药、分诊或代预约。遇到紧急不适，请立即拨打 120 或前往急诊。</p><p>换一份模拟数据时，选“导入新档案”，下载 CSV 模板填入同一人的合成记录，或选择 JSON 备份。预览后确认新建。切换档案可用侧栏。共用设备换人前，请备份后清除本页数据。查询历史候诊时长会直接列时段和分钟，个人选时还须核对预约和检查。</p><p>还能问常识，例如“为什么天空是蓝色的？”或“1 公斤等于多少克？”。部分常识可离线回答，无法查询实时信息。点推荐问题后可以改写，再点发送。可问“9 月 12 日餐后是多少”，点来源可查原记录、追问或加入清单。时间范围默认截至数据中最后一个记录日。</p><p>每段对话独立。口语问题可能经服务端发送给智谱或 DeepSeek 生成回复，发送前会遮蔽阿拉伯数字和常用中文数字，并附带上轮指标、主题与表达风格标签。不会主动发送记录表、历史对话和清单。请勿输入真实姓名、健康资料或联系方式。记录在本页计算，修改在刷新后丢失。可下载合成记录备份，请勿输入真实资料。</p><p>教学参考线只供回顾。候诊为独立模拟汇总表，不代表医院实时情况。</p><small>复诊有数 V1.8 · 613afe78c</small>');
  case 'rotate':group=1-group;return draw();
  case 'fill':return fill(v);
  case 'append':close();input.value+='\n'+v;input.focus();return resize();
